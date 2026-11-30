@@ -5,6 +5,8 @@ tags: [presenter, plugin, development, custom, display, visualisation]
 audience: developer
 ---
 
+# Presenter Plugin — Structure and Development
+
 > **Stub** — This document is a placeholder. Full content will be added as the presenter plugin API stabilises.
 
 ## Overview

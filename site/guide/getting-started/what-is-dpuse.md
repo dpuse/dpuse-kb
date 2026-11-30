@@ -5,6 +5,8 @@ tags: [overview, introduction, sourcing, contextualising, presentations, cookboo
 audience: user
 ---
 
+# What is DPUse?
+
 ## What DPUse is
 
 DPUse (Data Positioning & Use) is a browser-based app that helps you prepare your data for use in two main steps: Sourcing and Contextualising. Once your data is contextualised, Presentations and Cookbooks give you two ways to put it to use.

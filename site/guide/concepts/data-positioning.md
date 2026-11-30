@@ -5,6 +5,8 @@ tags: [data positioning, pipeline, connect, contextualise, present]
 audience: user
 ---
 
+# Data Positioning
+
 ## What data positioning means
 
 Data positioning is the process of moving data from where it is created to where it can be used — and shaping it at each step so that it becomes progressively more meaningful.

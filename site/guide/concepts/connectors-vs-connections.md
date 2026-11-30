@@ -5,6 +5,8 @@ tags: [connector, connection, plugin, vendor, product, data source]
 audience: user
 ---
 
+# Connectors and Connections
+
 Connectors are one type of DPUse plugin. For an overview of the plugin system, see [Plugins](./plugins.md).
 
 ---

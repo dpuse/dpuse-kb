@@ -5,6 +5,8 @@ tags: [account, authentication, tokens, preferences]
 audience: user
 ---
 
+# Account Setup
+
 ## Creating an account
 
 DPUse accounts are created through the authentication flow accessed from the session button in the top right of the application. During sign-up you will provide an email address and create credentials. Once created, your account persists across sessions.

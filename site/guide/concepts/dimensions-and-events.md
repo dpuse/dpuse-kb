@@ -5,6 +5,8 @@ tags: [dimension, event, event query, context, data model, transform]
 audience: user
 ---
 
+# Dimensions and Events
+
 ## Overview
 
 Dimensions and events are the two core structures of the transform layer in DPUse. Together they turn raw data from a source system into a model that reflects how your business actually works.

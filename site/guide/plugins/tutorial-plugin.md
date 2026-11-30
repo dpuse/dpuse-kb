@@ -5,6 +5,8 @@ tags: [tutorial, plugin, development, custom, guided learning, walkthrough]
 audience: developer
 ---
 
+# Tutorial Plugin — Structure and Development
+
 > **Stub** — This document is a placeholder. Full content will be added as the tutorial plugin API stabilises.
 
 ## Overview

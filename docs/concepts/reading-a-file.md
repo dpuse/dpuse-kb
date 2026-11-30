@@ -9,7 +9,7 @@ When you open a file in a data view, DPUse looks at it and works out how to read
 
 ---
 
-## What does DPUse work out?
+## Know what DPUse works out
 
 DPUse works out two things about a file:
 
@@ -20,15 +20,15 @@ You can change either one. What DPUse finds is a starting point, not a final ans
 
 ---
 
-## Does DPUse read the whole file?
+## Allow for large files
 
-No. To show you a preview quickly, DPUse reads only the start of the file, about the first 64 KB. That is enough for most files.
+To show you a preview quickly, DPUse reads only the start of the file, about the first 64 KB. That's enough for most files.
 
-This matters for a large file. The preview does not see anything further down, such as an accented name on row 50,000. DPUse reads the whole file later, when you audit or load it.
+This matters for a large file. The preview doesn't see anything further down, such as an accented name on row 50,000. DPUse reads the whole file later, when you audit or load it.
 
 ---
 
-## How does DPUse decide?
+## Follow how DPUse decides
 
 DPUse works through these steps in order.
 
@@ -51,7 +51,7 @@ DPUse works out the encoding before the format. So when the encoding is wrong, t
 
 ---
 
-## How do I see what DPUse found?
+## See what DPUse found
 
 Open the **Format** or **Encoding** list. The first choice is **Auto**. It shows what DPUse found, and how, in brackets. For example:
 
@@ -62,7 +62,7 @@ DPUse uses Auto until you choose something else.
 
 ---
 
-## What if the preview looks wrong?
+## Fix a preview that looks wrong
 
 Work through these in order, because fixing one can fix the next.
 
@@ -70,4 +70,4 @@ Work through these in order, because fixing one can fix the next.
 2. **The format is wrong.** Choose the right one in the **Format** list. A JSON file shown as delimited text usually has a mistake in the part DPUse previewed.
 3. **The columns are wrong.** Check the **Value delimiter** and **Headers** options.
 
-Some formats are marked as not supported yet. DPUse recognises these files but cannot read them as data yet.
+Some formats are marked as not supported yet. DPUse recognises these files but can't read them as data yet.

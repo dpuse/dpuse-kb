@@ -5,6 +5,8 @@ tags: [glossary, terminology, definitions]
 audience: user
 ---
 
+# Glossary
+
 This glossary defines the terms used throughout DPUse documentation. Where a concept has a dedicated page, the entry links to it.
 
 ---

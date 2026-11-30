@@ -5,6 +5,8 @@ tags: [plugin, connector, presenter, tutorial, extensibility, custom plugin]
 audience: user
 ---
 
+# Plugins
+
 ## What plugins are
 
 DPUse is extended through **plugins** — self-contained modules that are dynamically loaded by the application at runtime to add specific capabilities. Rather than building every possible integration and feature directly into the core application, the plugin system allows DPUse to be extended in a structured and consistent way.

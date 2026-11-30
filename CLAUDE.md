@@ -30,7 +30,10 @@ the AI chat, which may quote a single section on its own.
 - **Start from an example.** Show the problem or the result the reader will recognise (a garbled word, a screen
   they have seen) before explaining it.
 - **Order by the reader's questions**, not by the order the code runs in: what is happening, why, what can I do.
-- **Headings are questions or tasks** in the reader's words: "Why does my text look wrong?", "Choose an encoding".
+- **Headings are tasks** that start with a verb, in the reader's words: "Choose an encoding", "Fix a preview that
+  looks wrong". Never questions.
+- **Capitalisation.** The page title in the front matter is Title Case, to match the app's own titles: "How File
+  Encoding Works". Section headings are sentence case: "Choose an encoding".
 - **Each section stands alone.** The AI chat may quote one section without the rest, so a section never depends on
   "above" or "below". Link to another page rather than repeating it.
 - **Tables only for lookups**, such as a list of options and what each means. Never put reasoning in a table cell.
@@ -38,10 +41,12 @@ the AI chat, which may quote a single section on its own.
 
 ### Language
 
-These follow the [Google developer documentation style guide](https://developers.google.com/style/highlights).
+These follow the [Microsoft Writing Style Guide](https://learn.microsoft.com/style-guide/welcome/): warm, simple
+and human.
 
 - **Second person, active voice, present tense.** "You choose an encoding", "DPUse reads the first 64 KB". Never
   "the encoding is chosen" or "we".
+- **Contractions**, as people speak: "don't", "can't", "it's". Never "do not" or "cannot", except for emphasis.
 - **Short sentences, one idea each.** Aim for under 20 words. Split any sentence that needs a semicolon or a dash.
 - **Everyday words.** Prefer "read" to "decode", "start" to "initiate", "show" to "display". Use a technical term only
   when the reader will meet it on screen or elsewhere, and explain it in plain words the first time.

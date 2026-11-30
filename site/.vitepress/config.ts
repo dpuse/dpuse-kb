@@ -70,6 +70,8 @@ export default defineConfig({
                         { text: 'Dimensions & Events', link: '/guide/concepts/dimensions-and-events' },
                         { text: 'Connectors vs Connections', link: '/guide/concepts/connectors-vs-connections' },
                         { text: 'Plugins', link: '/guide/concepts/plugins' },
+                        { text: 'How DPUse Reads a File', link: '/guide/concepts/reading-a-file' },
+                        { text: 'How File Encoding Works', link: '/guide/concepts/file-encoding' },
                         { text: 'Glossary', link: '/guide/concepts/glossary' },
                         { text: 'Data Privacy & Security', link: '/guide/concepts/dataPrivacySecurity' }
                     ]

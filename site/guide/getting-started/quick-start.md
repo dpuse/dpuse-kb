@@ -5,6 +5,8 @@ tags: [setup, workflow, first steps]
 audience: user
 ---
 
+# Quick Start
+
 ## Overview
 
 This guide walks you through the core DPUse workflow end to end. By the end you will have connected to a data source, built a basic data model, and explored your data — which is the foundation everything else builds on.

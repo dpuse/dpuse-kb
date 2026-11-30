@@ -5,6 +5,8 @@ tags: [connector, plugin, development, custom, driver, vendor, product]
 audience: developer
 ---
 
+# Connector Plugin — Structure and Development
+
 > **Stub** — This document is a placeholder. Full content will be added as the connector plugin API stabilises.
 
 ## Overview

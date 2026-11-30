@@ -20,9 +20,15 @@ function copyDirectory(sourceDirectory: string, destinationDirectory: string, ex
     }
 }
 
+// VitePress uses the front matter's 'title' only for the browser tab, so the page gets it as its heading here. The
+// pages leave the heading out because the app's library panel already shows the title above them. A page with its
+// own heading, or a 'ConnectorHeader' that shows the title, is left as it is.
 function transform(content: string): string {
-    // Minimal pass-through — add transformations here as needed
-    return content;
+    const fields = extractFrontmatter(content);
+    const frontmatterMatch = /^---\n[\s\S]*?\n---\n/.exec(content);
+    if (frontmatterMatch == null || !Object.hasOwn(fields, 'title') || /^(?:# |<ConnectorHeader)/m.test(content)) return content;
+    const frontmatter = frontmatterMatch[0];
+    return `${frontmatter}\n# ${fields['title']}\n${content.slice(frontmatter.length)}`;
 }
 
 function extractFrontmatter(content: string): Record<string, string> {

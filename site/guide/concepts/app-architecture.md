@@ -5,6 +5,8 @@ tags: [architecture, workbench, knowledge, session, ai, tools, connect, contextu
 audience: user
 ---
 
+# Application Architecture
+
 ## Two halves, one platform
 
 DPUse has a dual nature. The application is built as two distinct halves that share the same underlying functionality, but surface it in different ways.
