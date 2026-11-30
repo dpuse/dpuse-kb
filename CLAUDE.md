@@ -1,0 +1,63 @@
+# dpuse-kb
+
+Conventions shared by all DPUse projects are in the parent folder's [CLAUDE.md](../CLAUDE.md). The rules below are for
+writing the pages in `docs/`. What the project is and how pages are published is in [CONTEXT.md](CONTEXT.md).
+
+## Writing user pages
+
+These apply to every page whose frontmatter says `audience: user`. Pages are read on the website, in the app, and by
+the AI chat, which may quote a single section on its own.
+
+### Before writing
+
+- **Name the reader and their task.** Write down, before drafting, who reads the page and what they are trying to do
+  when they arrive: "A data analyst has opened a CSV file and the preview shows `CafÃ©`. They do not know what an
+  encoding is." Every section must help that reader with that task.
+- **Pick one page type** from [Diátaxis](https://diataxis.fr/):
+    - **Tutorial** ─ a lesson that walks a new user through a first success.
+    - **How-to** ─ steps to get one job done, for a user who already knows what they want.
+    - **Explanation** ─ how and why something works, for a user who wants to understand it.
+    - **Reference** ─ facts to look up, such as a list of every option.
+- **Keep to that type.** Do not mix types through a page. An explanation the reader will act on may end with one short
+  how-to section, clearly headed.
+- **Trace the code first.** Every claim must match what the app does today. Read the code and the app's `TEXT` JSON
+  files, not the code's comments.
+
+### Structure
+
+- **Open with the answer.** The first paragraph says what the page is about and why it matters to the reader, in two
+  or three sentences.
+- **Start from an example.** Show the problem or the result the reader will recognise (a garbled word, a screen
+  they have seen) before explaining it.
+- **Order by the reader's questions**, not by the order the code runs in: what is happening, why, what can I do.
+- **Headings are questions or tasks** in the reader's words: "Why does my text look wrong?", "Choose an encoding".
+- **Each section stands alone.** The AI chat may quote one section without the rest, so a section never depends on
+  "above" or "below". Link to another page rather than repeating it.
+- **Tables only for lookups**, such as a list of options and what each means. Never put reasoning in a table cell.
+  A table cell holds a few words.
+
+### Language
+
+These follow the [Google developer documentation style guide](https://developers.google.com/style/highlights).
+
+- **Second person, active voice, present tense.** "You choose an encoding", "DPUse reads the first 64 KB". Never
+  "the encoding is chosen" or "we".
+- **Short sentences, one idea each.** Aim for under 20 words. Split any sentence that needs a semicolon or a dash.
+- **Everyday words.** Prefer "read" to "decode", "start" to "initiate", "show" to "display". Use a technical term only
+  when the reader will meet it on screen or elsewhere, and explain it in plain words the first time.
+- **Only what the reader can see or do.** Name things by their exact label on screen, in bold: **Encoding**,
+  **Compare encodings…**. Leave out internals: library names, thresholds, ids, the order of checks in the code. Keep
+  one only when it changes what the reader should do, and then say what it means for them.
+- **One term per idea**, the same term the app uses. Do not switch between "file", "item" and "object" on one page.
+- **British English**, as in the app: "organisation", "recognise".
+
+### Review before handing over
+
+Re-read the finished page as the reader named above, and fix anything they would stumble on:
+
+- a word they would not know, or one used before it is explained;
+- a sentence they would need to read twice;
+- a step that assumes something the page has not said;
+- a claim the code does not back.
+
+Then run `npx prettier --write` and `npx markdownlint-cli2` on the page, and `npm run lint`.

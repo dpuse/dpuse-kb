@@ -1,0 +1,88 @@
+---
+title: How File Encoding Works
+section: Concepts
+tags: [file, encoding, character set, utf-8, preview, data view]
+audience: user
+---
+
+If a preview shows `CafÃ©` or `Caf�` where the file says `Café`, DPUse is reading the file with the wrong encoding. This page explains what an encoding is, how DPUse picks one, and how to choose the right one yourself.
+
+---
+
+## What is an encoding?
+
+A computer stores text as numbers. An encoding is the table that says which number stands for which letter. Most tables agree on plain English letters, digits and common punctuation. They disagree on everything else, such as `é`, `ß`, `ж` or `中`.
+
+So when DPUse reads a file with a different table from the one it was saved with, plain English text still looks right, but other letters come out wrong:
+
+- `CafÃ©` ─ the file was saved as UTF-8 and read as windows-1252.
+- `Caf�` ─ the file was saved as windows-1252 and read as UTF-8. The `�` marks a character DPUse could not read.
+
+Most files today use **UTF-8**, which covers every language. Older files, and files saved from older programs or some versions of Excel, often use a regional encoding, such as **windows-1252** for Western European languages.
+
+---
+
+## How does DPUse pick an encoding?
+
+DPUse looks at the start of the file, about the first 64 KB, and picks the first answer it finds:
+
+1. **The file names its encoding.** Some programs write a short marker at the start of a file, called a byte order mark, that says which encoding they used. DPUse trusts it.
+2. **The text is plain English characters only.** These read the same in almost every encoding, so DPUse assumes UTF-8.
+3. **The text is valid UTF-8.** Text in another encoding is very unlikely to be valid UTF-8 by chance, so DPUse uses UTF-8.
+4. **Otherwise, DPUse guesses.** It compares the text with patterns from many languages and picks the most likely encoding. It shows how confident it is, such as "87% confidence".
+
+The guess is good when the text has many accented or non-English letters. It is weak when there are only a few, so check the preview whenever DPUse has guessed.
+
+XML files work differently. An XML file names its encoding on its first line, so DPUse uses that.
+
+---
+
+## How do I know what DPUse picked?
+
+Open the **Encoding** list. The first choice, **Auto**, shows the encoding DPUse picked and why, in brackets. For example:
+
+| Auto shows                                      | Which means                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| byte order mark                                 | The file named its encoding.                                 |
+| assumed, as the text is all ASCII               | Plain English characters only, so UTF-8 is assumed.          |
+| valid UTF-8                                     | The text is valid UTF-8.                                     |
+| 87% confidence                                  | DPUse guessed, and this is how sure it is.                   |
+| assumed, as no detected encoding can be decoded | DPUse could not read any encoding it guessed, so used UTF-8. |
+| XML declaration                                 | The XML file named its encoding.                             |
+| XML default                                     | The XML file named none, so UTF-8, as XML requires.          |
+
+Encodings appear by their short names, such as `utf-8` or `windows-1252`.
+
+The **Encoding** option shows a warning when the preview has characters DPUse could not read (`�`), or when DPUse assumed the encoding rather than finding it. A warning means the encoding is worth checking. It does not always mean the encoding is wrong.
+
+---
+
+## Does the preview see the whole file?
+
+No. DPUse picks the encoding from the start of the file only. If the start holds only plain English characters, DPUse cannot tell the encoding yet. It assumes UTF-8 and shows a warning. An accented name further down may then come out wrong.
+
+DPUse reads the whole file when you audit or load it, using the same encoding as the preview. If the audit shows odd characters, choose the encoding yourself.
+
+---
+
+## Choose an encoding yourself
+
+1. Open the **Encoding** list.
+2. Select **Compare encodings…**. A window shows the preview read with each encoding DPUse thinks is likely, and how many characters each one could not read.
+3. Pick the encoding with the fewest unreadable characters whose text looks right. Check a few names or words with accents.
+4. Select **Use encoding**.
+
+If none of the likely encodings looks right, choose one from the full list in the **Encoding** list. It is grouped by language or region, such as Western, Cyrillic or Japanese.
+
+DPUse saves your choice with the data view, and uses it whenever it reads the file.
+
+Some encodings in the list are marked:
+
+- **iconv** ─ DPUse needs a moment to load extra support the first time you use one of these.
+- **can't be decoded** ─ DPUse cannot read this encoding yet, so you cannot choose it.
+
+---
+
+## How can I avoid encoding problems?
+
+Save files as **UTF-8** whenever you can. It covers every language, and DPUse recognises it reliably. In Excel, choose **CSV UTF-8** when you save as CSV.
