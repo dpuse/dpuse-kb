@@ -8,7 +8,7 @@
     },
     "devDependencies": {
         "vite-plugin-mkcert": "^2.1.0",
-        "vitepress": "^1.6.3",
+        "vitepress": "^2.0.0-alpha.21",
         "wrangler": "^4.17.0"
     },
     "scripts": {
