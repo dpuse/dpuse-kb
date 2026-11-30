@@ -1,6 +1,6 @@
 ---
 title: Building Connectors
-section: connectors
+section: Develop
 audience: developer
 ---
 

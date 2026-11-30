@@ -7,8 +7,6 @@ audience: user
 
 When you open a file in a data view, DPUse looks at it and works out how to read it. It shows what it found in the **Format** and **Encoding** options above the preview. This page explains how DPUse decides, so you can tell when to step in.
 
----
-
 ## Know what DPUse works out
 
 DPUse works out two things about a file:
@@ -18,15 +16,11 @@ DPUse works out two things about a file:
 
 You can change either one. What DPUse finds is a starting point, not a final answer.
 
----
-
 ## Allow for large files
 
 To show you a preview quickly, DPUse reads only the start of the file, about the first 64 KB. That's enough for most files.
 
 This matters for a large file. The preview doesn't see anything further down, such as an accented name on row 50,000. DPUse reads the whole file later, when you audit or load it.
-
----
 
 ## Follow how DPUse decides
 
@@ -49,8 +43,6 @@ Delimited text comes last, because DPUse can read almost any text that way. For 
 
 DPUse works out the encoding before the format. So when the encoding is wrong, the format can be wrong too.
 
----
-
 ## See what DPUse found
 
 Open the **Format** or **Encoding** list. The first choice is **Auto**. It shows what DPUse found, and how, in brackets. For example:
@@ -59,8 +51,6 @@ Open the **Format** or **Encoding** list. The first choice is **Auto**. It shows
 - **utf-8-sig (auto, byte order mark)** ─ the file starts with a marker that names its encoding.
 
 DPUse uses Auto until you choose something else.
-
----
 
 ## Fix a preview that looks wrong
 

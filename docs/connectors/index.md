@@ -11,7 +11,7 @@ A connector is a plugin that enables DPUse to communicate with a specific vendor
 
 ## How connectors work
 
-Each connector implements a standard set of operations for its data source — listing files, retrieving records, streaming data, and so on. Once a connector is installed in your workbench you can create connections against it, then use those connections to build Data Views.
+Each connector implements a standard set of operations for its data source — listing files, retrieving records, streaming data, and so on. Once a connector is installed in your Studio you can create connections against it, then use those connections to build Data Views.
 
 ## Connector status
 

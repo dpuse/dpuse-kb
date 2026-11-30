@@ -1,6 +1,6 @@
 ---
 title: Tutorial Plugin — Structure and Development
-section: Plugins
+section: Develop
 tags: [tutorial, plugin, development, custom, guided learning, walkthrough]
 audience: developer
 ---
@@ -11,15 +11,15 @@ audience: developer
 
 ## Overview
 
-A tutorial plugin provides structured, interactive guidance within the DPUse workbench. It can surface contextual instructions, step-by-step walkthroughs, and embedded learning content at the point of need — without requiring users to leave the application or consult external documentation.
+A tutorial plugin provides structured, interactive guidance within the DPUse Studio. It can surface contextual instructions, step-by-step walkthroughs, and embedded learning content at the point of need — without requiring users to leave the application or consult external documentation.
 
-Tutorial plugins are loaded dynamically and can be scoped to specific areas of the workbench, triggered by user actions, or made available on demand.
+Tutorial plugins are loaded dynamically and can be scoped to specific areas of the Studio, triggered by user actions, or made available on demand.
 
 ## Topics to be documented
 
 - Tutorial plugin interface / contract
 - Defining steps and progression logic
-- Scoping a tutorial to specific workbench views or actions
+- Scoping a tutorial to specific Studio views or actions
 - Embedding media, code, and interactive elements
 - Triggering tutorials contextually vs. on demand
 - Packaging and registration
@@ -29,4 +29,3 @@ Tutorial plugins are loaded dynamically and can be scoped to specific areas of t
 ## Related
 
 - [Plugins](../concepts/plugins.md)
-- [Knowledge Pane — Library](../knowledge-pane/library.md)

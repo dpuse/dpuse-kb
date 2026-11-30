@@ -14,9 +14,9 @@ const CONNECTOR_CATEGORIES: Record<string, string> = {
 };
 const CONNECTOR_CATEGORY_ORDER = ['Application', 'Curated Dataset', 'Database', 'File Store'];
 const CONNECTOR_CATEGORY_SLUGS: Record<string, string> = {
-    'Application': 'application',
+    Application: 'application',
     'Curated Dataset': 'curated-dataset',
-    'Database': 'database',
+    Database: 'database',
     'File Store': 'file-store'
 };
 
@@ -45,71 +45,58 @@ export default defineConfig({
             { text: 'Connectors', link: '/connectors/', activeMatch: '/connectors/' },
             { text: 'Context', link: '/context/' },
             { text: 'Presenters', link: '/presenters/' },
-            { text: 'Cookbook', link: '/cookbook/' },
+            { text: 'Cookbooks', link: '/cookbooks/' },
+            { text: 'Tools', link: '/tools/' },
+            { text: 'Develop', link: '/develop/app-architecture', activeMatch: '/develop/' },
             { text: 'Blog', link: '/blog/' }
         ],
 
         outline: [2, 3], // Shows heading levels H2 and H3 in the right-side table of contents.
 
+        // The guide follows the app: the studio's options in the order a user works through them, then the assistant
+        // and the session menu. Groups with no pages yet are kept so the outline stays visible.
         sidebar: {
             '/guide/': [
                 {
-                    text: 'Introduction',
+                    text: 'Get Started',
                     items: [
                         { text: 'What is DPUse?', link: '/guide/getting-started/what-is-dpuse' },
-                        { text: 'Getting Started', link: '' },
+                        { text: 'Find Your Way Around', link: '/guide/getting-started/find-your-way-around' },
                         { text: 'Quick Start', link: '/guide/getting-started/quick-start' },
                         { text: 'Account Setup', link: '/guide/getting-started/account-setup' }
                     ]
                 },
                 {
+                    text: 'Establish Data Views',
+                    items: [
+                        { text: 'How DPUse Reads a File', link: '/guide/concepts/reading-a-file' },
+                        { text: 'How File Encoding Works', link: '/guide/concepts/file-encoding' }
+                    ]
+                },
+                { text: 'Contextualise Data', items: [] },
+                { text: 'Explore Presentations', items: [] },
+                { text: 'Build Data Apps', items: [] },
+                { text: 'Manage Configuration', items: [] },
+                { text: 'Assistant', items: [] },
+                {
+                    text: 'Manage Account and Data',
+                    items: [{ text: 'Data Privacy & Security', link: '/guide/concepts/dataPrivacySecurity' }]
+                },
+                {
                     text: 'Concepts',
                     items: [
-                        { text: 'App Architecture', link: '/guide/concepts/app-architecture' },
                         { text: 'Data Positioning', link: '/guide/concepts/data-positioning' },
                         { text: 'Dimensions & Events', link: '/guide/concepts/dimensions-and-events' },
                         { text: 'Connectors vs Connections', link: '/guide/concepts/connectors-vs-connections' },
-                        { text: 'Plugins', link: '/guide/concepts/plugins' },
-                        { text: 'How DPUse Reads a File', link: '/guide/concepts/reading-a-file' },
-                        { text: 'How File Encoding Works', link: '/guide/concepts/file-encoding' },
-                        { text: 'Glossary', link: '/guide/concepts/glossary' },
-                        { text: 'Data Privacy & Security', link: '/guide/concepts/dataPrivacySecurity' }
+                        { text: 'Plugins', link: '/guide/concepts/plugins' }
                     ]
                 },
                 {
-                    text: 'Using the Workbench',
-                    items: [{ text: 'Placeholder', link: '' }]
-                },
-                {
-                    text: 'Using AI',
-                    items: [{ text: 'Placeholder', link: '' }]
-                },
-                {
-                    text: 'Managing your Account',
-                    items: [{ text: 'Placeholder', link: '' }]
-                },
-                {
-                    text: 'Plugins',
-                    items: [
-                        { text: 'Connector Plugin', link: '/guide/plugins/connector-plugin' },
-                        { text: 'Presenter Plugin', link: '/guide/plugins/presenter-plugin' },
-                        { text: 'Tutorial Plugin', link: '/guide/plugins/tutorial-plugin' }
-                    ]
-                },
-                {
-                    text: 'Work in Progress',
-                    items: [
-                        { text: 'Curated List', link: '/guide/workInProgress/curatedList' },
-                        { text: 'Visualisation Libraries', link: '/guide/workInProgress/visualisationLibraries' },
-                        { text: 'Visualisation Types', link: '/guide/workInProgress/visualisationTypes' }
-                    ]
+                    text: 'Reference',
+                    items: [{ text: 'Glossary', link: '/guide/concepts/glossary' }]
                 }
             ],
-            '/connectors/': [
-                { text: 'Introduction', items: [{ text: 'What is a Connector?', link: '/connectors/' }] },
-                ...buildConnectorsSidebar(),
-                { text: 'Building Connectors', items: [{ text: 'Overview', link: '/connectors/building-connectors/' }] }
-            ],
+            '/connectors/': [{ text: 'Introduction', items: [{ text: 'What is a Connector?', link: '/connectors/' }] }, ...buildConnectorsSidebar()],
             '/context/': [
                 {
                     text: 'Introduction',
@@ -137,10 +124,34 @@ export default defineConfig({
                     items: [{ text: 'What is a Presenter?', link: '/presenters/' }]
                 }
             ],
-            '/cookbook/': [
+            '/cookbooks/': [
                 {
                     text: 'Introduction',
-                    items: [{ text: 'What is a Recipe?', link: '/cookbook/' }]
+                    items: [{ text: 'What is a Recipe?', link: '/cookbooks/' }]
+                }
+            ],
+            '/tools/': [
+                {
+                    text: 'Introduction',
+                    items: [{ text: 'What is a Tool?', link: '/tools/' }]
+                }
+            ],
+            '/develop/': [
+                {
+                    text: 'Architecture',
+                    items: [{ text: 'App Architecture', link: '/develop/app-architecture' }]
+                },
+                {
+                    text: 'Plugins',
+                    items: [
+                        { text: 'Connector Plugin', link: '/develop/connector-plugin' },
+                        { text: 'Presenter Plugin', link: '/develop/presenter-plugin' },
+                        { text: 'Tutorial Plugin', link: '/develop/tutorial-plugin' }
+                    ]
+                },
+                {
+                    text: 'Connectors',
+                    items: [{ text: 'Building Connectors', link: '/develop/building-connectors' }]
                 }
             ],
             '/blog/': [

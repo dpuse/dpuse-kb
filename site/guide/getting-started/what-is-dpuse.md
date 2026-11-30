@@ -1,44 +1,43 @@
 ---
 title: What is DPUse?
 section: Getting Started
-tags: [overview, introduction, sourcing, contextualising, presentations, cookbooks]
+tags: [overview, introduction, studio, assistant, sourcing, contextualising, presentations, cookbooks]
 audience: user
 ---
 
 # What is DPUse?
 
-## What DPUse is
+DPUse (Data Positioning & Use) is a browser-based app that gets your data ready to use. You bring in data from your sources, give it a shared meaning, then present it or build on it. You do this in the **Studio**, with help from the **Assistant** beside it.
 
-DPUse (Data Positioning & Use) is a browser-based app that helps you prepare your data for use in two main steps: Sourcing and Contextualising. Once your data is contextualised, Presentations and Cookbooks give you two ways to put it to use.
+## See what DPUse does with your data
 
-**Sourcing** uses Connectors to link to applications, databases, file stores, and curated datasets. These Connections help you set up tabular Data Views from your sources.
+Say your hires are in an HR system and your sales in a spreadsheet. Each source names and shapes things its own way, so the two don't line up. DPUse helps you bring them together in four steps.
 
-See the [Connectors](/connectors/) section for a full list of available connectors.
+- **Bring in data**: Connectors reach your applications, databases, file stores and curated datasets. Through a connection, you set up a data view: a clean table taken from one of your sources. See the [Connectors](/connectors/) section for every data source DPUse can reach.
+- **Give it meaning**: You map data from your data views to the events in a context model, such as a hire or a sale. Data from different systems then means the same thing, so you can combine and compare it.
+- **Present it**: Ready-made presentations show your data as charts, tables and summaries, as soon as it's ready.
+- **Build on it**: Cookbooks hold recipes that guide you through building data apps of your own, using tools you already know. See the [Cookbooks](/cookbooks/) section.
 
-**Contextualising** maps events from your Data Views to detailed Context Models. These models give the DPUse Engine the structure it needs to create clear transactions, facts, or observations.
+## Meet the Studio and the Assistant
 
-**Presentations** use ready-made Presenters to show your contextualised data in a meaningful way as soon as it's ready.
+DPUse has two sides, shown side by side on a wide screen.
 
-**Cookbooks** of Recipes guide you in building Data Apps, and additional Presenters, with your contextualised data using your preferred tools.
+The **Studio**, on the left, is where you do the work. It has an option for each step: **Establish Data Views**, **Contextualise Data**, **Explore Presentations** and **Build Data Apps**. A fifth option, **Manage Configuration**, shows the connectors, context models and other parts available to you.
 
-See the [Cookbook](/cookbook/) section to browse available recipes.
+The **Assistant**, on the right, is where you get help. Its **Chat** answers your questions and can look at your connections and preview their items. Its **Library** lets you search these pages and the connectors, context models and data views available to you.
 
-## The Knowledge component
+For a tour of the screen, see [Find Your Way Around](./find-your-way-around.md).
 
-DPUse also includes a Knowledge component that gives you two additional ways to work:
+## Check whether DPUse suits you
 
-- **AI chat** — a conversational assistant that can answer questions and perform the same sourcing, contextualising and presentation operations as the workbench, through natural language
-- **Knowledge search** — searchable access to DPUse documentation and reference content
+DPUse is for people who work with data, such as analysts, data engineers and product managers. It suits organisations that need to combine data from several sources and make sense of it. You don't need to write code. It helps if you know how tables and columns work.
 
-The AI chat is not just a help tool. It has direct access to the same underlying capabilities as the workbench. Anything you can do through the UI, you can do through the chat.
-
-## Who it's for
-
-DPUse is designed for people who work with data professionally — analysts, data engineers, product managers, and developers — particularly in organisations that need to combine and make sense of data from multiple sources. You don't need to be a software engineer to use the workbench, but familiarity with data concepts (tables, schemas, relationships) will help.
+You don't need an account to try it. The [Quick Start](./quick-start.md) walks you through your first data view with sample files.
 
 ## Related
 
+- [Find Your Way Around](./find-your-way-around.md)
 - [Quick Start](./quick-start.md)
 - [Account Setup](./account-setup.md)
 - [Connectors](/connectors/)
-- [Cookbook](/cookbook/)
+- [Cookbooks](/cookbooks/)

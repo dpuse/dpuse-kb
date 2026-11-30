@@ -13,7 +13,7 @@ Data positioning is the process of moving data from where it is created to where
 
 Raw data in a source system (a database, a SaaS platform, an API) is rarely in the form you need it. It reflects the structure of the system that created it, not the questions you want to ask. Data positioning is the work of bridging that gap: connecting to the source, selecting what matters, contextualising it into business concepts, and making it visible and actionable.
 
-DPUse is built around this process. The workbench implements the positioning journey as three sequential activities — Connect, Contextualise, Present — and the Knowledge component's AI chat can perform the same operations through conversation.
+DPUse is built around this process. The Studio implements the positioning journey as three sequential activities: Connect, Contextualise and Present. The Assistant's chat can answer questions along the way, and look at your connections and their items.
 
 ## The three activities
 
@@ -41,7 +41,7 @@ The output of Contextualise is structured data that reflects your business reali
 The Present activity is where positioned data is put to use. It includes:
 
 - **Presentations** — predefined views for exploring, documenting, and sharing data in a fast, efficient way
-- **Custom builds** — the [Cookbook](/cookbook/) provides recipes for building custom presentations and data apps using your preferred toolsets, for cases where predefined presentations don't cover what you need
+- **Custom builds** — the [Cookbook](/cookbooks/) provides recipes for building custom presentations and data apps using your preferred toolsets, for cases where predefined presentations don't cover what you need
 
 The output of Present is something a person or system can act on.
 
@@ -58,6 +58,6 @@ This separation also makes the data pipeline easier to audit, debug, and explain
 ## Related
 
 - [What is DPUse?](../getting-started/what-is-dpuse.md)
-- [Application Architecture](./app-architecture.md)
+- [Find Your Way Around](../getting-started/find-your-way-around.md)
 - [Connectors and Connections](./connectors-vs-connections.md)
 - [Dimensions and Events](./dimensions-and-events.md)

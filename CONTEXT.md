@@ -2,10 +2,10 @@
 
 ## What this project is
 
-`dpuse-kb` is the documentation source for DPUse — a data positioning workbench. It contains markdown files that are:
+`dpuse-kb` is the documentation source for DPUse — a data positioning studio. It contains markdown files that are:
 
 1. **Written to Cloudflare KV** (the `KB` namespace) so dpuse-api can serve them to the app
-2. **Uploaded to Cloudflare AI Search** to support the AI chat in the Knowledge component
+2. **Uploaded to Cloudflare AI Search** to support the Assistant's chat
 3. **Built into the public site** at [www.dpuse.app](https://www.dpuse.app), a VitePress site in `site/`
 
 The markdown files in `docs/` are the source of truth. Connector pages in `docs/connectors/` are generated from the live connector list by `scripts/connectorsFetch.ts`.
@@ -16,7 +16,7 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
 
 | Project     | Role                                                              |
 | ----------- | ----------------------------------------------------------------- |
-| `dpuse-app` | Vue 3 frontend — the workbench and knowledge component            |
+| `dpuse-app` | Vue 3 frontend — the Studio and the Assistant                     |
 | `dpuse-api` | Cloudflare Workers backend — API, auth, AI chat, RAG, D1          |
 | `dpuse-kb`  | This project — documentation markdown files and ingestion scripts |
 
@@ -24,7 +24,7 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
 
 ## Ingestion pipeline
 
-```
+```text
 .md files in docs/
   → scripts/cloudflareAISearchKVIngest.ts
   → reads each file, parses frontmatter + content
@@ -39,35 +39,39 @@ and deploy the site from the `publish.yml` workflow, through the `deploy` script
 
 ## DPUse application architecture
 
-DPUse has a dual nature — two halves sharing a common functional core, plus a session layer that underpins both.
+DPUse has two halves sharing a common functional core, plus a session layer that underpins both. The full description,
+for developers, is in [docs/develop/app-architecture.md](docs/develop/app-architecture.md). User pages describe only what
+the app does today, never the plans below.
 
-### The Workbench (half 1)
+### The Studio (left pane)
 
-A traditional UI implementing a **five-step data positioning workflow**:
+Five options. The first three are the workflow, numbered as steps 1 to 3 on the Studio home screen:
 
 1. Establish Data Views
-2. Assemble Dimensions
-3. Contextualise Data
-4. Explore Presentations
-5. Build Data Apps
+2. Contextualise Data
+3. Explore Presentations
 
-**Manage Configs** (connectors, connections, contexts) sits outside the five-step workflow as supporting infrastructure — not a workflow step.
+**Build Data Apps** (cookbook recipes, still a placeholder screen) and **Manage Configuration** (connectors, context
+models, presenters, cookbooks and tools) support the workflow. Connections are added in the Select Connection step of
+Establish Data Views, not in Manage Configuration.
 
-### The Knowledge component (half 2)
+### The Assistant (right pane)
 
-- **AI chat** — conversational assistant that can perform the same operations as the Workbench, surfaced through AI tools and their descriptions rather than UI
-- **Knowledge search** — searchable access to documentation content
+- **Chat** — an AI assistant. Its tools today only list and show connectors and connections, browse a connection's
+  items, preview an item and tell the local time.
+- **Library** — search over documents, connectors, context models and data views.
 
-**Key architectural point:** The two halves share the same underlying functionality. In the Workbench it is surfaced through UI; in the AI chat it is surfaced through tools. Anything a user can do in the Workbench, they can do through the AI chat.
+**Aim, not yet true:** the two halves share one functional core, surfaced through UI in the Studio and through AI tools
+in the chat, so anything a user can do in the Studio they can also do through the chat.
 
 ### Session (shared foundation)
 
-Sign-up, sign-in, sign-out, and account management. Required by both halves. Not part of either.
+Sign-in, registration, sign-out and account management, through the session button. Not part of either half. Signing in
+is optional: guests can save data views in the browser and move them into an account later.
 
 ### Open questions (document with placeholders, do not resolve prematurely)
 
-- Where does **knowledge search** belong — in the Knowledge component, or elsewhere?
-- Where does **knowledge management** belong — Workbench config concern, Knowledge component, or a future AI-tooled area?
+- Where does **knowledge management** belong — a Studio configuration concern, the Assistant, or a future AI-tooled area?
 
 ---
 
@@ -79,7 +83,7 @@ DPUse is extended through dynamically loaded **plugins**. Three types:
 | ------------- | -------------------------------------------------------------------------------------- |
 | **Connector** | Enables communication with a vendor product as a data source. Functions like a driver. |
 | **Presenter** | Defines how data is rendered in presentations and data apps                            |
-| **Tutorial**  | Provides interactive guided learning within the workbench                              |
+| **Tutorial**  | Provides interactive guided learning within the Studio                                 |
 
 Custom plugin development is a planned future capability.
 
@@ -96,13 +100,14 @@ Custom plugin development is a planned future capability.
 
 ## Documentation structure
 
-```
+```text
 docs/
 ├── getting-started/
 │   ├── what-is-dpuse.md
+│   ├── find-your-way-around.md
 │   ├── quick-start.md
 │   └── account-setup.md
-├── workbench/
+├── studio/
 │   ├── overview.md
 │   ├── establish-data-views/
 │   ├── assemble-dimensions/
@@ -118,7 +123,9 @@ docs/
 │   ├── overview.md
 │   ├── chat.md
 │   └── library.md
-├── plugins/
+├── develop/                  ← published as its own section, not under the guide
+│   ├── app-architecture.md
+│   ├── building-connectors.md ← stub
 │   ├── connector-plugin.md   ← stub
 │   ├── presenter-plugin.md   ← stub
 │   └── tutorial-plugin.md    ← stub
@@ -132,7 +139,6 @@ docs/
 │   ├── endpoints/
 │   └── websockets.md
 └── concepts/
-    ├── app-architecture.md
     ├── data-positioning.md
     ├── connectors-vs-connections.md
     ├── dimensions-and-events.md
@@ -145,29 +151,31 @@ docs/
 ## Files written so far
 
 - `docs/getting-started/what-is-dpuse.md`
+- `docs/getting-started/find-your-way-around.md`
 - `docs/getting-started/quick-start.md`
 - `docs/getting-started/account-setup.md`
-- `docs/concepts/app-architecture.md`
 - `docs/concepts/data-positioning.md`
 - `docs/concepts/connectors-vs-connections.md`
 - `docs/concepts/dimensions-and-events.md`
 - `docs/concepts/plugins.md`
 - `docs/concepts/glossary.md`
-- `docs/plugins/connector-plugin.md` (stub)
-- `docs/plugins/presenter-plugin.md` (stub)
-- `docs/plugins/tutorial-plugin.md` (stub)
+- `docs/develop/app-architecture.md`
+- `docs/develop/building-connectors.md` (stub)
+- `docs/develop/connector-plugin.md` (stub)
+- `docs/develop/presenter-plugin.md` (stub)
+- `docs/develop/tutorial-plugin.md` (stub)
 
 ---
 
 ## Phased build plan
 
-| Phase | Content                               | Status      |
-| ----- | ------------------------------------- | ----------- |
-| 1     | Concepts + Getting Started            | Done        |
-| 2     | Workbench user guides (one per stage) | Not started |
-| 3     | Account + Manage Configs              | Not started |
-| 4     | API reference                         | Not started |
-| 5     | Ingest script (D1 + RAG pipeline)     | Not started |
+| Phase | Content                            | Status      |
+| ----- | ---------------------------------- | ----------- |
+| 1     | Concepts + Getting Started         | Done        |
+| 2     | Studio user guides (one per stage) | Not started |
+| 3     | Account + Manage Configuration     | Not started |
+| 4     | API reference                      | Not started |
+| 5     | Ingest script (D1 + RAG pipeline)  | Not started |
 
 ---
 
@@ -213,6 +221,6 @@ audience: user | developer | admin
 | Event / Event Query | A time-based occurrence captured from data, linked to dimensions                                   |
 | Presentation        | A structured space for exploring and documenting data                                              |
 | Data App            | A packaged application built on top of data models                                                 |
-| Knowledge component | The AI chat + knowledge search half of DPUse                                                       |
+| Assistant           | The right-hand half of DPUse: the AI chat and the library                                          |
 | RAG                 | Retrieval-Augmented Generation — how the AI chat grounds answers in KB content                     |
 | Tool (AI)           | A structured capability the AI chat can invoke — the AI-surface equivalent of a UI action          |

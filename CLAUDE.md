@@ -36,6 +36,8 @@ the AI chat, which may quote a single section on its own.
   Encoding Works". Section headings are sentence case: "Choose an encoding".
 - **Each section stands alone.** The AI chat may quote one section without the rest, so a section never depends on
   "above" or "below". Link to another page rather than repeating it.
+- **No `---` between sections.** VitePress already draws a line above every `##` heading, so a horizontal rule
+  adds a second line.
 - **Tables only for lookups**, such as a list of options and what each means. Never put reasoning in a table cell.
   A table cell holds a few words.
 

@@ -1,6 +1,6 @@
 ---
 title: Presenter Plugin — Structure and Development
-section: Plugins
+section: Develop
 tags: [presenter, plugin, development, custom, display, visualisation]
 audience: developer
 ---
@@ -13,7 +13,7 @@ audience: developer
 
 A presenter plugin defines how data is rendered and interacted with in DPUse presentations and data apps. Where the data pipeline determines what data is available, a presenter plugin determines how that data is displayed — the visual components, layout options, and interactive behaviours that appear when building or viewing a presentation.
 
-Presenter plugins are loaded dynamically at runtime and registered as available display options within the workbench.
+Presenter plugins are loaded dynamically at runtime and registered as available display options within the Studio.
 
 ## Topics to be documented
 
@@ -29,5 +29,3 @@ Presenter plugins are loaded dynamically at runtime and registered as available 
 ## Related
 
 - [Plugins](../concepts/plugins.md)
-- [Explore Presentations — Overview](../workbench/explore-presentations/overview.md)
-- [Build Data Apps — Overview](../workbench/build-data-apps/overview.md)

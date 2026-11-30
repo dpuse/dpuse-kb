@@ -1,6 +1,6 @@
 ---
 title: Connector Plugin — Structure and Development
-section: Plugins
+section: Develop
 tags: [connector, plugin, development, custom, driver, vendor, product]
 audience: developer
 ---
@@ -31,4 +31,3 @@ When DPUse needs to access data from a vendor product, it loads the relevant con
 
 - [Plugins](../concepts/plugins.md)
 - [Connectors and Connections](../concepts/connectors-vs-connections.md)
-- [Manage Connectors](../manage-configs/connectors.md)

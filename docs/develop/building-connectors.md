@@ -1,10 +1,8 @@
 ---
 title: Building Connectors
-section: connectors
+section: Develop
 audience: developer
 ---
-
-# Building Connectors
 
 DPUse connectors are TypeScript plugins that implement the Connector API. Any developer can build a connector for a data source not yet supported by the DPUse team.
 

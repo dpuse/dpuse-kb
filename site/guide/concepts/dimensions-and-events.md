@@ -72,5 +72,3 @@ This produces a model that is both structurally clean and temporally rich: you k
 ## Related
 
 - [Data Positioning](./data-positioning.md)
-- [Assemble Dimensions — Overview](../workbench/assemble-dimensions/overview.md)
-- [Contextualise Data — Overview](../workbench/contextualise-data/overview.md)

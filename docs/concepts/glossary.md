@@ -7,7 +7,10 @@ audience: user
 
 This glossary defines the terms used throughout DPUse documentation. Where a concept has a dedicated page, the entry links to it.
 
----
+## A
+
+**Assistant**
+The right-hand pane in DPUse, holding the AI chat and the library of these pages. You open and close it with **Assistant** in the top-right corner, and can show it beside the Studio or on its own.
 
 ## C
 
@@ -28,14 +31,12 @@ See [Connectors and Connections](./connectors-vs-connections.md).
 A configuration that supplies additional business logic or reference data to the data positioning pipeline. Contexts are used in the Contextualise Data stage to enrich dimensions with information that does not come directly from the source system.
 
 **Contextualise Data**
-The workbench stage where you add event-based context to your data models. See [Contextualise Data](../workbench/contextualise-data/overview.md).
-
----
+The Studio stage where you add event-based context to your data models.
 
 ## D
 
 **Data App**
-A packaged application built on top of DPUse data models — typically a presentation or dashboard — intended for use by internal teams or external customers. Data apps are built in the Build Data Apps stage of the workbench.
+A packaged application built on top of DPUse data models — typically a presentation or dashboard — intended for use by internal teams or external customers. Data apps are built in the Build Data Apps stage of the Studio.
 
 **Data Positioning**
 The overarching concept behind DPUse: the process of moving raw data from source systems through structured transformation stages until it is in a form that can be acted on. See [Data Positioning](./data-positioning.md).
@@ -48,12 +49,10 @@ A curated data model representing a business entity, built from one or more data
 
 See [Dimensions and Events](./dimensions-and-events.md).
 
----
-
 ## E
 
 **Engine**
-The DPUse engine is the compute layer that executes connector logic, processes data views, and evaluates dimensions and event queries. It runs as a background worker loaded by the workbench at runtime.
+The DPUse engine is the compute layer that executes connector logic, processes data views, and evaluates dimensions and event queries. It runs as a background worker loaded by the Studio at runtime.
 
 **Event**
 Something that happened at a point in time, captured by an event query. Events add temporal context to dimensions, enabling analysis of what occurred, when, and in relation to which entities.
@@ -63,15 +62,6 @@ See [Dimensions and Events](./dimensions-and-events.md).
 **Event Query**
 A configuration that defines how to identify and capture occurrences of a business event from your data. An event query specifies the source data to query, the criteria for what constitutes the event, the timestamp to use, and the dimensions the event relates to.
 
----
-
-## K
-
-**Knowledge Pane**
-The right-hand panel in the DPUse interface, containing the AI chat assistant, documentation library, and application information. The Knowledge Pane can be viewed alongside the Workbench or independently.
-
----
-
 ## P
 
 **Presentation**
@@ -80,14 +70,10 @@ A structured space for exploring and documenting data from your models. Presenta
 **Presenter**
 A configuration that defines how data is displayed in a presentation or data app. Presenters control the visual and structural representation of your data models.
 
----
-
 ## R
 
 **RAG (Retrieval-Augmented Generation)**
 The technique used by DPUse's AI chat to ground its responses in accurate, up-to-date information. When you ask the assistant a question, it retrieves relevant content from the knowledge base before generating a response — rather than relying solely on what the underlying language model was trained on.
-
----
 
 ## S
 
@@ -97,7 +83,8 @@ An authenticated period of use within DPUse. A session begins when you sign in a
 **Source Layer**
 The first of three layers in the DPUse data positioning pipeline, concerned with establishing access to data: connectors, connections, and data views. See [Data Positioning](./data-positioning.md).
 
----
+**Studio**
+The primary working environment in DPUse, where you build and manage your data positioning pipeline. The Studio is organised into five areas: Establish Data Views, Contextualise Data, Explore Presentations, Build Data Apps, and Manage Configuration.
 
 ## T
 
@@ -107,16 +94,7 @@ An authentication credential used by DPUse. Session tokens maintain your signed-
 **Transform Layer**
 The second of three layers in the data positioning pipeline, where raw data is shaped into business models: assembling dimensions and contextualising data with events. See [Data Positioning](./data-positioning.md).
 
----
-
 ## V
 
 **Visualise Layer**
 The third of three layers in the data positioning pipeline, where positioned data is explored and deployed: presentations and data apps. See [Data Positioning](./data-positioning.md).
-
----
-
-## W
-
-**Workbench**
-The primary working environment in DPUse, where you build and manage your data positioning pipeline. The Workbench is organised into six stages: Establish Data Views, Assemble Dimensions, Contextualise Data, Explore Presentations, Build Data Apps, and Manage Configs.

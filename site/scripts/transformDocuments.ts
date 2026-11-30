@@ -79,8 +79,15 @@ function generateIndex(destinationDirectory: string): void {
 }
 
 fs.rmSync(GUIDE_DIRECTORY, { recursive: true, force: true });
-copyDirectory(SOURCE_DIRECTORY, GUIDE_DIRECTORY, ['connectors']); // connectors/ has its own pipeline below
+copyDirectory(SOURCE_DIRECTORY, GUIDE_DIRECTORY, ['connectors', 'develop']); // connectors/ has its own pipeline below
 console.log(`Transformed docs from ${SOURCE_DIRECTORY} → ${GUIDE_DIRECTORY}`);
+
+// Pages for developers get their own top-level section, so the guide holds only pages for users.
+const DEVELOP_SOURCE_DIRECTORY = path.join(SOURCE_DIRECTORY, 'develop');
+const DEVELOP_DIRECTORY = path.resolve(import.meta.dirname, '../develop');
+fs.rmSync(DEVELOP_DIRECTORY, { recursive: true, force: true });
+copyDirectory(DEVELOP_SOURCE_DIRECTORY, DEVELOP_DIRECTORY);
+console.log(`Transformed docs from ${DEVELOP_SOURCE_DIRECTORY} → ${DEVELOP_DIRECTORY}`);
 
 generateIndex(GUIDE_DIRECTORY);
 console.log(`Generated guide/index.md`);

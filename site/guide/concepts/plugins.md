@@ -21,7 +21,7 @@ DPUse currently supports three types of plugin:
 | ------------- | ------------------------------------------------------------------------- |
 | **Connector** | Enables DPUse to communicate with a vendor product as a data source       |
 | **Presenter** | Defines how data is rendered and displayed in presentations and data apps |
-| **Tutorial**  | Provides guided, interactive learning experiences within the workbench    |
+| **Tutorial**  | Provides guided, interactive learning experiences within the Studio       |
 
 ### Connector plugins
 
@@ -31,15 +31,15 @@ See [Connectors and Connections](./connectors-vs-connections.md) for a full expl
 
 ### Presenter plugins
 
-Presenter plugins control how data is rendered in presentations and data apps. They define the visual and interactive components available when building a presentation, allowing different display modes, chart types, or layout behaviours to be added without changing the core workbench.
+Presenter plugins control how data is rendered in presentations and data apps. They define the visual and interactive components available when building a presentation, allowing different display modes, chart types, or layout behaviours to be added without changing the core Studio.
 
-See [Presenter Plugin — Structure and Development](../plugins/presenter-plugin.md).
+See [Presenter Plugin — Structure and Development](/develop/presenter-plugin).
 
 ### Tutorial plugins
 
-Tutorial plugins provide structured, interactive guidance within the workbench. They can surface contextual instructions, step-by-step walkthroughs, and embedded learning content at the point of need, without requiring users to leave the application.
+Tutorial plugins provide structured, interactive guidance within the Studio. They can surface contextual instructions, step-by-step walkthroughs, and embedded learning content at the point of need, without requiring users to leave the application.
 
-See [Tutorial Plugin — Structure and Development](../plugins/tutorial-plugin.md).
+See [Tutorial Plugin — Structure and Development](/develop/tutorial-plugin).
 
 ## Custom plugins
 
@@ -50,6 +50,6 @@ Custom plugin development documentation will be published here as that capabilit
 ## Related
 
 - [Connectors and Connections](./connectors-vs-connections.md)
-- [Connector Plugin — Structure and Development](../plugins/connector-plugin.md)
-- [Presenter Plugin — Structure and Development](../plugins/presenter-plugin.md)
-- [Tutorial Plugin — Structure and Development](../plugins/tutorial-plugin.md)
+- [Connector Plugin — Structure and Development](/develop/connector-plugin)
+- [Presenter Plugin — Structure and Development](/develop/presenter-plugin)
+- [Tutorial Plugin — Structure and Development](/develop/tutorial-plugin)

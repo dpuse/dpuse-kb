@@ -1,66 +1,68 @@
 ---
 title: Quick Start
 section: Getting Started
-tags: [setup, workflow, first steps]
+tags: [setup, workflow, first steps, data view]
 audience: user
 ---
 
-## Overview
+This quick start walks you through your first data view, using sample files that come with DPUse. You'll pick a file, check how DPUse reads it, load its records and save your work. You don't need an account to follow it.
 
-This guide walks you through the core DPUse workflow end to end. By the end you will have connected to a data source, built a basic data model, and explored your data — which is the foundation everything else builds on.
+## Start a data view
 
-## Before you begin
+A data view is how you bring data into DPUse. You build one in **Establish Data Views**, the first area of the Studio.
 
-You need a DPUse account. If you don't have one yet, see [Account Setup](./account-setup.md).
+1. In the Studio, select **Establish Data Views**.
+2. Select **Data View** to add a new data view.
 
-## Step 1 — Set up a connector
+The new data view opens at its first step, **Select Connection**. The steps along the top show where you are.
 
-A **connector** is a template that defines how DPUse integrates with a type of data source. Before you can connect to any data, you need to confirm that the right connector is configured.
+## Choose a connection
 
-1. Open the Workbench and navigate to **Manage Configs > Connectors**.
-2. Check whether a connector exists for your data source type.
-3. If not, contact your administrator — connectors are set up at the organisation level.
+A connection is how DPUse reaches a data source, such as a Dropbox account or a database. Some connections are ready to use without signing in. **DPUse File Store Emulator** is one of them. It holds sample files, so it's a safe place to start.
 
-> See [Connectors and Connections](../concepts/connectors-vs-connections.md) for the distinction between connectors and connections.
+1. In the list of connections, select **DPUse File Store Emulator**.
+2. Select **Select**.
 
-## Step 2 — Create a connection
+DPUse moves to the next step, **Select File**, and lists the connection's folders.
 
-A **connection** is a live link from a connector to a specific data source instance — for example, a particular database or a specific account in a SaaS platform.
+## Pick a file and check the preview
 
-1. Navigate to **Manage Configs > Connections** (or use the Connection dialog in the Workbench toolbar).
-2. Select the connector type you want to use.
-3. Provide the credentials and configuration required for your specific source.
-4. Save and verify the connection.
+In the **Select File** step, you choose the file you want and check that DPUse reads it correctly.
 
-## Step 3 — Establish a Data View
+1. Open **Application**, then **HR**, then **Workforce**.
+2. Select **engagements.csv**. DPUse shows its first records as a table.
+3. Check **Format** and **Encoding** above the preview. DPUse works these out for you.
 
-A **data view** is a window into a connected data source. It lets you select which data objects you want to work with and inspect their content.
+If the preview looks wrong, see [How DPUse Reads a File](../concepts/reading-a-file.md). If letters look garbled, such as `CafÃ©` instead of `Café`, see [How File Encoding Works](../concepts/file-encoding.md).
 
-1. Navigate to **Establish Data Views** in the Workbench.
-2. Create a new data view and select the connection you just set up.
-3. Browse the available data items and select what you need.
-4. Use the **Audit Content** step to confirm the data looks correct.
-5. Use **Investigate** to explore the raw data before modelling it.
+## Load the data
 
-## Step 4 — Assemble a Dimension
+When the preview looks right, you load every record in the file.
 
-A **dimension** is a curated data model — a clean, structured representation of a business entity (like a customer, a product, or a transaction) built from one or more data views.
+1. Select **Explore**.
+2. DPUse moves to the **Explore Data** step and loads the records. You can select **Stop** to end the load early.
+3. Scroll through the records to check them.
 
-1. Navigate to **Assemble Dimensions**.
-2. Create a new dimension and give it a descriptive name.
-3. Map fields from your data view into the dimension structure.
-4. Configure and verify the dimension to confirm it is reading correctly.
+## Save your data view
 
-## Step 5 — Explore a Presentation
+DPUse doesn't keep your data view until you save it.
 
-A **presentation** is how you view and document your data. It can range from a simple data exploration space to a structured document with charts, tables, and narrative.
+1. Select **Save**.
 
-1. Navigate to **Explore Presentations**.
-2. Open or create a presentation connected to your dimension.
-3. Explore the data, add structure, and document your findings.
+Your data view now appears in the list in **Establish Data Views**. If you aren't signed in, DPUse keeps it in this browser. Anyone using this browser while signed out can see it. When you sign in, DPUse offers to move it into your account. Select **Move to account** to do that.
 
-## What's next
+## Sign in to keep your work
 
-- Add event context with [Contextualise Data](../workbench/contextualise-data/overview.md)
-- Build something shareable with [Build Data Apps](../workbench/build-data-apps/overview.md)
-- Ask the AI assistant questions about your data in the [Knowledge Pane](../knowledge-pane/chat.md)
+Signing in keeps your data views in your account. It also lets you use connections that need your own sign-in, such as Dropbox or Google Drive.
+
+1. Select the session button.
+2. Sign in with Apple, GitHub, Google, Microsoft or your email address.
+
+For more about accounts, see [Account Setup](./account-setup.md).
+
+## Keep going
+
+- **Contextualise Data**: Relate your data to the business events it describes.
+- **Explore Presentations**: Browse the presentations available to you.
+- **Assistant**: Ask questions in the chat, or search these pages in the library.
+- [Connectors](/connectors/): See every data source DPUse can connect to.
