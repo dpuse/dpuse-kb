@@ -19,21 +19,12 @@ hero:
           link: https://my.dpuse.app
 
 features:
-    - title: Source
-      details: Bring data in from any source with flexible connector plugins.
-    - title: Contextualise
-      details: Build reusable entities and events from your data — customers, transactions, measures — and derive consistent, comparable insights from them.
-    - title: Explore Results
-      details: Surface positioned data in predefined presentations for fast, consistent access.
-    - title: Build Data Apps
-      details: Build custom presentations and data apps using your preferred toolsets, guided by practical recipes with step-by-step instructions and code.
+    - title: Follow the Workflow
+      details: Establish data views from your sources, contextualise them into the events your business runs on, then explore them in presentations or build data apps of your own.
+    - title: Work Your Way
+      details: Work through the Studio's step-by-step screens, or ask the Assistant's chat to look into your connections and preview their data. On a wide screen, use both side by side.
+    - title: Start in Your Browser
+      details: Nothing to install and no account needed to start. DPUse works with datasets of any size on an ordinary computer.
+    - title: Extend It with Plugins
+      details: Connectors, presenters, tools and cookbooks are plugins, so DPUse grows to fit your sources and your toolsets.
 ---
-
-## Getting Started
-
-You can get started using VitePress right away using `npx`!
-
-```sh
-npm init
-npx vitepress init
-```

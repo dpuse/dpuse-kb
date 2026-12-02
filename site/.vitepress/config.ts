@@ -67,16 +67,21 @@ export default defineConfig({
                     ]
                 },
                 {
-                    text: 'Establish Data Views',
+                    text: 'Studio',
                     items: [
-                        { text: 'How DPUse Reads a File', link: '/guide/concepts/reading-a-file' },
-                        { text: 'How File Encoding Works', link: '/guide/concepts/file-encoding' }
+                        {
+                            text: 'Establish Data Views',
+                            items: [
+                                { text: 'How DPUse Reads a File', link: '/guide/concepts/reading-a-file' },
+                                { text: 'How File Encoding Works', link: '/guide/concepts/file-encoding' }
+                            ]
+                        },
+                        { text: 'Contextualise Data', items: [] },
+                        { text: 'Explore Presentations', items: [] },
+                        { text: 'Build Data Apps', items: [] },
+                        { text: 'Manage Configuration', items: [] }
                     ]
                 },
-                { text: 'Contextualise Data', items: [] },
-                { text: 'Explore Presentations', items: [] },
-                { text: 'Build Data Apps', items: [] },
-                { text: 'Manage Configuration', items: [] },
                 { text: 'Assistant', items: [] },
                 {
                     text: 'Manage Account and Data',
