@@ -1,6 +1,6 @@
 ---
 title: How File Encoding Works
-section: Concepts
+section: Establish Data Views
 tags: [file, encoding, character set, utf-8, preview, data view]
 audience: user
 ---

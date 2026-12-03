@@ -1,11 +1,9 @@
 ---
 title: How DPUse Reads a File
-section: Concepts
+section: Establish Data Views
 tags: [file, preview, format, encoding, data view]
 audience: user
 ---
-
-# How DPUse Reads a File
 
 When you open a file in a data view, DPUse looks at it and works out how to read it. It shows what it found in the **Format** and **Encoding** options above the preview. This page explains how DPUse decides, so you can tell when to step in.
 

@@ -1,13 +1,13 @@
 ---
 title: Find Your Way Around
 section: Getting Started
-tags: [studio, assistant, session, layout, navigation]
+tags: [workbench, studio, assistant, session, layout, navigation]
 audience: user
 ---
 
 # Find Your Way Around
 
-DPUse has two sides. The **Studio** on the left is where you work with your data. The **Assistant** on the right is where you chat with an AI and read these pages. This page shows you what's on screen and how to move between the two.
+The DPUse **Workbench** is the app you open in your browser. It has two halves. The **Studio** on the left is where you work with your data. The **Assistant** on the right is where you chat with an AI and read these pages. This page shows you what's on screen and how to move between the two.
 
 ## Use the Studio
 
@@ -23,7 +23,7 @@ The Studio has five options. On a wide screen, they're in the option bar down it
 
 The Studio's home screen lists the same options. The first three are numbered as steps 1 to 3, because you usually work through them in that order.
 
-To build your first data view, see the [Quick Start](./quick-start.md).
+To build your first data view, see the [Quick Start Tutorial](./quick-start.md).
 
 ## Use the Assistant
 

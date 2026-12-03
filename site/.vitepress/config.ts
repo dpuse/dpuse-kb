@@ -58,22 +58,55 @@ export default defineConfig({
         sidebar: {
             '/guide/': [
                 {
-                    text: 'Get Started',
+                    text: 'Getting Started',
                     items: [
                         { text: 'What is DPUse?', link: '/guide/getting-started/what-is-dpuse' },
                         { text: 'Find Your Way Around', link: '/guide/getting-started/find-your-way-around' },
-                        { text: 'Quick Start', link: '/guide/getting-started/quick-start' },
+                        { text: 'Quick Start Tutorial', link: '/guide/getting-started/quick-start' },
                         { text: 'Account Setup', link: '/guide/getting-started/account-setup' }
                     ]
                 },
                 {
-                    text: 'Studio',
+                    text: 'Using the Studio',
                     items: [
                         {
                             text: 'Establish Data Views',
                             items: [
-                                { text: 'How DPUse Reads a File', link: '/guide/concepts/reading-a-file' },
-                                { text: 'How File Encoding Works', link: '/guide/concepts/file-encoding' }
+                                { text: 'Establish Data Views', link: '/guide/studio/establish-data-views/' },
+                                { text: 'Manage Your Data Views', link: '/guide/studio/establish-data-views/manage-data-views' },
+                                {
+                                    text: '1. Select Connection',
+                                    collapsed: false,
+                                    items: [{ text: 'Select a Connection', link: '/guide/studio/establish-data-views/select-connection' }]
+                                },
+                                {
+                                    text: '2. Select Item',
+                                    collapsed: false,
+                                    items: [
+                                        { text: 'Select and Preview an Item', link: '/guide/studio/establish-data-views/select-item' },
+                                        { text: 'How DPUse Reads a File', link: '/guide/studio/establish-data-views/reading-a-file' },
+                                        { text: 'How File Encoding Works', link: '/guide/studio/establish-data-views/file-encoding' },
+                                        { text: 'Choose the Table in a File', link: '/guide/studio/establish-data-views/choose-a-table' },
+                                        { text: 'Audit an Item', link: '/guide/studio/establish-data-views/audit-an-item' },
+                                        { text: 'Check Column Types', link: '/guide/studio/establish-data-views/check-column-types' }
+                                    ]
+                                },
+                                {
+                                    text: '3. Explore Data',
+                                    collapsed: false,
+                                    items: [
+                                        { text: 'Load and Explore Data', link: '/guide/studio/establish-data-views/explore-data' },
+                                        { text: 'Column Details', link: '/guide/studio/establish-data-views/column-details' }
+                                    ]
+                                },
+                                {
+                                    text: 'Reference',
+                                    collapsed: false,
+                                    items: [
+                                        { text: 'Supported File Formats', link: '/guide/studio/establish-data-views/file-formats' },
+                                        { text: 'Data Types', link: '/guide/studio/establish-data-views/data-types' }
+                                    ]
+                                }
                             ]
                         },
                         { text: 'Contextualise Data', items: [] },
@@ -82,9 +115,9 @@ export default defineConfig({
                         { text: 'Manage Configuration', items: [] }
                     ]
                 },
-                { text: 'Assistant', items: [] },
+                { text: 'Using the Assistant', items: [] },
                 {
-                    text: 'Manage Account and Data',
+                    text: 'Managing Your Account & Data',
                     items: [{ text: 'Data Privacy & Security', link: '/guide/concepts/dataPrivacySecurity' }]
                 },
                 {

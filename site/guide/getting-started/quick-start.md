@@ -1,11 +1,11 @@
 ---
-title: Quick Start
+title: Quick Start Tutorial
 section: Getting Started
 tags: [setup, workflow, first steps, data view]
 audience: user
 ---
 
-# Quick Start
+# Quick Start Tutorial
 
 This quick start walks you through your first data view, using sample files that come with DPUse. You'll pick a file, check how DPUse reads it, load its records and save your work. You don't need an account to follow it.
 
@@ -35,7 +35,7 @@ In the **Select File** step, you choose the file you want and check that DPUse r
 2. Select **engagements.csv**. DPUse shows its first records as a table.
 3. Check **Format** and **Encoding** above the preview. DPUse works these out for you.
 
-If the preview looks wrong, see [How DPUse Reads a File](../concepts/reading-a-file.md). If letters look garbled, such as `CafÃ©` instead of `Café`, see [How File Encoding Works](../concepts/file-encoding.md).
+If the preview looks wrong, see [How DPUse Reads a File](../studio/establish-data-views/reading-a-file.md). If letters look garbled, such as `CafÃ©` instead of `Café`, see [How File Encoding Works](../studio/establish-data-views/file-encoding.md).
 
 ## Load the data
 

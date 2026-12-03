@@ -2,7 +2,7 @@
 
 ## What this project is
 
-`dpuse-kb` is the documentation source for DPUse — a data positioning studio. It contains markdown files that are:
+`dpuse-kb` is the documentation source for DPUse and its app, the Workbench. It contains markdown files that are:
 
 1. **Written to Cloudflare KV** (the `KB` namespace) so dpuse-api can serve them to the app
 2. **Uploaded to Cloudflare AI Search** to support the Assistant's chat
@@ -16,7 +16,7 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
 
 | Project     | Role                                                              |
 | ----------- | ----------------------------------------------------------------- |
-| `dpuse-app` | Vue 3 frontend — the Studio and the Assistant                     |
+| `dpuse-app` | Vue 3 frontend — the Workbench (Studio and Assistant)             |
 | `dpuse-api` | Cloudflare Workers backend — API, auth, AI chat, RAG, D1          |
 | `dpuse-kb`  | This project — documentation markdown files and ingestion scripts |
 
@@ -39,7 +39,7 @@ and deploy the site from the `publish.yml` workflow, through the `deploy` script
 
 ## DPUse application architecture
 
-DPUse has two halves sharing a common functional core, plus a session layer that underpins both. The full description,
+The DPUse app is the **Workbench**. It has two halves, the Studio and the Assistant, sharing a common functional core, plus a session layer that underpins both. The full description,
 for developers, is in [docs/develop/app-architecture.md](docs/develop/app-architecture.md). User pages describe only what
 the app does today, never the plans below.
 
@@ -110,6 +110,19 @@ docs/
 ├── studio/
 │   ├── overview.md
 │   ├── establish-data-views/
+│   │   ├── index.md
+│   │   ├── manage-data-views.md
+│   │   ├── select-connection.md
+│   │   ├── select-item.md
+│   │   ├── reading-a-file.md
+│   │   ├── file-encoding.md
+│   │   ├── choose-a-table.md
+│   │   ├── audit-an-item.md
+│   │   ├── check-column-types.md
+│   │   ├── explore-data.md
+│   │   ├── column-details.md
+│   │   ├── file-formats.md
+│   │   └── data-types.md
 │   ├── assemble-dimensions/
 │   ├── contextualise-data/
 │   ├── explore-presentations/
@@ -154,6 +167,19 @@ docs/
 - `docs/getting-started/find-your-way-around.md`
 - `docs/getting-started/quick-start.md`
 - `docs/getting-started/account-setup.md`
+- `docs/studio/establish-data-views/index.md`
+- `docs/studio/establish-data-views/manage-data-views.md`
+- `docs/studio/establish-data-views/select-connection.md`
+- `docs/studio/establish-data-views/select-item.md`
+- `docs/studio/establish-data-views/reading-a-file.md`
+- `docs/studio/establish-data-views/file-encoding.md`
+- `docs/studio/establish-data-views/choose-a-table.md`
+- `docs/studio/establish-data-views/audit-an-item.md`
+- `docs/studio/establish-data-views/check-column-types.md`
+- `docs/studio/establish-data-views/explore-data.md`
+- `docs/studio/establish-data-views/column-details.md`
+- `docs/studio/establish-data-views/file-formats.md`
+- `docs/studio/establish-data-views/data-types.md`
 - `docs/concepts/data-positioning.md`
 - `docs/concepts/connectors-vs-connections.md`
 - `docs/concepts/dimensions-and-events.md`
@@ -221,6 +247,8 @@ audience: user | developer | admin
 | Event / Event Query | A time-based occurrence captured from data, linked to dimensions                                   |
 | Presentation        | A structured space for exploring and documenting data                                              |
 | Data App            | A packaged application built on top of data models                                                 |
-| Assistant           | The right-hand half of DPUse: the AI chat and the library                                          |
+| Workbench           | The DPUse app, made of two halves: the Studio and the Assistant                                    |
+| Studio              | The left-hand half of the Workbench: the data positioning workflow                                 |
+| Assistant           | The right-hand half of the Workbench: the AI chat and the library                                  |
 | RAG                 | Retrieval-Augmented Generation — how the AI chat grounds answers in KB content                     |
 | Tool (AI)           | A structured capability the AI chat can invoke — the AI-surface equivalent of a UI action          |

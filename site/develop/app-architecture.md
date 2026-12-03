@@ -1,13 +1,13 @@
 ---
 title: Application Architecture
 section: Develop
-tags: [architecture, studio, assistant, session, ai, tools]
+tags: [architecture, workbench, studio, assistant, session, ai, tools]
 audience: developer
 ---
 
 # Application Architecture
 
-The DPUse app has two halves, the Studio and the Assistant, built on one shared core and a session that underlies both. This page describes how they fit together today and where the design is heading. For a user's view of the same screen, see [Find Your Way Around](/guide/getting-started/find-your-way-around).
+The DPUse app, the **Workbench**, has two halves, the Studio and the Assistant, built on one shared core and a session that underlies both. This page describes how they fit together today and where the design is heading. For a user's view of the same screen, see [Find Your Way Around](/guide/getting-started/find-your-way-around).
 
 ## Two halves, one core
 

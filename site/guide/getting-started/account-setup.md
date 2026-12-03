@@ -56,4 +56,4 @@ Account deletion is available from the account settings panel. Deleting your acc
 
 ## Related
 
-- [Quick Start](./quick-start.md)
+- [Quick Start Tutorial](./quick-start.md)

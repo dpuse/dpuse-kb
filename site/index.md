@@ -15,7 +15,7 @@ hero:
           text: What is DPUse?
           link: /guide/getting-started/what-is-dpuse
         - theme: brand
-          text: Open Workbench
+          text: Open your Workbench
           link: https://my.dpuse.app
 
 features:
