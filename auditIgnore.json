@@ -1,15 +1,4 @@
 {
-    "advisories": [
-        {
-            "id": "GHSA-587h-7wmj-h5pm",
-            "reason": "'launch-editor', bundled in 'vite' 5, used by VitePress 1.x, which affects only the local dev server on Windows",
-            "reviewBy": "2026-12-31"
-        },
-        {
-            "id": "GHSA-37g9-w4hg-h9qr",
-            "reason": "'ws', pinned by 'miniflare' in 'wrangler', which is used here only to deploy the site to Cloudflare and opens no WebSocket",
-            "reviewBy": "2026-12-31"
-        }
-    ],
+    "advisories": [],
     "shippedAdvisories": []
 }
