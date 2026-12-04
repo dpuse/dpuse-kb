@@ -21,7 +21,9 @@ On a narrow screen, the preview replaces the list. Select the back button, named
 
 DPUse starts a preview as soon as you select an item. A preview reads only the start of the item, so it's quick even for a large file. For a file, that's about the first 64 KB. For a table, it's the first 50 records.
 
-The status at the bottom says how much was previewed, such as "Previewed 120 records" or "Previewed all 20 records".
+The status at the bottom says how many records the preview shows, such as "Showing the first 120 records" or "Showing all 20 records".
+
+![The Select File step showing engagements.csv from Application, HR, Workforce, with its records in the Table tab](./images/select-item.png)
 
 The preview has up to four tabs:
 

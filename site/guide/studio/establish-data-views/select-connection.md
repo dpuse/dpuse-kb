@@ -29,6 +29,8 @@ The detail beside the list tells you about the selected connection:
 - **Used By**: the data views that use it
 - **Connector**: the name, version and category of the connector behind it
 
+![The Select Connection step, with DPUse File Store Emulator selected in the list of connections and its detail beside it](./images/select-connection.png)
+
 For the difference between a connector and a connection, see [Connectors and Connections](../../concepts/connectors-vs-connections.md).
 
 ## Sign in to a connection again

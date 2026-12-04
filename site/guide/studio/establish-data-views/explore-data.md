@@ -39,6 +39,8 @@ Use the two tabs at the right of the toolbar:
 - **Table** shows the records. Scroll to see more. Columns you chose to ignore aren't shown.
 - **Details** shows a summary of the data view: its item, how it's read, and what the audit and load found.
 
+![The Explore Data step after loading all records of engagements.csv, with the records in the Table tab](./images/explore-data.png)
+
 ## Look at a column
 
 Select a column's name to see its details, or use **Find a column**. The details show the column's values and formats. See [Column Details](./column-details.md).

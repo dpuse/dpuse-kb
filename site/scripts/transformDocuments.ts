@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const SOURCE_DIRECTORY = path.resolve(import.meta.dirname, '../../docs');
 const GUIDE_DIRECTORY = path.resolve(import.meta.dirname, '../guide');
+const IMAGE_EXTENSIONS = new Set(['.gif', '.jpg', '.jpeg', '.png', '.svg', '.webp']);
 
 function copyDirectory(sourceDirectory: string, destinationDirectory: string, excludedNames: string[] = []) {
     fs.mkdirSync(destinationDirectory, { recursive: true });
@@ -16,6 +17,8 @@ function copyDirectory(sourceDirectory: string, destinationDirectory: string, ex
         } else if (entry.name.endsWith('.md')) {
             const content = fs.readFileSync(sourcePath, 'utf-8');
             fs.writeFileSync(destinationPath, transform(content));
+        } else if (IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+            fs.copyFileSync(sourcePath, destinationPath); // Pages link their screenshots by a relative path, so each image goes where its page goes.
         }
     }
 }
