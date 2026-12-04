@@ -5,7 +5,7 @@ tags: [data view, select item, select file, preview, format, encoding, delimiter
 audience: user
 ---
 
-**Select Item** is the second step of a data view. You choose the file, table or API endpoint you want, and check that DPUse reads it correctly. The step is named **Select File**, **Select Table** or **Select API Endpoint**, to match what your connection holds.
+**Select File** is the second step of a data view. You choose the file, table or API endpoint you want, and check that DPUse reads it correctly. For a connection that holds tables or API endpoints, the step is named **Select Table** or **Select API Endpoint** instead.
 
 ## Find your item
 

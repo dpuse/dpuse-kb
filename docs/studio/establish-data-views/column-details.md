@@ -54,7 +54,7 @@ The **Values** tab lists the column's values, with how often each one appears.
 
 - **Invalid Values** come first, when there are any. The tab's name shows how many in red.
 - **Valid Values** follow. Numbers and dates show as a chart of how many fall in each range. Other values show the most common first.
-- **Lowest** and **Highest** list the smallest and largest values, so you can spot odd ones at either end.
+- **Lowest** and **Highest** list the smallest and largest values, so you can spot odd ones at either end. When there are few enough values to list them all, one **In Order** list shows them instead, smallest first.
 
 ![The Values tab for the score column, with a chart of the values by range and each value listed in order](./images/column-values.png)
 

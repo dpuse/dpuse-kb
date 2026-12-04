@@ -96,7 +96,7 @@ export default defineConfig({
                                     items: [{ text: 'Select a Connection', link: '/guide/studio/establish-data-views/select-connection' }]
                                 },
                                 {
-                                    text: '2. Select Item',
+                                    text: '2. Select File',
                                     collapsed: false,
                                     items: [
                                         { text: 'Select and Preview an Item', link: '/guide/studio/establish-data-views/select-item' },

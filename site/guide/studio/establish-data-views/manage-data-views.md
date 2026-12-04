@@ -12,13 +12,15 @@ This page shows you how to open, rename, save and delete your data views, and wh
 ## Open a data view
 
 1. In **Establish Data Views**, select a data view in the list or the diagram. Its detail opens beside it.
-2. Select **Open**.
+2. Select **Open** at the bottom of the screen.
 
 DPUse opens the data view at **Explore Data**. If its records haven't been loaded yet, it opens at the item step instead, so you can check the item first.
 
 You can also open a data view by selecting it twice in quick succession, or with the arrow on its card.
 
 ![The detail of a data view, with its connection, folder, item and store, and its columns](./images/data-view-detail.png)
+
+The numbered arrows beside the connection, the item and the store go to the step that changes them: **1** to **Select Connection**, **2** to the item step and **3** to **Explore Data**.
 
 ## Rename or describe a data view
 
@@ -27,7 +29,7 @@ You can also open a data view by selecting it twice in quick succession, or with
 3. Change the **Label** or the **Description**.
 4. Select **Save**.
 
-![The edit dialog, with the Label and Description fields](./images/edit-data-view.png)
+![The edit dialog, with the Label and Description fields and the Save button](./images/edit-data-view.png)
 
 If you close the dialog without saving, your edits are dropped. A description helps you and others remember what the data view shows and what it's for.
 

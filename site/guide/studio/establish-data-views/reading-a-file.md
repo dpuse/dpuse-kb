@@ -47,14 +47,16 @@ DPUse works out the encoding before the format. So when the encoding is wrong, t
 
 ## See what DPUse found
 
-Open the **Format** or **Encoding** list. The first choice is **Auto**. It shows what DPUse found, and how, in brackets. For example:
+Where there's room, the toolbar above the preview shows the **Format** and **Encoding** DPUse is using. A value in grey italics is one DPUse found for you, rather than one you chose.
+
+![The Format and Encoding lists in the toolbar, outlined, showing Delimited text and utf-8 in grey italics](./images/read-settings.png)
+
+To see how DPUse found it, open the **Format** or **Encoding** list. The first choice is **Auto**. It shows what DPUse found, and how, in brackets. For example:
 
 - **JSON (auto, JSON syntax)** ─ the text is valid JSON.
 - **utf-8-sig (auto, byte order mark)** ─ the file starts with a marker that names its encoding.
 
 DPUse uses Auto until you choose something else.
-
-![The toolbar above the preview, with the Format, Encoding, Parser, Value delimiter, Headers and Store lists, then the view tabs. The Format and Encoding lists are outlined](./images/read-settings.png)
 
 ## Fix a preview that looks wrong
 

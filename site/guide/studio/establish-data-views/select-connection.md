@@ -14,7 +14,7 @@ audience: user
 1. In the list of connections, select the one you want. Its detail opens beside the list.
 2. Select **Select**, or the arrow on the connection's card.
 
-DPUse moves to the next step, **Select Item**. **Select** stays dimmed until you've picked a connection.
+DPUse moves to the next step, **Select File**. **Select** stays dimmed until you've picked a connection.
 
 Some connections are ready to use without signing in. **DPUse File Store Emulator** is one of them, and holds sample files you can try.
 
