@@ -54,6 +54,8 @@ Open the **Format** or **Encoding** list. The first choice is **Auto**. It shows
 
 DPUse uses Auto until you choose something else.
 
+![The toolbar above the preview, with the Format, Encoding, Parser, Value delimiter, Headers and Store lists, then the view tabs](./images/read-settings.png)
+
 ## Fix a preview that looks wrong
 
 Work through these in order, because fixing one can fix the next.

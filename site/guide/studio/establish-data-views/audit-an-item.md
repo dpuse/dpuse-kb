@@ -29,6 +29,8 @@ DPUse doesn't audit for you. You choose when, and how much.
 
 A size larger than the item is dimmed. A larger audit takes longer, but tells you more.
 
+![The Audit menu open below the toolbar, with sizes from 64 KiB to All](./images/audit-menu.png)
+
 ## Follow an audit
 
 The status at the bottom shows how many records the audit has read, and how long it has taken.

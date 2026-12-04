@@ -18,12 +18,16 @@ DPUse opens the data view at **Explore Data**. If its records haven't been loade
 
 You can also open a data view by selecting it twice in quick succession, or with the arrow on its card.
 
+![The detail of a data view, with its connection, folder, item and store, and its columns](./images/data-view-detail.png)
+
 ## Rename or describe a data view
 
 1. Select the data view to show its detail.
 2. Select the pencil beside its name.
 3. Change the **Label** or the **Description**.
 4. Select **Save**.
+
+![The edit dialog, with the Label and Description fields](./images/edit-data-view.png)
 
 If you close the dialog without saving, your edits are dropped. A description helps you and others remember what the data view shows and what it's for.
 

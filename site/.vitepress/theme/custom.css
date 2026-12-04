@@ -2,3 +2,9 @@ html,
 body {
     overscroll-behavior: none;
 }
+
+/* The enlarged screenshot opens above the navigation bar, which would otherwise cover its top. */
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+    z-index: 100;
+}

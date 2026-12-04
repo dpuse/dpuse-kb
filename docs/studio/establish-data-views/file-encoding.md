@@ -62,6 +62,8 @@ DPUse reads the whole file when you audit or load it, using the same encoding as
 3. Pick the encoding with the fewest unreadable characters whose text looks right. Check a few names or words with accents.
 4. Select **Use encoding**.
 
+![The Compare Encodings window for windows-1252_names.csv, with the likely encodings on the left and the file read with windows-1252 on the right](./images/compare-encodings.png)
+
 If none of the likely encodings looks right, choose one from the full list in the **Encoding** list. It's grouped by language or region, such as Western, Cyrillic or Japanese.
 
 DPUse saves your choice with the data view, and uses it whenever it reads the file.

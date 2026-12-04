@@ -58,6 +58,8 @@ The **Values** tab lists the column's values, with how often each one appears.
 - **Valid Values** follow. Numbers and dates show as a chart of how many fall in each range. Other values show the most common first.
 - **Lowest** and **Highest** list the smallest and largest values, so you can spot odd ones at either end.
 
+![The Values tab for the score column, with a chart of the values by range and each value listed in order](./images/column-values.png)
+
 When a column has very many different values, DPUse lists only some of them, and some counts are estimates. The tab says when this happens.
 
 ## Check the formats

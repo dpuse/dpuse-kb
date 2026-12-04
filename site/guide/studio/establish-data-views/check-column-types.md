@@ -16,6 +16,8 @@ DPUse works out what kind of data each column holds, such as text, numbers or da
 
 To jump to a column by name, select the search icon (**Find a column**) and type part of its name. Use the arrows in the details to move to the previous or next column.
 
+![The details of the joined column, with its value counts, its facts and its Data type set to Date (auto)](./images/column-detail.png)
+
 ## Change a column's data type
 
 The **Data type** list starts on **Auto**, followed by the type DPUse detected. Choose another type or subtype to change it. For the full list, see [Data Types](./data-types.md).

@@ -41,6 +41,8 @@ Select **List** or **Diagram** at the top of the screen to change how your data 
 
 Select a data view in either view to see its detail beside the list or diagram.
 
+![The Diagram view, with the DPUse File Store Emulator connection linked to engagements.csv and its store](./images/data-view-diagram.png)
+
 ## Read a data view card
 
 Each card in the list shows:
@@ -48,6 +50,8 @@ Each card in the list shows:
 - the data view's name and the category of its connector, such as **File Store**
 - its connection, folder and item
 - the store its records load into, with "not loaded yet" until you load them
+
+![A data view card for engagements.csv, from the DPUse File Store Emulator connection](./images/data-view-card.png)
 
 A bar along the bottom of the card shows how much of the item has been audited. It's green when the whole item has been audited and blue when part of it has. Where DPUse can't tell an item's size, such as a table in a database, the card says **Partly audited** instead. See [Audit an Item](./audit-an-item.md).
 

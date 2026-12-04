@@ -16,6 +16,8 @@ A JSON or JSON Lines file can hold data inside other data, such as a list of ord
 
 The tab shows the file as a tree, starting from **Whole file**. A list shows how many items it holds. An object shows how many keys it has. Select a line to open the parts inside it.
 
+![The Structure tab for people.json, with Whole file read as the table and its 20 items listed below it](./images/structure-tab.png)
+
 If the file has more than one part that could be a table, the status says so, such as "3 tables found. Choose one to preview its records."
 
 ## Pick the part that reads as rows
