@@ -31,6 +31,22 @@ export default defineConfig({
     outDir: '.vitepress/dist',
     ignoreDeadLinks: true, // KB docs contain internal app links; transform script will rewrite these.
 
+    // Screenshots are captured at twice their size on screen, so they stay sharp on high-resolution displays. Each is
+    // shown at half its width in pixels, the size it has in the app, rather than enlarged to fill the column.
+    markdown: {
+        config(md) {
+            const renderImage = md.renderer.rules.image!;
+            md.renderer.rules.image = (tokens, index, options, env: { path: string }, self) => {
+                const source = tokens[index]!.attrGet('src') ?? '';
+                if (/^\.{1,2}\/.+\.png$/i.test(source)) {
+                    tokens[index]!.attrSet('width', String(readPngWidth(path.resolve(path.dirname(env.path), source)) / 2));
+                    tokens[index]!.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
+                }
+                return renderImage(tokens, index, options, env, self);
+            };
+        }
+    },
+
     themeConfig: {
         externalLinkIcon: true, // Adds an arrow icon next to external links automatically.
         footer: {
@@ -211,6 +227,18 @@ export default defineConfig({
 });
 
 // ── Helpers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// A PNG's width sits in its header, as four bytes from byte 16.
+function readPngWidth(filePath: string): number {
+    const header = Buffer.alloc(20);
+    const fileDescriptor = fs.openSync(filePath, 'r');
+    try {
+        fs.readSync(fileDescriptor, header, 0, 20, 0);
+    } finally {
+        fs.closeSync(fileDescriptor);
+    }
+    return header.readUInt32BE(16);
+}
 
 function buildContextAreasSidebar(): { text: string; link: string; items?: { text: string; link: string }[] }[] {
     const jsonPath = path.resolve(import.meta.dirname, '../scripts/defaultContext.json');

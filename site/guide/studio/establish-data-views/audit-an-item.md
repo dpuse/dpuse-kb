@@ -29,7 +29,7 @@ DPUse doesn't audit for you. You choose when, and how much.
 
 A size larger than the item is dimmed. A larger audit takes longer, but tells you more.
 
-![The Audit menu open below the toolbar, with sizes from 64 KiB to All](./images/audit-menu.png)
+![The Audit menu open below the toolbar, with the Audit button outlined and sizes from 64 KiB to All](./images/audit-menu.png)
 
 ## Follow an audit
 
