@@ -50,7 +50,7 @@ async function uploadToAISearch(filePath: string, raw: string): Promise<void> {
     const slug = toSlug(filePath);
 
     const form = new FormData();
-    form.append('file', new Blob([raw], { type: 'text/plain' }), path.basename(filePath));
+    form.append('file', new Blob([raw], { type: 'text/plain' }), `${slug}.md`); // The item's key. A bare file name would let the two 'index.md' pages overwrite each other.
 
     // NOTE: metadata field format is not fully documented by Cloudflare.
     // If uploads succeed but metadata is missing, check the Items API reference
