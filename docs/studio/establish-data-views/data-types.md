@@ -5,9 +5,11 @@ tags: [data view, column, data type, subtype, text, number, date, boolean]
 audience: user
 ---
 
-Every column in a data view has a data type, which says what kind of value it holds. DPUse picks one when it reads the item, and you can change it. Use this page to look up the types and subtypes you can choose from the **Data type** list.
+Every column in a data view has a data type, which describes the kind of value it holds. DPUse chooses a type when it reads the item, and you can change it. Use this page to look up the types and subtypes in the **Data type** list.
 
 ## Choose a data type
+
+Choose the type that matches the values in a column:
 
 | Type      | Holds                                 |
 | --------- | ------------------------------------- |
@@ -16,11 +18,11 @@ Every column in a data view has a data type, which says what kind of value it ho
 | Date/Time | Dates, times, or both                 |
 | Boolean   | Yes or no, such as `true` and `false` |
 
-A column DPUse can't place shows **Unknown**. You can't choose Unknown yourself.
+A column whose type DPUse can't identify shows **Unknown**. You can't choose Unknown yourself.
 
 ## Choose a subtype
 
-A subtype says more precisely what a column holds. If you choose only the type, DPUse uses Plain text, Integer or Date time.
+A subtype describes more precisely what a column holds. If you choose only the type, DPUse uses Plain text, Integer or Date time.
 
 - **Text**: Plain text, Email, URL, UUID, ULID, IPv4 address, IPv6 address, IP range, MAC address, IBAN, ISBN, Payment card number, Hex colour, JSON, Country code, Currency code, Language code.
 - **Number**: Integer, Decimal, Big integer.

@@ -1,55 +1,53 @@
 ---
 title: Plugins
 section: Concepts
-tags: [plugin, connector, presenter, tutorial, extensibility, custom plugin]
+tags: [plugin, connector, presenter, cookbook, tool, extensibility]
 audience: user
 ---
 
 # Plugins
 
-## What plugins are
+## Understand plugins
 
-DPUse is extended through **plugins** — self-contained modules that are dynamically loaded by the application at runtime to add specific capabilities. Rather than building every possible integration and feature directly into the core application, the plugin system allows DPUse to be extended in a structured and consistent way.
+DPUse uses **plugins** to add specific capabilities, such as reaching a data source or showing a chart. A plugin is a self-contained module that the app loads only when it's needed. DPUse can then add new data sources and features without changing the core app.
 
-Each plugin type has a defined interface that it must implement. DPUse loads the plugin at runtime, calls it through that interface, and the plugin handles the rest — the core application does not need to know the details of any specific integration or feature.
+Each type of plugin follows a defined interface. DPUse loads the plugin and calls it through that interface, and the plugin handles the details.
 
-## Plugin types
+## Know the plugin types
 
-DPUse currently supports three types of plugin:
+DPUse has four types of plugin. Each has its own list in **Manage Configuration**, where you can see the ones available to you.
 
-| Plugin type   | Purpose                                                                   |
-| ------------- | ------------------------------------------------------------------------- |
-| **Connector** | Enables DPUse to communicate with a vendor product as a data source       |
-| **Presenter** | Defines how data is rendered and displayed in presentations and data apps |
-| **Tutorial**  | Provides guided, interactive learning experiences within the Studio       |
+| Plugin type   | Purpose                                                   |
+| ------------- | --------------------------------------------------------- |
+| **Connector** | Reaches a data source, such as Dropbox or a database      |
+| **Presenter** | Holds the ready-made presentations you can explore        |
+| **Cookbook**  | Holds recipes for building data apps with other tools     |
+| **Tool**      | Does a specialist job, such as reading a file or charting |
 
-### Connector plugins
+### Connect to data sources
 
-Connector plugins are the integration layer between DPUse and external data sources. Each connector plugin targets a specific vendor product — Dropbox, Google Drive, Microsoft OneDrive — and implements the protocol, authentication, and data operations needed to communicate with it.
+Connector plugins link DPUse to your data sources. Each one works with a specific product, such as Dropbox, Google Drive or Microsoft OneDrive. It handles signing in to that product and reading its data.
 
-See [Connectors and Connections](./connectors-vs-connections.md) for a full explanation of how connector plugins and connections work together.
+See [Connectors and Connections](./connectors-vs-connections.md) to learn how connectors and connections work together.
 
-### Presenter plugins
+### Explore presentations
 
-Presenter plugins control how data is rendered in presentations and data apps. They define the visual and interactive components available when building a presentation, allowing different display modes, chart types, or layout behaviours to be added without changing the core Studio.
+Presenter plugins hold the presentations you see in **Explore Presentations**, such as charts and tables.
 
-See [Presenter Plugin — Structure and Development](/develop/presenter-plugin).
+### Build data apps
 
-### Tutorial plugins
+Cookbook plugins hold recipes that guide you through building data apps of your own with tools you already know. See the [Cookbooks](/cookbooks/) section.
 
-Tutorial plugins provide structured, interactive guidance within the Studio. They can surface contextual instructions, step-by-step walkthroughs, and embedded learning content at the point of need, without requiring users to leave the application.
+### Use specialist tools
 
-See [Tutorial Plugin — Structure and Development](/develop/tutorial-plugin).
+Tool plugins do specialist jobs for the rest of DPUse. For example, tools read CSV and JSON files, work out a file's text encoding, preview files and draw charts. You don't use a tool directly. DPUse loads it when a connector, a presentation or a screen needs it.
 
-## Custom plugins
+## Know what isn't available yet
 
-The plugin system is designed to be open. The intent is that developers will be able to build and register their own connector, presenter, and tutorial plugins — extending DPUse to support new data sources, display formats, or learning content without requiring changes to the core platform.
-
-Custom plugin development documentation will be published here as that capability becomes available.
+You can't add plugins of your own yet. DPUse provides every plugin you see in **Manage Configuration**.
 
 ## Related
 
 - [Connectors and Connections](./connectors-vs-connections.md)
 - [Connector Plugin — Structure and Development](/develop/connector-plugin)
 - [Presenter Plugin — Structure and Development](/develop/presenter-plugin)
-- [Tutorial Plugin — Structure and Development](/develop/tutorial-plugin)

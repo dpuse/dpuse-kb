@@ -7,15 +7,15 @@ audience: developer
 
 # Application Architecture
 
-The DPUse app, the **Workbench**, has two halves, the Studio and the Assistant, built on one shared core and a session that underlies both. This page describes how they fit together today and where the design is heading. For a user's view of the same screen, see [Find Your Way Around](/guide/getting-started/find-your-way-around).
+The DPUse app, the **Workbench**, gives users two ways to work with their data, the Studio and the Assistant, built on one shared core and a session that underlies both. This page describes how they fit together today and where the design is heading. For a user's view of the same screen, see [Find Your Way Around](/guide/getting-started/find-your-way-around).
 
-## Two halves, one core
+## Two ways to work, one core
 
 The **Studio** is the conventional interface: panels, forms, buttons and step-by-step workflows. It fills the left pane.
 
-The **Assistant** is the conversational interface: an AI chat and a library. It fills the right pane.
+The **Assistant** is the conversational interface. It fills the right pane and holds two panels: the AI chat, and the Library for searching and browsing the help.
 
-The two halves are meant to share one functional core. The Studio surfaces it through its screens. The Assistant surfaces it through **tools**, which are capabilities the AI calls on the user's behalf, each described so the AI can reason about when to use it.
+The Studio and the chat share one functional core. The Studio surfaces it through its screens. The chat surfaces it through **tools**, which are capabilities the AI calls on the user's behalf, each described so the AI can reason about when to use it. The tools are client tools: they run in the browser and call the same engine worker as the Studio.
 
 The aim is that anything a user can do in the Studio, they can also do through the chat. That isn't true yet. Today the chat's tools can:
 
@@ -31,8 +31,8 @@ The chat can't yet create or save a data view, contextualise data or open a pres
 The Studio has five options, reached from its option bar and its home screen:
 
 - **Establish Data Views**: connect to a data source, choose an item, check how it's read, and load its records.
-- **Contextualise Data**: map data from several data views to the events in a context model.
-- **Explore Presentations**: view data through ready-made presentations supplied by presenter plugins.
+- **Contextualise Data**: browse context models and create event queries. Linking an event query to data views isn't built yet.
+- **Explore Presentations**: view ready-made presentations supplied by presenter plugins. They render each presenter's sample data, not the user's.
 - **Build Data Apps**: follow cookbook recipes to build apps of your own. This screen is still a placeholder.
 - **Manage Configuration**: browse the connectors, context models, presenters, cookbooks and tools available.
 
@@ -43,11 +43,11 @@ The first three form the workflow, shown as steps 1 to 3 on the Studio home scre
 The Assistant has two parts:
 
 - **Chat**: an AI assistant with access to the tools listed above. It can also answer questions, using the knowledge base as context.
-- **Library**: a searchable list of documents, connectors, context models and data views.
+- **Library**: a search and browse panel over the help documents, connectors, context models and data views. It can show beside the chat when the Assistant is at least 640px wide, and beside the Studio on a wide screen, so it supports work in both.
 
 ## Session
 
-The session underlies both halves. It covers signing in and registering, signing out, account management and session lifecycle handling.
+The session underlies both the Studio and the Assistant. It covers signing in, signing out, account management and session lifecycle handling. Registering, the social and passkey sign-in buttons, session refresh and every **Manage account** panel except **Preferences** aren't built yet. When a session expires, the user is signed out without a notice.
 
 Signing in is optional. A guest can build and save data views, which are kept in the browser. After signing in, the app offers to move them into the account. Connections that need the user's own sign-in, such as Dropbox, are only available to a signed-in user.
 

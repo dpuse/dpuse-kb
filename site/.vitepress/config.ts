@@ -63,7 +63,7 @@ export default defineConfig({
             { text: 'Presenters', link: '/presenters/' },
             { text: 'Cookbooks', link: '/cookbooks/' },
             { text: 'Tools', link: '/tools/' },
-            { text: 'Develop', link: '/develop/app-architecture', activeMatch: '/develop/' },
+            { text: 'Developers', link: '/develop/app-architecture', activeMatch: '/develop/' },
             { text: 'Blog', link: '/blog/' }
         ],
 
@@ -74,21 +74,21 @@ export default defineConfig({
         sidebar: {
             '/guide/': [
                 {
-                    text: 'Getting Started',
+                    text: 'Get Started',
                     items: [
-                        { text: 'What is DPUse?', link: '/guide/getting-started/what-is-dpuse' },
+                        { text: 'About DPUse', link: '/guide/getting-started/what-is-dpuse' },
                         { text: 'Find Your Way Around', link: '/guide/getting-started/find-your-way-around' },
                         { text: 'Quick Start Tutorial', link: '/guide/getting-started/quick-start' },
-                        { text: 'Account Setup', link: '/guide/getting-started/account-setup' }
+                        { text: 'Set Up Your Account', link: '/guide/getting-started/account-setup' }
                     ]
                 },
                 {
-                    text: 'Using the Studio',
+                    text: 'Use the Studio',
                     items: [
                         {
                             text: 'Establish Data Views',
                             items: [
-                                { text: 'Establish Data Views', link: '/guide/studio/establish-data-views/' },
+                                { text: 'Overview', link: '/guide/studio/establish-data-views/' },
                                 { text: 'Manage Your Data Views', link: '/guide/studio/establish-data-views/manage-data-views' },
                                 {
                                     text: '1. Select Connection',
@@ -131,17 +131,17 @@ export default defineConfig({
                         { text: 'Manage Configuration', items: [] }
                     ]
                 },
-                { text: 'Using the Assistant', items: [] },
+                { text: 'Use the Assistant', items: [] },
                 {
-                    text: 'Managing Your Account & Data',
-                    items: [{ text: 'Data Privacy & Security', link: '/guide/concepts/dataPrivacySecurity' }]
+                    text: 'Manage Your Account and Data',
+                    items: [{ text: 'Data Privacy and Security', link: '/guide/concepts/data-privacy-security' }]
                 },
                 {
                     text: 'Concepts',
                     items: [
                         { text: 'Data Positioning', link: '/guide/concepts/data-positioning' },
-                        { text: 'Dimensions & Events', link: '/guide/concepts/dimensions-and-events' },
-                        { text: 'Connectors vs Connections', link: '/guide/concepts/connectors-vs-connections' },
+                        { text: 'Entities and Events', link: '/guide/concepts/entities-and-events' },
+                        { text: 'Connectors and Connections', link: '/guide/concepts/connectors-vs-connections' },
                         { text: 'Plugins', link: '/guide/concepts/plugins' }
                     ]
                 },
@@ -150,7 +150,7 @@ export default defineConfig({
                     items: [{ text: 'Glossary', link: '/guide/concepts/glossary' }]
                 }
             ],
-            '/connectors/': [{ text: 'Introduction', items: [{ text: 'What is a Connector?', link: '/connectors/' }] }, ...buildConnectorsSidebar()],
+            '/connectors/': [{ text: 'Introduction', items: [{ text: 'Connectors', link: '/connectors/' }] }, ...buildConnectorsSidebar()],
             '/context/': [
                 {
                     text: 'Introduction',
@@ -199,8 +199,7 @@ export default defineConfig({
                     text: 'Plugins',
                     items: [
                         { text: 'Connector Plugin', link: '/develop/connector-plugin' },
-                        { text: 'Presenter Plugin', link: '/develop/presenter-plugin' },
-                        { text: 'Tutorial Plugin', link: '/develop/tutorial-plugin' }
+                        { text: 'Presenter Plugin', link: '/develop/presenter-plugin' }
                     ]
                 },
                 {

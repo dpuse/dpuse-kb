@@ -5,27 +5,24 @@ tags: [connector, overview]
 audience: user
 ---
 
-# Connectors
+A connector is a plugin that lets DPUse work with a specific product as a data source, such as Dropbox or a database. It works like a driver. DPUse provides the connectors, and you use one through a connection to an account or source.
 
-A connector is a plugin that enables DPUse to communicate with a specific vendor product as a data source. It works like a driver — you install the connector once, then create one or more connections using that connector to represent individual accounts or credentials.
+## See how connectors work
 
-## How connectors work
+Each connector offers a standard set of actions for its data source, such as listing items, previewing an item and loading its records. You choose a connection in the **Select Connection** step of **Establish Data Views**, and DPUse uses its connector to reach your data.
 
-Each connector implements a standard set of operations for its data source — listing files, retrieving records, streaming data, and so on. Once a connector is installed in your Studio you can create connections against it, then use those connections to build Data Views.
+## Check a connector's status
 
-## Connector status
+A connector that's still being developed shows a status tag beside its name:
 
-Connectors progress through a lifecycle before reaching general availability:
+| Status tag            | Meaning                                   |
+| --------------------- | ----------------------------------------- |
+| **alpha**             | An early version, which may change a lot  |
+| **beta**              | Mostly complete, but may still change     |
+| **release-candidate** | Nearly ready, with final checks under way |
+| No tag                | Generally available                       |
 
-| Status | Meaning |
-| ------ | ------- |
-| Pre-Alpha | Early prototype; breaking changes expected |
-| Alpha | Functional but incomplete; not suitable for production |
-| Beta | Feature-complete; may have known issues |
-| Release Candidate | Stable; final validation in progress |
-| General Availability | Production-ready |
+## Related
 
-## Related concepts
-
-- [Connectors vs Connections](/kb/concepts/connectors-vs-connections) — understand the distinction between a connector plugin and a connection config
-- [Plugins](/kb/concepts/plugins) — how connectors fit into the broader plugin system
+- [Connectors and Connections](/guide/concepts/connectors-vs-connections): Understand the difference between a connector and a connection.
+- [Plugins](/guide/concepts/plugins): See how connectors fit among the other types of plugin.

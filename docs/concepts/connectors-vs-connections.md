@@ -5,15 +5,15 @@ tags: [connector, connection, plugin, vendor, product, data source]
 audience: user
 ---
 
-Connectors are one type of DPUse plugin. For an overview of the plugin system, see [Plugins](./plugins.md).
+Connectors are one type of DPUse plugin. For an overview of how plugins work, see [Plugins](./plugins.md).
 
-## Vendors and products
+## Know how DPUse names data sources
 
-Before explaining connector plugins, it helps to understand how DPUse thinks about external data sources.
+Before you read about connector plugins, it helps to know how DPUse describes external data sources.
 
-A **vendor** is an organisation that provides one or more data products — for example, Dropbox, Google, or Microsoft.
+A **vendor** is an organisation that provides one or more data products, such as Dropbox, Google or Microsoft.
 
-A **product** is a specific service offered by a vendor that holds or exposes data — for example:
+A **product** is a specific service from a vendor that holds or provides data. For example:
 
 | Vendor    | Product            |
 | --------- | ------------------ |
@@ -21,46 +21,41 @@ A **product** is a specific service offered by a vendor that holds or exposes da
 | Google    | Google Drive       |
 | Microsoft | Microsoft OneDrive |
 
-Connector plugins connect DPUse to a specific **product** from a specific **vendor**. There is one connector plugin per product — a Dropbox connector, a Google Drive connector, a Microsoft OneDrive connector, and so on.
+Connector plugins connect DPUse to a specific **product** from a specific **vendor**. There's one connector plugin per product, so there's a Dropbox connector, a Google Drive connector, a Microsoft OneDrive connector and so on.
 
-## Connector plugins
+## Understand connector plugins
 
-A connector plugin is a dynamically loaded module that DPUse loads at runtime to enable communication with a particular vendor product. It functions like a driver — in the same way a database driver implements the protocol for talking to a specific database engine, a connector plugin implements everything needed to talk to a specific vendor product: the authentication flow, the API protocol, the data structures the product exposes, and the operations DPUse can perform against it.
+A connector plugin is a module that DPUse loads while it runs, so it can communicate with a particular vendor product. It works like a driver. A database driver handles everything needed to talk to a specific database engine. In the same way, a connector plugin handles everything needed to talk to a specific vendor product: the sign-in steps, the API protocol, the data structures the product provides, and the operations DPUse can perform on it.
 
-The plugin itself does not hold any account-specific credentials. It provides the capability to communicate with a product; a connection provides the parameters the plugin needs to open a channel.
+The plugin itself doesn't hold any account credentials. It provides the ability to communicate with a product, and a connection provides the details the plugin needs to open a channel.
 
-Not all connector plugins require authentication. Some — such as the Application Emulator and File Store Emulator — connect to local or simulated data sources that have no concept of accounts or credentials. These plugins still require a connection, but that connection holds no credentials and there is only ever one of them per plugin.
+Not all connector plugins need you to sign in. Some, such as the Application Emulator and File Store Emulator, connect to local or simulated data sources that have no accounts or credentials. These plugins still need a connection, but that connection holds no credentials, and there's only ever one per plugin.
 
-Connector plugins are installed and managed at the platform level. They are not something individual users create — they represent the set of vendor products your DPUse environment has been set up to support. From the **Manage Configuration > Connectors** area of the Studio you can see which connector plugins are available.
+DPUse provides the connector plugins, so you don't install or create them. To see which ones are available, open **Manage Configuration > Connectors** in the Studio.
 
-## Connections
+## Understand connections
 
-A **connection** is the stored configuration that a connector plugin uses to open a live channel to a data source. What that configuration contains depends on the plugin:
+A **connection** is the stored configuration that a connector plugin uses to open a live channel to a data source. What it contains depends on the plugin:
 
-- For plugins that connect to external vendor products, the connection holds credentials and account identifiers — the information needed to authenticate with a specific account
-- For plugins that connect to local or simulated sources (such as emulators), the connection holds only the minimal configuration needed to identify the plugin — no credentials are required
+- For plugins that connect to external vendor products, the connection holds credentials and account identifiers, which are the details needed to sign in to a specific account
+- For plugins that connect to local or simulated sources, such as emulators, the connection holds only the few settings needed to identify the plugin, and no credentials
 
-When DPUse needs to access data, it loads the relevant connector plugin and supplies it with the connection configuration. The plugin uses that configuration to open a live communication channel. The connection itself is the stored config; the plugin is what knows how to use it.
+When DPUse needs to reach data, it loads the relevant connector plugin and passes it the connection's configuration. The plugin uses that configuration to open a live channel. The connection is the stored configuration, and the plugin knows how to use it.
 
-**Authenticated connectors** can have any number of connections — one per account. For example, a single Dropbox connector plugin could support two connections:
+**Authenticated connectors** can have one connection for each account you sign in to. For example, the Dropbox connector can hold a connection to your personal Dropbox account and another to your work account. DPUse names them after the connector, such as "Dropbox" and "Dropbox (2)", and you can't rename them yet. If you sign in to the same account again, DPUse replaces that account's connection rather than adding a second one.
 
-- **Personal Dropbox** — credentials for your personal Dropbox account
-- **Work Dropbox** — credentials for your work Dropbox account
+**Unauthenticated connectors** support exactly one connection per plugin, because there are no accounts to tell apart. The Application Emulator and File Store Emulator are examples of this type.
 
-Both connections use the same plugin. What differs is the account they are configured for.
+Choose a connection in the **Select Connection** step of **Establish Data Views**. You can't yet add, hide or delete a connection there.
 
-**Unauthenticated connectors** support exactly one connection per plugin, since there are no accounts to differentiate. The Application Emulator and File Store Emulator are examples of this type.
+## See how connections feed data views
 
-You create and manage connections in the **Select Connection** step of **Establish Data Views**.
-
-## How they relate to data views
-
-When you establish a data view, you choose a connection as its source. The data view uses that connection — and therefore the underlying connector plugin — to fetch and display data from the product.
+When you establish a data view, you choose a connection as its source. The data view uses that connection, and so its connector plugin, to fetch data from the product and show it.
 
 This means:
 
-- Updating the credentials on a connection applies to all data views using it, without reconfiguring those views
-- You can create multiple connections for the same product account if you need to manage credentials separately across different parts of your workspace
+- When you sign in to a connection again, every data view that uses it carries on working, without being set up again.
+- Each connection's **Used By** list shows the data views that rely on it.
 
 ## Related
 

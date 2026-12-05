@@ -12,7 +12,7 @@ hero:
         alt: DPUse
     actions:
         - theme: alt
-          text: What is DPUse?
+          text: About DPUse
           link: /guide/getting-started/what-is-dpuse
         - theme: brand
           text: Open your Workbench

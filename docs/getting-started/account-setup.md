@@ -1,57 +1,57 @@
 ---
-title: Account Setup
-section: Getting Started
-tags: [account, authentication, tokens, preferences]
+title: Set Up Your Account
+section: Get Started
+tags: [account, sign in, sign out, session, appearance, language]
 audience: user
 ---
 
-## Creating an account
+Use the session button to sign in, choose how DPUse looks and manage the data it keeps in your browser. You don't need an account to start. Data views you save without signing in stay in this browser.
 
-DPUse accounts are created through the authentication flow accessed from the session button in the top right of the application. During sign-up you will provide an email address and create credentials. Once created, your account persists across sessions.
+## Open the session menu
 
-## Signing in
+Select the round session button in the bottom-left corner of the Workbench. The **Session** menu opens, with your settings and the options to sign in or out.
 
-Select the session button to open the authentication dialog. Enter your credentials to sign in. DPUse maintains a secure session token that refreshes automatically while you are active; you will be prompted to re-authenticate if your session expires.
+## Sign in
 
-## Account settings
+Sign in with the email address and password for your DPUse account.
 
-Once signed in, your account is accessible from the session menu. It is organised into several panels:
+1. In the **Session** menu, select **Sign in / Register**.
+2. Enter your email address, and then select **Continue**.
+3. Enter your password, and then select **Continue**.
 
-**Personal details**
-Your name and contact information associated with the account.
+The sign-in screen also shows buttons for a passkey, Apple, Google, GitHub and Microsoft, a **Forgot password?** link and a **Sign up** prompt. These don't work yet. You also can't create a new account in the app yet.
 
-**Subscription**
-Your current plan and usage limits. This determines which features and data volumes are available to you.
+Your session lasts for a set time. When it ends, DPUse signs you out without a notice, so sign in again to carry on.
 
-**Tokens and access**
-DPUse uses token-based authentication for API access. From this panel you can:
+## Move your saved work into your account
 
-- View your current session token status
-- Generate personal access tokens for use with the API or external integrations
-- Set token lifetimes and revoke tokens you no longer need
+When you sign in, DPUse checks for data views you saved in this browser without signing in. If it finds any, it asks whether to move them into your account:
 
-**Access control**
-Manage permissions associated with your account. Depending on your plan, this may include sharing access with teammates or setting role-based restrictions.
+- **Move to account**: The data views become part of your account.
+- **Keep separate**: The data views stay in this browser, where anyone who uses it without signing in can see them.
 
-**Preferences**
-Application-level settings including:
+## Choose how DPUse looks
 
-- Dark mode toggle
-- Language / locale selection
+Use the **Session** menu to set the look and language of the app:
 
-**Data service tokens**
-Tokens specific to connecting DPUse to external data services. These are separate from your personal access tokens and are used when establishing connections to partner data sources.
+- **Appearance**: Choose **System** to follow your device, or **Light** or **Dark**.
+- **Screen**: Select **Expand** to fill the whole screen, and **Collapse** to return. This option appears only when your browser supports it.
+- **Language**: Choose **English** or **Español**.
 
-**Activity**
-A log of recent account activity for audit and security review purposes.
+## Sign out
 
-**Sessions**
-Active sessions associated with your account. You can view and terminate individual sessions from here.
+Choose how to sign out in the **Session** menu:
 
-## Account deletion
+- **Sign out**: Ends your session. Any changes you haven't saved are lost.
+- **Sign out and remove my data**: Ends your session and removes your data views from this browser. You can't bring them back, because they aren't saved anywhere else.
 
-Account deletion is available from the account settings panel. Deleting your account is permanent and will remove all associated configurations, data views, and history. This action cannot be undone.
+To remove more of what DPUse keeps in your browser, see [Data Privacy and Security](../concepts/data-privacy-security.md).
+
+## Know what isn't available yet
+
+**Manage account** appears in the **Session** menu once you've signed in. Its panels are still being built. Only **Preferences** works today, and it lets you choose **English** or **Español**. **Delete account** doesn't work yet.
 
 ## Related
 
 - [Quick Start Tutorial](./quick-start.md)
+- [Data Privacy and Security](../concepts/data-privacy-security.md)

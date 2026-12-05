@@ -39,7 +39,7 @@ and deploy the site from the `publish.yml` workflow, through the `deploy` script
 
 ## DPUse application architecture
 
-The DPUse app is the **Workbench**. It has two halves, the Studio and the Assistant, sharing a common functional core, plus a session layer that underpins both. The full description,
+The DPUse app is the **Workbench**. It gives users two ways to work with their data, the Studio and the Assistant, which share a common functional core, plus a session layer that underpins both. The Studio is a traditional app: menus, panels and routes. The Assistant's chat does the same work by conversation, through AI tools that run the same code as the Studio. The full description,
 for developers, is in [docs/develop/app-architecture.md](docs/develop/app-architecture.md). User pages describe only what
 the app does today, never the plans below.
 
@@ -57,16 +57,21 @@ Establish Data Views, not in Manage Configuration.
 
 ### The Assistant (right pane)
 
-- **Chat** — an AI assistant. Its tools today only list and show connectors and connections, browse a connection's
-  items, preview an item and tell the local time.
-- **Library** — search over documents, connectors, context models and data views.
+- **Chat** — an AI assistant that works with the user's data. Its tools are client tools: they run in the browser and
+  call the same engine worker as the Studio (the preview tool sends the same `previewObject` request). Today they list
+  and show connectors and connections, browse a connection's items, preview an item and tell the local time. They
+  can't yet build or save a data view.
+- **Library** — search and navigation over the knowledge base (this help) and the connectors, context models and data
+  views. It supports work in both the Studio and the chat by showing beside either: beside the chat when the Assistant
+  is at least 640px wide (otherwise a Chat/Library switch shows one at a time), and beside the Studio when the screen
+  is wide enough for both sections.
 
-**Aim, not yet true:** the two halves share one functional core, surfaced through UI in the Studio and through AI tools
-in the chat, so anything a user can do in the Studio they can also do through the chat.
+**Aim, not yet true:** the chat's tools cover everything the Studio does, so anything a user can do in the Studio they
+can also do through the chat. User pages describe only the tools the chat has today.
 
 ### Session (shared foundation)
 
-Sign-in, registration, sign-out and account management, through the session button. Not part of either half. Signing in
+Sign-in, registration, sign-out and account management, through the session button. Not part of the Studio or the Assistant. Signing in
 is optional: guests can save data views in the browser and move them into an account later.
 
 ### Open questions (document with placeholders, do not resolve prematurely)
@@ -77,13 +82,14 @@ is optional: guests can save data views in the browser and move them into an acc
 
 ## Plugin system
 
-DPUse is extended through dynamically loaded **plugins**. Three types:
+DPUse is extended through dynamically loaded **plugins**. Four types, each listed in Manage Configuration:
 
 | Plugin type   | Purpose                                                                                |
 | ------------- | -------------------------------------------------------------------------------------- |
 | **Connector** | Enables communication with a vendor product as a data source. Functions like a driver. |
-| **Presenter** | Defines how data is rendered in presentations and data apps                            |
-| **Tutorial**  | Provides interactive guided learning within the Studio                                 |
+| **Presenter** | Holds the ready-made presentations shown in Explore Presentations                      |
+| **Cookbook**  | Holds recipes for building data apps with other tools                                  |
+| **Tool**      | Does a specialist job, such as parsing a file, decoding text or drawing a chart        |
 
 Custom plugin development is a planned future capability.
 
@@ -140,8 +146,7 @@ docs/
 │   ├── app-architecture.md
 │   ├── building-connectors.md ← stub
 │   ├── connector-plugin.md   ← stub
-│   ├── presenter-plugin.md   ← stub
-│   └── tutorial-plugin.md    ← stub
+│   └── presenter-plugin.md   ← stub
 ├── account/
 │   ├── authentication.md
 │   ├── subscription.md
@@ -154,7 +159,7 @@ docs/
 └── concepts/
     ├── data-positioning.md
     ├── connectors-vs-connections.md
-    ├── dimensions-and-events.md
+    ├── entities-and-events.md
     ├── plugins.md
     └── glossary.md
 ```
@@ -182,14 +187,13 @@ docs/
 - `docs/studio/establish-data-views/data-types.md`
 - `docs/concepts/data-positioning.md`
 - `docs/concepts/connectors-vs-connections.md`
-- `docs/concepts/dimensions-and-events.md`
+- `docs/concepts/entities-and-events.md`
 - `docs/concepts/plugins.md`
 - `docs/concepts/glossary.md`
 - `docs/develop/app-architecture.md`
 - `docs/develop/building-connectors.md` (stub)
 - `docs/develop/connector-plugin.md` (stub)
 - `docs/develop/presenter-plugin.md` (stub)
-- `docs/develop/tutorial-plugin.md` (stub)
 
 ---
 
@@ -234,21 +238,21 @@ audience: user | developer | admin
 
 ## Key DPUse concepts (vocabulary)
 
-| Term                | Definition                                                                                         |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| Data Positioning    | Moving raw data from source systems through Source → Transform → Visualise layers                  |
-| Plugin              | A dynamically loaded module that extends DPUse capabilities at runtime                             |
-| Connector plugin    | A plugin that functions as a driver for a specific vendor product                                  |
-| Connection          | Stored config (credentials, account identifiers) used by a connector plugin to open a live channel |
-| Vendor              | An organisation providing data products (e.g. Dropbox, Google, Microsoft)                          |
-| Product             | A specific data service from a vendor (e.g. Google Drive, Microsoft OneDrive)                      |
-| Data View           | A scoped selection of data from a connection                                                       |
-| Dimension           | A curated business-entity model built from data views                                              |
-| Event / Event Query | A time-based occurrence captured from data, linked to dimensions                                   |
-| Presentation        | A structured space for exploring and documenting data                                              |
-| Data App            | A packaged application built on top of data models                                                 |
-| Workbench           | The DPUse app, made of two halves: the Studio and the Assistant                                    |
-| Studio              | The left-hand half of the Workbench: the data positioning workflow                                 |
-| Assistant           | The right-hand half of the Workbench: the AI chat and the library                                  |
-| RAG                 | Retrieval-Augmented Generation — how the AI chat grounds answers in KB content                     |
-| Tool (AI)           | A structured capability the AI chat can invoke — the AI-surface equivalent of a UI action          |
+| Term                | Definition                                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| Data Positioning    | Moving raw data from source systems through Source → Transform → Visualise layers                    |
+| Plugin              | A dynamically loaded module that extends DPUse capabilities at runtime                               |
+| Connector plugin    | A plugin that functions as a driver for a specific vendor product                                    |
+| Connection          | Stored config (credentials, account identifiers) used by a connector plugin to open a live channel   |
+| Vendor              | An organisation providing data products (e.g. Dropbox, Google, Microsoft)                            |
+| Product             | A specific data service from a vendor (e.g. Google Drive, Microsoft OneDrive)                        |
+| Data View           | A scoped selection of data from a connection                                                         |
+| Entity              | A curated business-entity model built from data views                                                |
+| Event / Event Query | A time-based occurrence captured from data, linked to entities                                       |
+| Presentation        | A structured space for exploring and documenting data                                                |
+| Data App            | A packaged application built on top of data models                                                   |
+| Workbench           | The DPUse app: two ways to work with data, the Studio and the Assistant                              |
+| Studio              | The left-hand section of the Workbench: work with data through screens, menus and panels             |
+| Assistant           | The right-hand section of the Workbench: work with data through AI chat; built-in help and resources |
+| RAG                 | Retrieval-Augmented Generation — how the AI chat grounds answers in KB content                       |
+| Tool (AI)           | A structured capability the AI chat can invoke — the AI-surface equivalent of a UI action            |

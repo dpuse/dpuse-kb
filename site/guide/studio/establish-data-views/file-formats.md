@@ -7,7 +7,7 @@ audience: user
 
 # Supported File Formats
 
-DPUse can read some file formats as data today, and recognises others it can't read yet. Use this page to check whether DPUse can read your file. The **Format** list in the item step marks each format the same way.
+DPUse can read some file formats as data today, and it recognises others that it can't read yet. Use this page to check whether DPUse can read your file. The **Format** list in the item step marks each format in the same way.
 
 ## Check a format
 
@@ -26,11 +26,11 @@ DPUse can read some file formats as data today, and recognises others it can't r
 | SQLite                         | Binary      | Not yet                       |
 | Markdown (MD)                  | Document    | Shown as text, not as records |
 
-A file DPUse doesn't recognise at all, such as a PDF, is named by its type. You can preview it, but you can't use it in a data view.
+DPUse names a file it doesn't recognise at all, such as a PDF, by its type. You can preview the file, but you can't use it in a data view.
 
 ## Know what "Not yet" means
 
-DPUse recognises the file and tells you its format, but can't read it as records yet. In the **Format** list, these formats are dimmed. If you select such a file, **Explore** stays dimmed.
+A format marked "Not yet" is one that DPUse recognises and names, but can't read as records yet. These formats are dimmed in the **Format** list. If you select a file in one of these formats, **Explore** stays dimmed.
 
 To use the data now, save it from its own app as delimited text, such as CSV, and select that file instead.
 

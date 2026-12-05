@@ -7,65 +7,65 @@ audience: user
 
 # Glossary
 
-This glossary defines the terms used throughout DPUse documentation. Where a concept has a dedicated page, the entry links to it.
+Use this glossary to look up the terms used throughout the DPUse documentation. Where a term has its own page, the entry links to it.
 
 ## A
 
 **Assistant**
-The right-hand half of the Workbench, holding the AI chat and the library of these pages. You open and close it with **Assistant** in the top-right corner, and can show it beside the Studio or on its own.
+The right-hand section of the Workbench. It holds the chat, where you work with your data by asking an AI that uses the same tools as the Studio, and the **Library**, where you search or browse this help and your resources. The Library can appear beside the chat or the Studio, so you can look things up as you work. To show the Assistant, select **Assistant** in the top-right corner. On a wide screen, you can show it beside the Studio or on its own.
 
 **Audit**
-Reading an item further than its preview, up to the whole item, to check every value. An audit counts each column's values, finds issues, and shows whether a column appears to be a key. See [Audit an Item](../studio/establish-data-views/audit-an-item.md).
+Reading an item beyond its preview, up to the whole item, to check every value. An audit counts each column's values, finds issues and shows whether a column appears to be a key. See [Audit an Item](../studio/establish-data-views/audit-an-item.md).
 
 ## C
 
 **Config**
-A stored configuration object in DPUse. Configs represent the settings and definitions for entities like connections, connectors, data views, dimensions, event queries, and presenters. Configs are managed through the API and persisted in real time.
+A saved definition in DPUse, such as a connection, a data view or an event query. Your changes to a config are kept only when you select **Save**.
 
 **Connection**
-The stored configuration that a connector plugin uses to open a live channel to a data source. For authenticated connectors (those that require an account), the connection holds credentials and account identifiers — and one connector plugin can have multiple connections, one per account. For unauthenticated connectors (such as emulators), the connection holds only minimal configuration with no credentials, and only one connection per plugin is needed.
+The stored details a connector uses to reach a data source. For a connector that needs you to sign in, the connection holds the details of one account, so you can have a connection for each account. For a connector that doesn't, such as an emulator, there's one connection with no account details.
 
 See [Connectors and Connections](./connectors-vs-connections.md).
 
 **Connector**
-A template that defines how DPUse integrates with a type of data source. It specifies the protocol, authentication method, data format, and available operations for a category of system. Connectors are configured at the platform or organisation level.
+A plugin that lets DPUse work with a specific product as a data source, such as Dropbox or a database. It handles signing in to the product and reading its data. DPUse provides the connectors.
 
 See [Connectors and Connections](./connectors-vs-connections.md).
 
-**Context**
-A configuration that supplies additional business logic or reference data to the data positioning pipeline. Contexts are used in the Contextualise Data stage to enrich dimensions with information that does not come directly from the source system.
+**Context Model**
+A shared description of your business as areas, models, entities and events. Context models give data from different systems the same meaning. See them in **Manage Configuration**.
 
 **Contextualise Data**
-The Studio stage where you add event-based context to your data models.
+The Studio option where you give your data a shared meaning. Today, you can browse context models and create event queries there.
 
 ## D
 
 **Data App**
-A packaged application built on top of DPUse data models — typically a presentation or dashboard — intended for use by internal teams or external customers. Data apps are built in the Build Data Apps stage of the Studio.
+An app, such as a dashboard, that you build on your data with tools you already use, by following a cookbook recipe. The Studio's **Build Data Apps** screen is still being built. See the [Cookbooks](/cookbooks/) section.
 
 **Data Positioning**
-The overarching concept behind DPUse: the process of moving raw data from source systems through structured transformation stages until it is in a form that can be acted on. See [Data Positioning](./data-positioning.md).
+The main idea behind DPUse. It's the process of moving data from where it's created to where it can be used, by gathering it, combining it and using it. See [Data Positioning](./data-positioning.md).
 
 **Data View**
-A scoped selection of data from a connection. A data view specifies which data items (tables, objects, endpoints) you want to work with from a particular source, and provides tools to audit and investigate that data before modelling it. Data views are established in the Establish Data Views stage. See [Establish Data Views](../studio/establish-data-views/index.md).
-
-**Dimension**
-A curated data model representing a business entity, built from one or more data views. Dimensions abstract away the raw structure of source data and provide a clean, reusable representation of concepts like Customer, Product, or Transaction.
-
-See [Dimensions and Events](./dimensions-and-events.md).
+A clean table taken from one item in a connection, such as a file. A data view records how DPUse reads the item, and lets you audit and load its records. You set up data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
 
 ## E
 
 **Engine**
-The DPUse engine is the compute layer that executes connector logic, processes data views, and evaluates dimensions and event queries. It runs as a background worker loaded by the Studio at runtime.
+The part of DPUse that does the processing. It runs the connectors that preview, audit and load your items. It runs in the background in your browser, for the Studio and the chat alike.
+
+**Entity**
+Something your business deals with, such as an employee or a product, described in a context model. Context models come with their entities. You can't yet build an entity from your data views.
+
+See [Entities and Events](./entities-and-events.md).
 
 **Event**
-Something that happened at a point in time, captured by an event query. Events add temporal context to dimensions, enabling analysis of what occurred, when, and in relation to which entities.
+Something that happens at a point in time, such as a hire or a sale. A context model describes each event as part of an entity.
 
-See [Dimensions and Events](./dimensions-and-events.md).
+See [Entities and Events](./entities-and-events.md).
 
 **Event Query**
-A configuration that defines how to identify and capture occurrences of a business event from your data. An event query specifies the source data to query, the criteria for what constitutes the event, the timestamp to use, and the dimensions the event relates to.
+A config in **Contextualise Data** that picks out one event from a context model, with a name and description. You can't yet link an event query to the records in your data views.
 
 ## H
 
@@ -80,26 +80,29 @@ The thing a data view reads from a connection: a file, a table or an API endpoin
 ## L
 
 **Line**
-One line of text in a file. A header, an empty line and a comment are lines but not records, so DPUse counts lines and records apart.
+One line of text in a file. A header, an empty line and a comment are lines but not records, so DPUse counts lines and records separately.
 
 **Load**
 Reading every record of an item into a store in your browser, so you can explore it. See [Load and Explore Data](../studio/establish-data-views/explore-data.md).
 
 ## P
 
+**Plugin**
+A module that adds a capability to DPUse, loaded only when it's needed. DPUse has four types: connectors, presenters, cookbooks and tools. See [Plugins](./plugins.md).
+
 **Presentation**
-A structured space for exploring and documenting data from your models. Presentations can contain data tables, charts, narrative text, and other content built from dimensions and event queries.
+A ready-made view of data, such as a chart or a table, that you open in **Explore Presentations**. Today, each presentation shows sample data that comes with it, not your own data.
 
 **Presenter**
-A configuration that defines how data is displayed in a presentation or data app. Presenters control the visual and structural representation of your data models.
+A plugin that holds a set of presentations. See [Plugins](./plugins.md).
 
 **Preview**
-A quick first read of the start of an item, shown as soon as you select it. A preview lets you check that DPUse reads the item correctly before you audit or load it.
+A quick first read of the start of an item, shown as soon as you select it. Use a preview to check that DPUse reads the item correctly before you audit or load it.
 
 ## R
 
 **RAG (Retrieval-Augmented Generation)**
-The technique used by DPUse's AI chat to ground its responses in accurate, up-to-date information. When you ask the assistant a question, it retrieves relevant content from the knowledge base before generating a response — rather than relying solely on what the underlying language model was trained on.
+The technique DPUse's AI chat uses to base its answers on accurate, up-to-date information. When you ask the assistant a question, it finds relevant content in the knowledge base before it writes an answer. It doesn't rely only on what its language model was trained on.
 
 **Read**
 How DPUse interprets an item: its format, encoding, delimiters and headers. You see and change these choices above the preview. See [How DPUse Reads a File](../studio/establish-data-views/reading-a-file.md).
@@ -110,28 +113,17 @@ One entry of data, such as one person in a staff list. A file's records are usua
 ## S
 
 **Session**
-An authenticated period of use within DPUse. A session begins when you sign in and is maintained by a token that refreshes automatically. You can view and manage active sessions from your account settings.
-
-**Source Layer**
-The first of three layers in the DPUse data positioning pipeline, concerned with establishing access to data: connectors, connections, and data views. See [Data Positioning](./data-positioning.md).
+The time you're signed in to DPUse. A session starts when you sign in and lasts for a set time. When it ends, DPUse signs you out. See [Set Up Your Account](../getting-started/account-setup.md).
 
 **Studio**
-The left-hand half of the Workbench, where you build and manage your data positioning pipeline. The Studio is organised into five areas: Establish Data Views, Contextualise Data, Explore Presentations, Build Data Apps, and Manage Configuration.
+The left-hand section of the Workbench, where you work with your data through screens, menus and panels. It has five options: Establish Data Views, Contextualise Data, Explore Presentations, Build Data Apps and Manage Configuration.
 
 ## T
 
-**Token**
-An authentication credential used by DPUse. Session tokens maintain your signed-in state. Personal access tokens can be generated for use with the DPUse API or external integrations. Data service tokens are used when connecting to partner data sources.
-
-**Transform Layer**
-The second of three layers in the data positioning pipeline, where raw data is shaped into business models: assembling dimensions and contextualising data with events. See [Data Positioning](./data-positioning.md).
-
-## V
-
-**Visualise Layer**
-The third of three layers in the data positioning pipeline, where positioned data is explored and deployed: presentations and data apps. See [Data Positioning](./data-positioning.md).
+**Tool**
+A plugin that does a specialist job for the rest of DPUse, such as reading a CSV file or drawing a chart. See [Plugins](./plugins.md).
 
 ## W
 
 **Workbench**
-The DPUse app you open in your browser. It has two halves: the Studio, where you work with your data, and the Assistant, where you chat with an AI and read these pages. See [Find Your Way Around](../getting-started/find-your-way-around.md).
+The DPUse app you open in your browser. It gives you two ways to work with your data: the Studio, with its screens and menus, and the Assistant, where you chat with an AI. The Assistant's **Library** lets you search or browse this help beside the Studio or the chat while you work. See [Find Your Way Around](../getting-started/find-your-way-around.md).

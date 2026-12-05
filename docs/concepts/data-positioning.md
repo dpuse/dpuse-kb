@@ -1,61 +1,47 @@
 ---
 title: Data Positioning
 section: Concepts
-tags: [data positioning, pipeline, connect, contextualise, present]
+tags: [data positioning, pipeline, gather, combine, use]
 audience: user
 ---
 
-## What data positioning means
+## Understand data positioning
 
-Data positioning is the process of moving data from where it is created to where it can be used — and shaping it at each step so that it becomes progressively more meaningful.
+Data positioning is the process of moving data from where it's created to where it can be used. At each step, the data is shaped so that it becomes more meaningful.
 
-Raw data in a source system (a database, a SaaS platform, an API) is rarely in the form you need it. It reflects the structure of the system that created it, not the questions you want to ask. Data positioning is the work of bridging that gap: connecting to the source, selecting what matters, contextualising it into business concepts, and making it visible and actionable.
+Raw data in a source system, such as a database, a SaaS platform or an API, is rarely in the form you need. It reflects the structure of the system that created it, not the questions you want to ask. Data positioning bridges that gap. You connect to the source, select what matters, put it in the context of business concepts, and make it visible and ready to act on.
 
-DPUse is built around this process. The Studio implements the positioning journey as three sequential activities: Connect, Contextualise and Present. The Assistant's chat can answer questions along the way, and look at your connections and their items.
+DPUse is built around this process. The Studio guides you through it as three areas in order: gather your data, combine it and use it. You can also do this work in the Assistant's chat, which uses the same tools as the Studio. Today the chat can look at your connections and preview their items.
 
-## The three activities
+## Follow the three areas
 
-### Connect
+### Gather your data
 
-The Connect activity is where you establish what data you have access to and what you want to work with. This involves:
+Use **Establish Data Views** to choose the data you want to work with and check it. You choose a **connection** to one of your sources, select an item such as a file, check how DPUse reads it, audit it and load its records. The result is a **data view**, which is a clean table taken from one of your sources.
 
-- Configuring **connectors** — plugins that enable DPUse to communicate with a specific type of data source
-- Creating **connections** — live links to specific source system instances (accounts, credentials)
-- Establishing **data views** — scoped selections of data from a connection, ready to inspect and model
+### Combine your data
 
-The output of Connect is clean, accessible, auditable raw data.
+Use **Contextualise Data** to give data from different systems a shared meaning. A **context model** describes your business as areas, models, entities and events, such as a hire or a sale. An **event query** picks out one of those events for your data to fill.
 
-### Contextualise
+Today, you can browse the context models and create event queries. You can't yet link an event query to the records in your data views.
 
-The Contextualise activity is where raw data becomes something meaningful. It involves two distinct steps:
+### Use your data
 
-- **Assembling dimensions** — building stable, reusable models of business entities (customers, products, transactions) from one or more data views
-- **Contextualising data** — enriching those models with event-based logic that captures what happened, when, and what it means
+Use **Explore Presentations** to see data as ready-made charts and tables. Today, each presentation shows sample data that comes with it, not your own data.
 
-The output of Contextualise is structured data that reflects your business reality rather than any source system's structure. Transactions, facts, and measures can be derived and compared consistently across the organisation.
+Use **Build Data Apps** for cookbook recipes that guide you through building apps with tools you already use. This screen is still being built, so see the [Cookbooks](/cookbooks/) section for the recipes available.
 
-### Present
+## See why the areas stay separate
 
-The Present activity is where positioned data is put to use. It includes:
+DPUse keeps the three areas separate, so each can change without breaking the others:
 
-- **Presentations** — predefined views for exploring, documenting, and sharing data in a fast, efficient way
-- **Custom builds** — the [Cookbook](/cookbooks/) provides recipes for building custom presentations and data apps using your preferred toolsets, for cases where predefined presentations don't cover what you need
-
-The output of Present is something a person or system can act on.
-
-## Why this structure matters
-
-Keeping Connect, Contextualise, and Present as separate concerns means:
-
-- **Changes at the source don't cascade unpredictably** — if a connector changes, you update the connection and data view without having to rebuild your dimensions or presentations
-- **Dimensions are reusable** — once you've modelled a customer dimension, any presentation or data app can reference it
-- **Context is composable** — event logic can be applied across different dimensions without duplicating work
-
-This separation also makes the data pipeline easier to audit, debug, and explain to stakeholders who need to understand where a number came from.
+- **Changes at the source stay contained**: If a source changes, you update its data view, and the context model and presentations stay as they are.
+- **Context models are shared**: A model of your business describes hires or sales once, whichever system records them.
+- **Every number can be traced**: You can follow a figure back through its event and its data view to the source it came from.
 
 ## Related
 
-- [What is DPUse?](../getting-started/what-is-dpuse.md)
+- [About DPUse](../getting-started/what-is-dpuse.md)
 - [Find Your Way Around](../getting-started/find-your-way-around.md)
 - [Connectors and Connections](./connectors-vs-connections.md)
-- [Dimensions and Events](./dimensions-and-events.md)
+- [Entities and Events](./entities-and-events.md)

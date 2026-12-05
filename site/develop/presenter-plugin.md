@@ -19,7 +19,7 @@ Presenter plugins are loaded dynamically at runtime and registered as available 
 
 - Presenter plugin interface / contract
 - Rendering lifecycle and hooks
-- Receiving and consuming dimension and event data
+- Receiving and consuming entity and event data
 - Defining configuration options exposed to the user
 - Implementing interactive behaviours
 - Packaging and registration

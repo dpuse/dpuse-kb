@@ -45,39 +45,34 @@ function extractFrontmatter(content: string): Record<string, string> {
     );
 }
 
+// The guide's index lists the pages the sidebar shows, in the sidebar's order, under their sections. Pages left out of
+// the sidebar, such as work in progress, are left out of the index too.
 function generateIndex(destinationDirectory: string): void {
+    const configText = fs.readFileSync(path.resolve(import.meta.dirname, '../.vitepress/config.ts'), 'utf-8');
+    const sidebarLinks = configText
+        .matchAll(/link: '\/guide\/(?<link>[^']+)'/g)
+        .map((match) => {
+            const link = match.groups?.['link'] ?? '';
+            return link.endsWith('/') ? `${link}index` : link;
+        })
+        .toArray();
     const sections = new Map<string, { title: string; link: string }[]>();
-
-    function walk(directory: string) {
-        const entries = fs.readdirSync(directory, { withFileTypes: true });
-        for (const entry of entries) {
-            const fullPath = path.join(directory, entry.name);
-            if (entry.isDirectory()) {
-                walk(fullPath);
-            } else if (entry.name.endsWith('.md') && entry.name !== 'index.md') {
-                const content = fs.readFileSync(fullPath, 'utf-8');
-                const fm = extractFrontmatter(content);
-                const title = fm['title'] ?? entry.name.replace('.md', '');
-                const section = fm['section'] ?? 'Other';
-                const relativeLink = path.relative(destinationDirectory, fullPath).replaceAll('\\', '/').replace('.md', '');
-                const items = sections.get(section) ?? [];
-                items.push({ title, link: relativeLink });
-                sections.set(section, items);
-            }
-        }
+    for (const link of sidebarLinks) {
+        const filePath = path.join(destinationDirectory, `${link}.md`);
+        if (!fs.existsSync(filePath)) continue;
+        const fields = extractFrontmatter(fs.readFileSync(filePath, 'utf-8'));
+        const section = fields['section'] ?? 'Other';
+        const items = sections.get(section) ?? [];
+        items.push({ title: fields['title'] ?? path.basename(link), link: link.replace(/\/index$/, '/') });
+        sections.set(section, items);
     }
-
-    walk(destinationDirectory);
 
     const lines = ['# Guide', ''];
     for (const [section, items] of sections) {
         lines.push(`## ${section}`, '');
-        for (const { title, link } of items) {
-            lines.push(`- [${title}](${link})`);
-        }
+        for (const { title, link } of items) lines.push(`- [${title}](${link})`);
         lines.push('');
     }
-
     fs.writeFileSync(path.join(destinationDirectory, 'index.md'), lines.join('\n'));
 }
 
@@ -156,6 +151,8 @@ function generateConnectorsIndex(): void {
         `title: Connectors`,
         `section: connectors`,
         `---`,
+        ``,
+        `# Connectors`,
         ``,
         introBody.trimEnd(),
         ``,
@@ -247,14 +244,7 @@ function generateContextAreas(): void {
     fs.mkdirSync(contextDirectory, { recursive: true });
 
     for (const area of areas) {
-        const areaLines = [
-            `---`,
-            `title: ${area.label}`,
-            `---`,
-            ``,
-            `# ${area.label}`,
-            ``
-        ];
+        const areaLines = [`---`, `title: ${area.label}`, `---`, ``, `# ${area.label}`, ``];
 
         if (area.description) areaLines.push(area.description, ``);
 
@@ -273,14 +263,7 @@ function generateContextAreas(): void {
             const modelDirectory = path.join(contextDirectory, area.id);
             fs.mkdirSync(modelDirectory, { recursive: true });
 
-            const modelLines = [
-                `---`,
-                `title: ${model.label}`,
-                `---`,
-                ``,
-                `# ${model.label}`,
-                ``
-            ];
+            const modelLines = [`---`, `title: ${model.label}`, `---`, ``, `# ${model.label}`, ``];
 
             if (model.description) modelLines.push(model.description, ``);
 

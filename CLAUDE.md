@@ -43,15 +43,27 @@ the AI chat, which may quote a single section on its own.
 
 ### Language
 
-These follow the [Microsoft Writing Style Guide](https://learn.microsoft.com/style-guide/welcome/): warm, simple
-and human.
+Pages are written in a clear, professional voice, like Grammarly's Executive voice: direct, polished and easy to
+follow. They also follow the [Microsoft Writing Style Guide](https://learn.microsoft.com/style-guide/welcome/): warm,
+simple and human.
 
+- **Lead with the instruction.** Open a section with what the reader does and what it's for: "Use the Studio to work
+  with your data through its screens and menus." Not "The Studio is where you…".
+- **Lead a step with the goal.** Say what the reader wants before the control that does it: "To show the Studio, select
+  **Studio** in the top-left corner." Not "Select the **Studio** button to show the Studio."
+- **"Select" for every control**, because it works with a mouse, a keyboard and touch alike. Never "click" or "tap".
+- **Say what a thing does for the reader.** "The Assistant lets you ask questions and read these pages", "The Studio on
+  the left is for working with your data".
+- **Complete, polished sentences.** Write finished prose, not clipped notes. Join two closely related ideas with "and",
+  "so" or "because" rather than leaving them as stubs. Aim for under 25 words, and split any sentence that needs a
+  semicolon or a dash.
+- **Familiar, professional words.** Plain but not casual: "two main sections", not "two halves"; "appear side by
+  side", not "sit side by side". Prefer "read" to "decode", "start" to "initiate", "show" to "display", "open" to
+  "access" and "use" to "utilise". Use a technical term only when the reader will meet it on screen or elsewhere, and
+  explain it in plain words the first time.
 - **Second person, active voice, present tense.** "You choose an encoding", "DPUse reads the first 64 KB". Never
   "the encoding is chosen" or "we".
 - **Contractions**, as people speak: "don't", "can't", "it's". Never "do not" or "cannot", except for emphasis.
-- **Short sentences, one idea each.** Aim for under 20 words. Split any sentence that needs a semicolon or a dash.
-- **Everyday words.** Prefer "read" to "decode", "start" to "initiate", "show" to "display". Use a technical term only
-  when the reader will meet it on screen or elsewhere, and explain it in plain words the first time.
 - **Only what the reader can see or do.** Name things by their exact label on screen, in bold: **Encoding**,
   **Compare encodings…**. Leave out internals: library names, thresholds, ids, the order of checks in the code. Keep
   one only when it changes what the reader should do, and then say what it means for them.

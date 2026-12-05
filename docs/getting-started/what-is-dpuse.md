@@ -1,41 +1,40 @@
 ---
-title: What is DPUse?
-section: Getting Started
+title: About DPUse
+section: Get Started
 tags: [overview, introduction, workbench, studio, assistant, sourcing, contextualising, presentations, cookbooks]
 audience: user
 ---
 
-DPUse (Data Positioning & Use) is a browser-based app that gets your data ready to use. You bring in data from your sources, give it a shared meaning, then present it or build on it. You do this in the DPUse **Workbench**, which has two halves: the **Studio**, where you work, and the **Assistant**, where you get help.
+DPUse (Data Positioning & Use) is a browser-based app that prepares your data for use. You gather data from your sources, combine it so that data from different systems means the same thing, and then use it in presentations and data apps. You do this in the DPUse **Workbench**, which gives you two ways to work: the **Studio**, with its screens and menus, and the **Assistant**, where you chat with an AI.
 
 ## See what DPUse does with your data
 
-Say your hires are in an HR system and your sales in a spreadsheet. Each source names and shapes things its own way, so the two don't line up. DPUse helps you bring them together in four steps.
+Suppose your hires are recorded in an HR system and your sales in a spreadsheet. Each source names and structures its data in its own way, so the two don't line up. DPUse helps you bring them together in three main areas.
 
-- **Bring in data**: Connectors reach your applications, databases, file stores and curated datasets. Through a connection, you set up a data view: a clean table taken from one of your sources. See the [Connectors](/connectors/) section for every data source DPUse can reach.
-- **Give it meaning**: You map data from your data views to the events in a context model, such as a hire or a sale. Data from different systems then means the same thing, so you can combine and compare it.
-- **Present it**: Ready-made presentations show your data as charts, tables and summaries, as soon as it's ready.
-- **Build on it**: Cookbooks hold recipes that guide you through building data apps of your own, using tools you already know. See the [Cookbooks](/cookbooks/) section.
+- **Gather your data**: Connectors reach your applications, databases, file stores and curated datasets. Through a connection, you set up a data view, which is a clean table taken from one of your sources. In the Studio, you do this in **Establish Data Views**. See the [Connectors](/connectors/) section for every data source DPUse can reach.
+- **Combine your data**: A context model describes your business as entities and events, such as an employee and a hire. Data from different systems can then mean the same thing, so you can combine and compare it. In the Studio, you do this in **Contextualise Data**. Today, you can browse context models and create event queries there, but not yet link them to your data.
+- **Use your data**: Ready-made presentations show data as charts, tables and summaries. Today, they show sample data rather than your own. Cookbooks hold recipes that guide you through building data apps of your own with tools you already know. In the Studio, you do this in **Explore Presentations** and **Build Data Apps**. See the [Cookbooks](/cookbooks/) section.
 
 ## Meet the Workbench
 
-The Workbench is the DPUse app you open in your browser. It has two halves, the Studio and the Assistant, shown side by side on a wide screen.
+The Workbench is the DPUse app you open in your browser. It has two main sections, the Studio and the Assistant, which appear side by side on a wide screen. Both let you work with your data, in different ways.
 
-The **Studio**, on the left, is where you do the work. It has an option for each step: **Establish Data Views**, **Contextualise Data**, **Explore Presentations** and **Build Data Apps**. A fifth option, **Manage Configuration**, shows the connectors, context models and other parts available to you.
+Use the **Studio**, on the left, to work through screens, menus and panels. It covers the three main areas: gather your data in **Establish Data Views**, combine it in **Contextualise Data**, and use it in **Explore Presentations** and **Build Data Apps**. **Manage Configuration** shows the connectors, context models and other parts the three areas use.
 
-The **Assistant**, on the right, is where you get help. Its **Chat** answers your questions and can look at your connections and preview their items. Its **Library** lets you search these pages and the connectors, context models and data views available to you.
+Use the **Assistant**, on the right, to work by chatting. Its **Chat** does the work with the same tools the Studio uses. Today it can look at your connections and preview their items, and answer questions about DPUse. Its **Library** lets you search or browse this help and the connectors, context models and data views available to you. Show it beside the Chat or the Studio to look things up while you work.
 
 For a tour of the screen, see [Find Your Way Around](./find-your-way-around.md).
 
 ## Check whether DPUse suits you
 
-DPUse is for people who work with data, such as analysts, data engineers and product managers. It suits organisations that need to combine data from several sources and make sense of it. You don't need to write code. It helps if you know how tables and columns work.
+DPUse is for people who work with data, such as analysts, data engineers and product managers. It suits organisations that need to combine data from several sources and make sense of it. You don't need to write code, although it helps to know how tables and columns work.
 
-You don't need an account to try it. The [Quick Start Tutorial](./quick-start.md) walks you through your first data view with sample files.
+You don't need an account to try it. The [Quick Start Tutorial](./quick-start.md) guides you through your first data view with sample files.
 
 ## Related
 
 - [Find Your Way Around](./find-your-way-around.md)
 - [Quick Start Tutorial](./quick-start.md)
-- [Account Setup](./account-setup.md)
+- [Set Up Your Account](./account-setup.md)
 - [Connectors](/connectors/)
 - [Cookbooks](/cookbooks/)
