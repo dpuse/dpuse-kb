@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import mkcert from 'vite-plugin-mkcert';
 
+// ── Local (KB Site) Framework
+import { readBlogPosts } from './blogPosts';
+
 // ── Connector Metadata ───────────────────────────────────────────────────────────────────────────────────────────────
 
 const CONNECTOR_CATEGORIES: Record<string, string> = {
@@ -236,13 +239,7 @@ export default defineConfig({
             '/blog/': [
                 {
                     text: 'Blog',
-                    items: [
-                        { text: 'All Posts', link: '/blog/' },
-                        { text: 'The Entity/Event Model', link: '/blog/the-entity-event-model' },
-                        { text: 'Local First & Data without SaaS', link: '/blog/local-first-data-without-saas' },
-                        { text: 'A Choice of Technologies', link: '/blog/a-choice-of-technologies' },
-                        { text: 'Bring your own API Key', link: '/blog/bring-your-own-api-key' }
-                    ]
+                    items: [{ text: 'All Posts', link: '/blog/' }, ...readBlogPosts().map((blogPost) => ({ text: blogPost.title, link: blogPost.url }))]
                 }
             ]
         },

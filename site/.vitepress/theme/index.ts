@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme';
 import { type App, nextTick, onMounted, watch } from 'vue';
 
 // ── Local (KB Site) Framework
+import BlogPostList from './components/BlogPostList.vue';
 import ConnectorHeader from './components/ConnectorHeader.vue';
 import WorkbenchDiagram from './components/WorkbenchDiagram.vue';
 import './custom.css';
@@ -12,6 +13,7 @@ import './custom.css';
 export default {
     extends: DefaultTheme,
     enhanceApp({ app }: { app: App }) {
+        app.component('BlogPostList', BlogPostList);
         app.component('ConnectorHeader', ConnectorHeader);
         app.component('WorkbenchDiagram', WorkbenchDiagram);
     },

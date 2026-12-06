@@ -26,7 +26,7 @@ On a narrow screen, such as a phone, the option bar is hidden to leave room for 
 The options are:
 
 - ![Establish Data Views icon](./images/option-establish-data-views.svg) **Establish Data Views**: Choose a connection to a data source and an item to work with, then audit the item and load its records.
-- ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**: Give your data a shared meaning with a context model. Today, you can browse context models and create event queries.
+- ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**: Integrate your data by mapping it to the events in a context model. Today, you can browse context models and create event queries.
 - ![Explore Presentations icon](./images/option-explore-presentations.svg) **Explore Presentations**: See data through ready-made presentations, such as charts and tables. Today, they show sample data rather than your own.
 - ![Build Data Apps icon](./images/option-build-data-apps.svg) **Build Data Apps**: Follow recipes to build apps of your own. This screen is still being built.
 - ![Manage Configuration icon](./images/option-manage-configuration.svg) **Manage Configuration**: See the connectors, context models, presenters, cookbooks and tools available to you.

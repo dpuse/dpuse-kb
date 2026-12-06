@@ -20,9 +20,9 @@ hero:
 
 features:
     - title: Follow the Workflow
-      details: Establish data views from your sources, contextualise them into the events your business runs on, then explore them in presentations or build data apps of your own.
+      details: Establish data views from your sources, integrate them by mapping their data to the events in a context model, then explore them in presentations or build data apps of your own.
     - title: Model Entities and Events
-      details: DPUse positions your data around two simple ideas. Entities are the things your business deals with, such as a customer or a product. Events are what happens to them, such as a hire or a sale. Data from any source then means the same thing.
+      details: DPUse positions your data around two simple ideas. Entities are the things you wish to report on, such as a customer or a product. Events define their lifecycle, from creation through each change to the end. Mapping your data to these events integrates data from any source.
     - title: Work Your Way
       details: Work through the Studio's step-by-step screens, or ask the Assistant's chat to look into your connections and preview their data. On a wide screen, use both side by side.
     - title: Extend It with Plugins
