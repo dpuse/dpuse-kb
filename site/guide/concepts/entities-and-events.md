@@ -1,40 +1,79 @@
 ---
 title: Entities and Events
 section: Concepts
-tags: [entity, event, event query, context model]
+tags: [entity, event, lifecycle, context model, event query, mapping, measure]
 audience: user
 ---
 
 # Entities and Events
 
-## Model how your business works
+Entities and events are how DPUse integrates data from any source. You gather your data through data views, each a simple table built from an item that one of your sources holds or returns (a file, a table or an API response). A **context model** describes the entities you wish to report on and the events that define their lifecycle. You map the data in your data views to these events, and DPUse turns your data into facts, observations or transactions you can report on. You can browse context models today, but you can't yet map your data to them.
 
-Use entities and events to describe your business in a way that data from every system can share. Both come from a **context model**, which is a shared description of your business as areas, models, entities and events.
+## See how a context model brings data together
 
-- An **entity** is a thing your business deals with, such as an employee or a product.
-- An **event** is something that happens to an entity at a point in time, such as a hire or a sale.
+Suppose your HR system and your payroll system both record your employees. Each stores them in its own way, with its own column names and codes. A context model describes an employee once, in business terms, whichever system holds the data. When you map the data from both systems to the same events, such as an employee starting or leaving, they tell one story.
+
+Describing data as entities and events is a widely used approach in data modelling. The things your data is about change far less often than the systems that record them, so the same context model keeps working as your systems change.
+
+## Know where the approach comes from
+
+DPUse builds on established ways of modelling data. If you've worked with any of these, you'll recognise the ideas:
+
+- **Entity event modelling**: Part of SSADM, a method the UK government used to design systems in the 1980s and 1990s. It records each entity's life history, which is every event that affects it from creation to deletion.
+- **Entity–event knowledge graphs**: An approach from Franz Inc. that places each entity at the centre, with its events over time. Montefiore Health System used it to bring patient data together, with each patient as an entity and their visits, tests and medications as events.
+- **Dimensional modelling**: Ralph Kimball's approach to data warehouses. It also turns records into facts and works out measures from them.
+- **Financial reporting**: Accounting standards such as IFRS use recognition and derecognition for when an item starts and stops counting in the accounts. An entity's lifecycle in DPUse includes the same stages.
+
+DPUse isn't connected with, or endorsed by, any of these organisations.
 
 ## Understand entities
 
-An entity describes something your business deals with in business terms, whichever system records it. For example, an HR system and a payroll system each store employees in their own way. An Employee entity describes an employee once, so data from both systems can mean the same thing.
+An **entity** is a thing your data is about, such as a person, an organisation or a product. A context model describes each entity once, whichever system records it.
 
-To see the entities in a context model, open **Manage Configuration**, and then **Context**. Each entity lists its **Data Items**, **Events**, **Parents** and **Measures**.
+Entities are also related to each other, and these relationships are a key part of the context. An entity can belong to another, such as a position that belongs to an organisation. A data item can also refer to another entity. The relationships let you follow your data from one entity to the next, such as from a position to its organisation.
 
-## Understand events and event queries
+Each entity in a context model lists:
 
-An event is something that happens to an entity at a point in time. Entities describe what exists, and events describe what happened and when. Together, they let you answer questions such as:
+- **Data Items**: the details recorded about it, such as a person's date of birth.
+- **Events**: the stages of its life.
+- **Parents**: the entities it belongs to, such as a position that belongs to an organisation.
+- **Measures**: the figures worked out from its events, such as a count or an average.
 
-- How has the number of hires changed over the year?
-- Which products sold more this quarter than last?
+To see the entities in a context model, open **Manage Configuration**, and then **Context**.
 
-An **event query** picks out one event from a context model, such as a hire, for your data to fill. Create event queries in **Contextualise Data**, and give each one a name and a description.
+## Understand events
+
+An **event** is a stage in an entity's life. Every entity in a context model follows the same lifecycle, from when it's created, through each change, to when it ends and is archived. An entity has only the events that apply to it, and each event is named to suit its entity.
+
+Each event happens at a point in time, so it says what happened and when. That lets you answer questions such as:
+
+- How many people joined each month?
+- How has the number of employees changed over the year?
+
+To see an entity's events, open **Manage Configuration**, then **Context**, and select the entity.
+
+## Turn your data into facts, observations or transactions
+
+You map the data in your data views to the events in a context model. For example, the records in a table of new starters from your HR system map to the event when an employee starts. DPUse then turns each mapped record into a fact, observation or transaction, which records what happened, to which entity, and when.
+
+Because every source maps to the same events, facts from different systems add up together. The measures in the context model then work out figures from those facts, such as how many people joined each month.
+
+Mapping isn't available yet, so DPUse can't yet turn your data into facts, observations or transactions.
+
+## Pick out an event with an event query
+
+An **event query** picks out one event from a context model for your data to fill. Create event queries in **Contextualise Data**, and give each one a name and a description.
+
+You can't yet link an event query to the records in your data views, so it doesn't return events from your data yet.
 
 ## Know what isn't available yet
 
 - **Building entities**: Entities come with their context models. You can't yet create an entity or change one.
-- **Linking your data**: You can't yet link an event query to the records in your data views, so it doesn't return events from your data yet.
+- **Mapping your data**: You can't yet map the data in your data views to events, so DPUse can't yet turn your data into facts, observations or transactions.
+- **Linking event queries**: You can't yet link an event query to the records in your data views.
 
 ## Related
 
+- [About DPUse](../getting-started/what-is-dpuse.md)
 - [Data Positioning](./data-positioning.md)
 - [Plugins](./plugins.md)

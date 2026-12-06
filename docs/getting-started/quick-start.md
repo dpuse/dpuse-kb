@@ -55,8 +55,9 @@ Your data view now appears in the list in **Establish Data Views**. If you aren'
 
 Sign in to keep your data views in your account. Signing in also lets you use connections that need your own sign-in, such as Dropbox or Google Drive.
 
-1. Select the session button.
-2. Sign in with Apple, GitHub, Google, Microsoft or your email address.
+1. Select the round session button in the bottom-left corner of the Workbench.
+2. In the **Session** menu, select **Sign in / Register**.
+3. Sign in with the email address and password for your DPUse account.
 
 For more about accounts, see [Set Up Your Account](./account-setup.md).
 

@@ -31,10 +31,10 @@ A plugin that lets DPUse work with a specific product as a data source, such as 
 See [Connectors and Connections](./connectors-vs-connections.md).
 
 **Context Model**
-A shared description of your business as areas, models, entities and events. Context models give data from different systems the same meaning. See them in **Manage Configuration**.
+A description of the entities you wish to report on and the events that define their lifecycle. You map the data in your data views to its events, which integrates data from different systems. See them in **Manage Configuration**. See [Entities and Events](./entities-and-events.md).
 
 **Contextualise Data**
-The Studio option where you give your data a shared meaning. Today, you can browse context models and create event queries there.
+The Studio option where you integrate your data by mapping it to the events in a context model. Today, you can browse context models and create event queries there.
 
 ## D
 
@@ -45,7 +45,7 @@ An app, such as a dashboard, that you build on your data with tools you already 
 The main idea behind DPUse. It's the process of moving data from where it's created to where it can be used, by gathering it, combining it and using it. See [Data Positioning](./data-positioning.md).
 
 **Data View**
-A clean table taken from one item in a connection, such as a file. A data view records how DPUse reads the item, and lets you audit and load its records. You set up data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
+A simple table built from an item that one of your sources holds or returns (a file, a table or an API response). A data view records how DPUse reads the item, and lets you audit and load its records. You set up data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
 
 ## E
 
@@ -53,17 +53,24 @@ A clean table taken from one item in a connection, such as a file. A data view r
 The part of DPUse that does the processing. It runs the connectors that preview, audit and load your items. It runs in the background in your browser, for the Studio and the chat alike.
 
 **Entity**
-Something your business deals with, such as an employee or a product, described in a context model. Context models come with their entities. You can't yet build an entity from your data views.
+A thing your data is about, such as a person, an organisation or a product, described in a context model. Entities are related to each other, such as a position that belongs to an organisation. Context models come with their entities. You can't yet build an entity from your data views.
 
 See [Entities and Events](./entities-and-events.md).
 
 **Event**
-Something that happens at a point in time, such as a hire or a sale. A context model describes each event as part of an entity.
+A stage in an entity's lifecycle, from when it's created, through each change, to when it ends. You map the data in your data views to events. A context model describes each event as part of an entity.
 
 See [Entities and Events](./entities-and-events.md).
 
 **Event Query**
 A config in **Contextualise Data** that picks out one event from a context model, with a name and description. You can't yet link an event query to the records in your data views.
+
+## F
+
+**Fact**
+What DPUse makes from data mapped to an event: a fact, observation or transaction that records what happened, to which entity, and when. You can't yet map your data to events.
+
+See [Entities and Events](./entities-and-events.md).
 
 ## H
 
@@ -73,7 +80,7 @@ The setting that says whether the first line of a delimited text file holds colu
 ## I
 
 **Item**
-The thing a data view reads from a connection: a file, a table or an API endpoint. See [Select and Preview an Item](../studio/establish-data-views/select-item.md).
+The thing a data view reads from a connection: a file, a table or an API response. See [Select and Preview an Item](../studio/establish-data-views/select-item.md).
 
 ## L
 
@@ -82,6 +89,13 @@ One line of text in a file. A header, an empty line and a comment are lines but 
 
 **Load**
 Reading every record of an item into a store in your browser, so you can explore it. See [Load and Explore Data](../studio/establish-data-views/explore-data.md).
+
+## M
+
+**Measure**
+A figure a context model works out from an entity's events, such as a count or an average.
+
+See [Entities and Events](./entities-and-events.md).
 
 ## P
 

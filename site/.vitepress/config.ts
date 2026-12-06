@@ -34,13 +34,39 @@ export default defineConfig({
     // Screenshots are captured at twice their size on screen, so they stay sharp on high-resolution displays. Each is
     // shown at half its width in pixels, the size it has in the app, rather than enlarged to fill the column.
     markdown: {
+        // A heading's anchor comes from its words alone, so the icon in front of it doesn't add its description.
+        anchor: {
+            getTokensText: (tokens) =>
+                tokens
+                    .filter((token) => token.type === 'text' || token.type === 'code_inline')
+                    .map((token) => token.content)
+                    .join('')
+                    .trim()
+        },
         config(md) {
+            // An image in a heading is the icon of the button the heading names, so it sits in line with the heading's
+            // text rather than framed as a screenshot. An image that starts a list item is the icon of the thing the
+            // item names, so it sits in line with the item's text. Its alt text is dropped from the page, because the
+            // item's words already name it and a screen reader would read the name twice.
+            md.core.ruler.push('heading_icons', (state) => {
+                for (const [index, token] of state.tokens.entries()) {
+                    if (token.type === 'heading_open') {
+                        for (const child of state.tokens[index + 1]?.children ?? []) if (child.type === 'image') child.attrJoin('class', 'icon');
+                    } else if (token.type === 'list_item_open' && state.tokens[index + 1]?.type === 'paragraph_open') {
+                        const firstChild = state.tokens[index + 2]?.children?.[0];
+                        if (firstChild?.type === 'image') {
+                            firstChild.attrJoin('class', 'icon is-inline');
+                            firstChild.children = []; // The alt text is rendered from these.
+                        }
+                    }
+                }
+            });
             const renderImage = md.renderer.rules.image!;
             md.renderer.rules.image = (tokens, index, options, env: { path: string }, self) => {
                 const source = tokens[index]!.attrGet('src') ?? '';
                 if (/^\.{1,2}\/.+\.png$/i.test(source)) {
                     tokens[index]!.attrSet('width', String(readPngWidth(path.resolve(path.dirname(env.path), source)) / 2));
-                    tokens[index]!.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
+                    if (tokens[index]!.attrGet('class') !== 'icon') tokens[index]!.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
                 }
                 return renderImage(tokens, index, options, env, self);
             };

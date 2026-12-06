@@ -9,6 +9,33 @@ body {
     border-radius: 8px;
 }
 
+/* A button's icon in a heading, centred on the heading's text. The heading is a row, because 'vertical-align: middle'
+   centres on the lower-case letters and leaves the icon sitting low. */
+.vp-doc :is(h2, h3):has(> img.icon) {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.vp-doc img.icon {
+    width: auto;
+    height: var(--vp-nav-logo-height); /* The size of the site's logo in the navigation bar. */
+}
+
+/* An icon at the start of a list item, the height of the item's text and centred on it. VitePress gives every image a
+   margin above and below, which would push the line apart. */
+.vp-doc img.icon.is-inline {
+    display: inline-block;
+    height: 1.25em;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.25em;
+}
+
+/* The session button is a round picture with a pale edge, so at the logos' height it looks smaller than they do. */
+.vp-doc img.icon[alt='Session button'] {
+    height: calc(var(--vp-nav-logo-height) * 1.25);
+}
+
 /* The enlarged screenshot opens above the navigation bar, which would otherwise cover its top. */
 .medium-zoom-overlay,
 .medium-zoom-image--opened {

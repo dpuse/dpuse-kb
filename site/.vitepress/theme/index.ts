@@ -6,22 +6,25 @@ import { type App, nextTick, onMounted, watch } from 'vue';
 
 // ── Local (KB Site) Framework
 import ConnectorHeader from './components/ConnectorHeader.vue';
+import WorkbenchDiagram from './components/WorkbenchDiagram.vue';
 import './custom.css';
 
 export default {
     extends: DefaultTheme,
     enhanceApp({ app }: { app: App }) {
         app.component('ConnectorHeader', ConnectorHeader);
+        app.component('WorkbenchDiagram', WorkbenchDiagram);
     },
-    // Screenshots are shrunk to fit the page's text column, so a click or tap opens one full screen to read it. The
-    // zoom is made once the page is in the browser, because the build renders pages where there is no document. Each
-    // page change brings new images, so the zoom lets go of the old ones and takes the new ones.
+    // Screenshots are shrunk to fit the page's text column, so a click or tap opens one full screen to read it. Icons in
+    // headings and diagrams are already their full size, so they don't open. The zoom is made once the page is in the
+    // browser, because the build renders pages where there is no document. Each page change brings new images, so the
+    // zoom lets go of the old ones and takes the new ones.
     setup() {
         const route = useRoute();
         let zoom: Zoom | undefined;
         const attachZoom = (): void => {
             zoom?.detach();
-            zoom?.attach('.vp-doc img');
+            zoom?.attach('.vp-doc img:not(.icon, .diagram img)');
         };
         onMounted(() => {
             zoom = mediumZoom({ background: 'var(--vp-c-bg)' });
