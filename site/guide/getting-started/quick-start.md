@@ -14,7 +14,7 @@ This quick start guides you through creating your first data view with sample fi
 Start a data view to bring data into DPUse. You build one in **Establish Data Views**, the first area of the Studio.
 
 1. In the Studio, select **Establish Data Views**.
-2. Select **Data View** to add a new data view.
+2. To create a data view, select **Data View**.
 
 The new data view opens at its first step, **Select Connection**. The steps along the top show where you are.
 

@@ -17,7 +17,7 @@ DPUse is built around this process. The Studio guides you through it as three ar
 
 ### Gather your data
 
-Use **Establish Data Views** to choose the data you want to work with and check it. You choose a **connection** to one of your sources, select an item such as a file, check how DPUse reads it, audit it and load its records. The result is a **data view**, which is a simple table built from an item that one of your sources holds or returns (a file, a table or an API response).
+Use **Establish Data Views** to choose the data you want to work with and check it. You choose a **connection** to one of your sources, select an item such as a file, check how DPUse reads it, audit it and load its records. The result is a **data view**, which links DPUse to one item in your sources, such as a file, a table or an API response.
 
 ### Combine your data
 

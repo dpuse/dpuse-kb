@@ -50,7 +50,7 @@ Choose a connection in the **Select Connection** step of **Establish Data Views*
 
 ## See how connections feed data views
 
-When you establish a data view, you choose a connection as its source. The data view uses that connection, and so its connector plugin, to fetch data from the product and show it.
+When you create a data view, you choose a connection as its source. The data view uses that connection, and so its connector plugin, to fetch data from the product and show it.
 
 This means:
 

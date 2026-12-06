@@ -9,7 +9,7 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
-Use the Studio to work with your data through its screens and menus. It covers three main areas: gather your data in **Establish Data Views**, combine it in **Contextualise Data**, and use it in **Explore Presentations** and **Build Data Apps**. **Manage Configuration** shows the connectors, context models and other parts the three areas use.
+Use the Studio to work with your data through its screens and menus. It covers three areas: gather your data in **Establish Data Views**, combine it in **Contextualise Data**, and use it in **Explore Presentations** and **Build Data Apps**. **Manage Configuration** shows the connectors, context models and other parts the three areas use.
 
 To show the Studio, select **Studio** in the top-left corner.
 
@@ -43,7 +43,7 @@ To show the Assistant, select **Assistant** in the top-right corner.
 
 The Assistant holds two panels, **Chat** and **Library**:
 
-- **Chat**: Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet build or save a data view for you.
+- **Chat**: Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet create or save a data view for you.
 - **Library**: Search and browse this help, and the connectors, context models and data views available to you. Show it beside the Chat or the Studio to look things up while you work.
 
 When the Assistant is wide enough, the **Chat** and **Library** buttons sit beside the **Assistant** button, and both panels can appear side by side. Select a panel's button to show it, and select it again to hide it while the other panel is showing. The last panel showing always stays open.

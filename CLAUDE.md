@@ -68,6 +68,9 @@ simple and human.
   **Compare encodings…**. Leave out internals: library names, thresholds, ids, the order of checks in the code. Keep
   one only when it changes what the reader should do, and then say what it means for them.
 - **One term per idea**, the same term the app uses. Do not switch between "file", "item" and "object" on one page.
+- **One verb per action**, across every page and matching the app's button. "Create" makes something new, such as a
+  data view: never "add", "build", "set up" or "establish" for it. "Add" puts something that already exists into a
+  list or a group. A name such as **Establish Data Views** stays as it is.
 - **British English**, as in the app: "organisation", "recognise".
 
 ### Review before handing over

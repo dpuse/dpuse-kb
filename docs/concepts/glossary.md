@@ -45,7 +45,7 @@ An app, such as a dashboard, that you build on your data with tools you already 
 The main idea behind DPUse. It's the process of moving data from where it's created to where it can be used, by gathering it, combining it and using it. See [Data Positioning](./data-positioning.md).
 
 **Data View**
-A simple table built from an item that one of your sources holds or returns (a file, a table or an API response). A data view records how DPUse reads the item, and lets you audit and load its records. You set up data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
+Links DPUse to one item in your sources, such as a file, a table or an API response. A data view records how DPUse reads the item, audits the item's data and loads its records into DPUse. You create data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
 
 ## E
 
