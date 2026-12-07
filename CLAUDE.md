@@ -38,6 +38,10 @@ the AI chat, which may quote a single section on its own.
   "above" or "below". Link to another page rather than repeating it.
 - **No `---` between sections.** VitePress already draws a line above every `##` heading, so a horizontal rule
   adds a second line.
+- **One home per fact.** Each fact is explained once, on the page whose type it fits: what DPUse does and why on an
+  explanation, where things are on screen on a how-to. Another page gives it one sentence and links to its home, so a
+  quoted section still makes sense. A page says each thing once, too. What the app can't do yet ("Today, …") lives only
+  on the page that describes that screen, so it's updated in one place when the app changes.
 - **Tables only for lookups**, such as a list of options and what each means. Never put reasoning in a table cell.
   A table cell holds a few words.
 

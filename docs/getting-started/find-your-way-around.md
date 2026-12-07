@@ -5,11 +5,11 @@ tags: [workbench, studio, assistant, session, layout, navigation]
 audience: user
 ---
 
-The DPUse **Workbench** opens in your browser and gives you two ways to work with your data. The **Studio** on the left works like a traditional app, with screens, menus and panels. The **Assistant** on the right holds the **Chat**, where you do the same work by chatting with an AI, and the **Library**, where you search or browse this help and the resources available to you. Keep the Library open beside the Studio or the Chat to look things up as you work. This page explains the layout and how to move between the sections.
+The DPUse **Workbench** opens in your browser and gives you two ways to work with your data: the **Studio** on the left and the **Assistant** on the right. This page explains the layout and how to move between them.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
-Use the Studio to work with your data through its screens and menus. It covers three areas: gather your data in **Establish Data Views**, contextualise it in **Contextualise Data**, and use it in **Explore Presentations** and **Build Data Apps**. **Manage Configuration** shows the connectors, context models and other parts the three areas use.
+Use the Studio to work with your data through its screens and menus.
 
 To show the Studio, select **Studio** in the top-left corner.
 
