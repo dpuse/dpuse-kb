@@ -22,13 +22,20 @@ body {
     height: var(--vp-nav-logo-height); /* The size of the site's logo in the navigation bar. */
 }
 
-/* An icon at the start of a list item, the height of the item's text and centred on it. VitePress gives every image a
-   margin above and below, which would push the line apart. */
+/* An icon in a paragraph or a list item, centred on its text. Each fits the same square, so a wide logo is no larger
+   than the others. VitePress gives every image a margin above and below, which would push the line apart. */
 .vp-doc img.icon.is-inline {
     display: inline-block;
+    width: 1.25em;
     height: 1.25em;
-    margin: 0 0.3em 0 0;
+    object-fit: contain;
+    margin: 0;
     vertical-align: -0.25em;
+
+    /* Icons that start a paragraph or a list item stand a little apart from its first word. */
+    &.is-leading {
+        margin-right: 0.3em;
+    }
 }
 
 /* The session button is a round picture with a pale edge, so at the logos' height it looks smaller than they do. */
@@ -40,4 +47,35 @@ body {
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
     z-index: 100;
+}
+
+/* A Studio option's icon beside its name in the sidebar, as in the app. VitePress shows a sidebar label as HTML, so the
+   icon is a span in the label, and its picture comes from here so that the build bundles it. */
+.sidebar-option-icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.4em;
+    vertical-align: -0.25em;
+    background: center / contain no-repeat;
+
+    &.is-establish-data-views {
+        background-image: url('../../../docs/getting-started/images/option-establish-data-views.svg');
+    }
+
+    &.is-contextualise-data {
+        background-image: url('../../../docs/getting-started/images/option-contextualise-data.svg');
+    }
+
+    &.is-explore-presentations {
+        background-image: url('../../../docs/getting-started/images/option-explore-presentations.svg');
+    }
+
+    &.is-build-data-apps {
+        background-image: url('../../../docs/getting-started/images/option-build-data-apps.svg');
+    }
+
+    &.is-manage-configuration {
+        background-image: url('../../../docs/getting-started/images/option-manage-configuration.svg');
+    }
 }

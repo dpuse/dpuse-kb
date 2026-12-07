@@ -13,17 +13,17 @@ Data positioning is the process of moving data from where it's created to where 
 
 Raw data in a source system, such as a database, a SaaS platform or an API, is rarely in the form you need. It reflects the structure of the system that created it, not the questions you want to ask. Data positioning bridges that gap. You connect to the source, select what matters, put it in context by mapping it to the events in a context model, and make it visible and ready to act on.
 
-DPUse is built around this process. The Studio guides you through it as three areas in order: gather your data, combine it and use it. You can also do this work in the Assistant's chat, which uses the same tools as the Studio. Today the chat can look at your connections and preview their items.
+DPUse is built around this process. The Studio guides you through it as three areas in order: gather your data, contextualise it and use it. You can also do this work in the Assistant's chat, which uses the same tools as the Studio. Today the chat can look at your connections and preview their items.
 
 ## Follow the three areas
 
 ### Gather your data
 
-Use **Establish Data Views** to choose the data you want to work with and check it. You choose a **connection** to one of your sources, select an item such as a file, check how DPUse reads it, audit it and load its records. The result is a **data view**, which links DPUse to one item in your sources, such as a file, a table or an API response.
+Use **Establish Data Views** to choose the data you want to work with and check it. You choose a **connection** to one of your sources, select an item such as a file, check how DPUse reads it, audit it and load its records. The result is a **data view**, which links DPUse to one item in a system that holds your data, such as a file, a database table or an API response. The data view reads the item as a simple table.
 
-### Combine your data
+### Contextualise your data
 
-Use **Contextualise Data** to integrate data from different systems. A **context model** describes the entities you wish to report on and the events that define their lifecycle. You map the data in your data views to these events, and DPUse turns it into facts, observations or transactions you can report on. An **event query** picks out one of those events for your data to fill. See [Entities and Events](./entities-and-events.md).
+Use **Contextualise Data** to contextualise your data, so data from different systems can be combined and compared. A **context model** describes entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of these events. DPUse then places each record's event on a timeline with all the other events, and determines the required facts, observations or transactions across the whole timeline. An **event query** picks out one of those events for your data to fill. See [Entities and Events](./entities-and-events.md).
 
 Today, you can browse the context models and create event queries. You can't yet map your data to events or link an event query to the records in your data views.
 

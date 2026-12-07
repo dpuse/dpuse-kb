@@ -5,14 +5,14 @@ tags: [setup, workflow, first steps, data view]
 audience: user
 ---
 
-This quick start guides you through creating your first data view with sample files that come with DPUse. You'll choose a file, check how DPUse reads it, load its records and save your work. You don't need an account to follow it.
+This quick start guides you through establishing your first data view with sample files that come with DPUse. You'll choose a file, check how DPUse reads it, load its records and save your work. You don't need an account to follow it.
 
 ## Start a data view
 
 Start a data view to bring data into DPUse. You build one in **Establish Data Views**, the first area of the Studio.
 
 1. In the Studio, select **Establish Data Views**.
-2. To create a data view, select **Data View**.
+2. To establish a data view, select **Data View**.
 
 The new data view opens at its first step, **Select Connection**. The steps along the top show where you are.
 

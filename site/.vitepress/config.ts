@@ -48,18 +48,25 @@ export default defineConfig({
         },
         config(md) {
             // An image in a heading is the icon of the button the heading names, so it sits in line with the heading's
-            // text rather than framed as a screenshot. An image that starts a list item is the icon of the thing the
-            // item names, so it sits in line with the item's text. Its alt text is dropped from the page, because the
-            // item's words already name it and a screen reader would read the name twice.
+            // text rather than framed as a screenshot. Images in a paragraph or a list item that also has words are the
+            // icons of what those words name, so they sit in line with the text. Their alt text is dropped from the
+            // page, because the words already name them and a screen reader would read the name twice. An image with no
+            // words beside it is a screenshot, and is left as one.
             md.core.ruler.push('heading_icons', (state) => {
                 for (const [index, token] of state.tokens.entries()) {
                     if (token.type === 'heading_open') {
                         for (const child of state.tokens[index + 1]?.children ?? []) if (child.type === 'image') child.attrJoin('class', 'icon');
-                    } else if (token.type === 'list_item_open' && state.tokens[index + 1]?.type === 'paragraph_open') {
-                        const firstChild = state.tokens[index + 2]?.children?.[0];
-                        if (firstChild?.type === 'image') {
-                            firstChild.attrJoin('class', 'icon is-inline');
-                            firstChild.children = []; // The alt text is rendered from these.
+                    } else if (token.type === 'paragraph_open') {
+                        const children = state.tokens[index + 1]?.children ?? [];
+                        if (!children.some((child) => child.type !== 'image' && !(child.type === 'text' && child.content.trim() === ''))) continue;
+                        let isLeading = true; // Icons before the first word lead the paragraph, and stand a little apart from it.
+                        for (const child of children) {
+                            if (child.type !== 'image') {
+                                if (!(child.type === 'text' && child.content.trim() === '')) isLeading = false;
+                                continue;
+                            }
+                            child.attrJoin('class', isLeading ? 'icon is-inline is-leading' : 'icon is-inline');
+                            child.children = []; // The alt text is rendered from these.
                         }
                     }
                 }
@@ -115,7 +122,7 @@ export default defineConfig({
                     text: 'Use the Studio',
                     items: [
                         {
-                            text: 'Establish Data Views',
+                            text: '<span class="sidebar-option-icon is-establish-data-views"></span>Establish Data Views',
                             items: [
                                 { text: 'Overview', link: '/guide/studio/establish-data-views/' },
                                 { text: 'Manage Your Data Views', link: '/guide/studio/establish-data-views/manage-data-views' },
@@ -154,10 +161,10 @@ export default defineConfig({
                                 }
                             ]
                         },
-                        { text: 'Contextualise Data', items: [] },
-                        { text: 'Explore Presentations', items: [] },
-                        { text: 'Build Data Apps', items: [] },
-                        { text: 'Manage Configuration', items: [] }
+                        { text: '<span class="sidebar-option-icon is-contextualise-data"></span>Contextualise Data', items: [] },
+                        { text: '<span class="sidebar-option-icon is-explore-presentations"></span>Explore Presentations', items: [] },
+                        { text: '<span class="sidebar-option-icon is-build-data-apps"></span>Build Data Apps', items: [] },
+                        { text: '<span class="sidebar-option-icon is-manage-configuration"></span>Manage Configuration', items: [] }
                     ]
                 },
                 { text: 'Use the Assistant', items: [] },

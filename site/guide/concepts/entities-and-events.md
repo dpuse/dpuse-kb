@@ -7,7 +7,7 @@ audience: user
 
 # Entities and Events
 
-Entities and events are how DPUse integrates data from any source. You gather your data by creating data views. Each data view links DPUse to one item in your sources, such as a file, a table or an API response. It audits the item's data and loads its records into DPUse. A **context model** describes the entities you wish to report on and the events that define their lifecycle. You map the data in your data views to these events, and DPUse turns your data into facts, observations or transactions you can report on. You can browse context models today, but you can't yet map your data to them.
+Entities and events are how DPUse contextualises data from any source. You gather your data by establishing data views. Each data view links DPUse to one item in a system that holds your data, such as a file, a database table or an API response. It reads the item as a simple table, audits its data and, optionally, loads its records into DPUse. A **context model** describes entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of these events. DPUse then places each record's event on a timeline with all the other events, and determines the required facts, observations or transactions across the whole timeline. You can browse context models today, but you can't yet map your data to them.
 
 ## See how a context model brings data together
 

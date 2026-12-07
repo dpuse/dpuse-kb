@@ -11,7 +11,7 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
-Use the Studio to work with your data through its screens and menus. It covers three areas: gather your data in **Establish Data Views**, combine it in **Contextualise Data**, and use it in **Explore Presentations** and **Build Data Apps**. **Manage Configuration** shows the connectors, context models and other parts the three areas use.
+Use the Studio to work with your data through its screens and menus. It covers three areas: gather your data in **Establish Data Views**, contextualise it in **Contextualise Data**, and use it in **Explore Presentations** and **Build Data Apps**. **Manage Configuration** shows the connectors, context models and other parts the three areas use.
 
 To show the Studio, select **Studio** in the top-left corner.
 
@@ -26,14 +26,14 @@ On a narrow screen, such as a phone, the option bar is hidden to leave room for 
 The options are:
 
 - ![Establish Data Views icon](./images/option-establish-data-views.svg) **Establish Data Views**: Choose a connection to a data source and an item to work with, then audit the item and load its records.
-- ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**: Integrate your data by mapping it to the events in a context model. Today, you can browse context models and create event queries.
+- ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**: Map your data to the events in a context model, so data from different systems can be combined and compared. Today, you can browse context models and create event queries.
 - ![Explore Presentations icon](./images/option-explore-presentations.svg) **Explore Presentations**: See data through ready-made presentations, such as charts and tables. Today, they show sample data rather than your own.
 - ![Build Data Apps icon](./images/option-build-data-apps.svg) **Build Data Apps**: Follow recipes to build apps of your own. This screen is still being built.
 - ![Manage Configuration icon](./images/option-manage-configuration.svg) **Manage Configuration**: See the connectors, context models, presenters, cookbooks and tools available to you.
 
 The Studio's home screen lists the same options. The first three are numbered as steps 1 to 3, because you usually work through them in that order.
 
-To create your first data view, follow the [Quick Start Tutorial](./quick-start.md).
+To establish your first data view, follow the [Quick Start Tutorial](./quick-start.md).
 
 ## ![Assistant button](./images/assistant-button.svg) Use the Assistant
 
@@ -45,7 +45,7 @@ To show the Assistant, select **Assistant** in the top-right corner.
 
 The Assistant holds two panels, **Chat** and **Library**:
 
-- **Chat**: Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet create or save a data view for you.
+- **Chat**: Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet establish or save a data view for you.
 - **Library**: Search and browse this help, and the connectors, context models and data views available to you. Show it beside the Chat or the Studio to look things up while you work.
 
 When the Assistant is wide enough, the **Chat** and **Library** buttons sit beside the **Assistant** button, and both panels can appear side by side. Select a panel's button to show it, and select it again to hide it while the other panel is showing. The last panel showing always stays open.

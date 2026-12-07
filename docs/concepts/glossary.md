@@ -31,10 +31,10 @@ A plugin that lets DPUse work with a specific product as a data source, such as 
 See [Connectors and Connections](./connectors-vs-connections.md).
 
 **Context Model**
-A description of the entities you wish to report on and the events that define their lifecycle. You map the data in your data views to its events, which integrates data from different systems. See them in **Manage Configuration**. See [Entities and Events](./entities-and-events.md).
+A description of entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of its events, so data from different systems can be combined and compared. See them in **Manage Configuration**. See [Entities and Events](./entities-and-events.md).
 
 **Contextualise Data**
-The Studio option where you integrate your data by mapping it to the events in a context model. Today, you can browse context models and create event queries there.
+The Studio option where you contextualise your data by mapping it to the events in a context model. Today, you can browse context models and create event queries there.
 
 ## D
 
@@ -45,7 +45,7 @@ An app, such as a dashboard, that you build on your data with tools you already 
 The main idea behind DPUse. It's the process of moving data from where it's created to where it can be used, by gathering it, combining it and using it. See [Data Positioning](./data-positioning.md).
 
 **Data View**
-Links DPUse to one item in your sources, such as a file, a table or an API response. A data view records how DPUse reads the item, audits the item's data and loads its records into DPUse. You create data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
+Links DPUse to one item in a system that holds your data, such as a file, a database table or an API response. A data view records how DPUse reads the item as a simple table, audits its data and, optionally, loads its records into DPUse. You establish data views in **Establish Data Views**. See [Establish Data Views](../studio/establish-data-views/index.md).
 
 ## E
 

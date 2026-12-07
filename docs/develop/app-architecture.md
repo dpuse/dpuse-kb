@@ -22,7 +22,7 @@ The aim is that anything a user can do in the Studio, they can also do through t
 - preview an item
 - tell the local time
 
-The chat can't yet create or save a data view, contextualise data or open a presentation.
+The chat can't yet establish or save a data view, contextualise data or open a presentation.
 
 ## The Studio
 
@@ -47,7 +47,7 @@ The Assistant has two parts:
 
 The session underlies both the Studio and the Assistant. It covers signing in, signing out, account management and session lifecycle handling. Registering, the social and passkey sign-in buttons, session refresh and every **Manage account** panel except **Preferences** aren't built yet. When a session expires, the user is signed out without a notice.
 
-Signing in is optional. A guest can create and save data views, which are kept in the browser. After signing in, the app offers to move them into the account. Connections that need the user's own sign-in, such as Dropbox, are only available to a signed-in user.
+Signing in is optional. A guest can establish and save data views, which are kept in the browser. After signing in, the app offers to move them into the account. Connections that need the user's own sign-in, such as Dropbox, are only available to a signed-in user.
 
 ## Open questions
 
