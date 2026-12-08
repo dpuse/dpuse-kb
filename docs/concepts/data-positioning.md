@@ -13,6 +13,20 @@ Raw data in a source system, such as a database, a SaaS platform or an API, is r
 
 DPUse is built around this process. The Studio guides you through it as three areas in order: gather your data, contextualise it and use it. You can also do this work in the Assistant's chat, which uses the same tools as the Studio. Today the chat can look at your connections and preview their items.
 
+## See why DPUse exists
+
+"I need to work with data, but I don't have time to learn programming." DPUse exists for people who say this. Tools for storing and analysing data have improved a great deal, but getting data ready to use is still slow work. The work can be as simple as adding up sales for a month, or as involved as averaging headcount across several systems. Most of the effort goes into finding the data, checking it and putting it into a shape that fits the job. This work is data positioning, and the name Data Positioning & Use comes from it.
+
+IT teams have long had tools for this work, such as ETL (extract, transform and load) pipelines that fill a data warehouse. These are built ahead of time to meet needs the team can foresee. They also expect you to know how each source stores its data, and languages such as SQL. People who work with data day to day need something quicker and more flexible, because their questions change from week to week. DPUse works alongside those tools rather than replacing them. It positions data just before you use it, so you spend more time using your data and less time preparing it.
+
+DPUse shortens the work in three ways:
+
+- **It combines data from different systems.** A context model puts your data in the context of what it describes, whichever system it came from. See [Entities and Events](./entities-and-events.md).
+- **It checks your data before you rely on it.** An audit checks every value, so you find problems before they reach a report. See [Audit an Item](../studio/establish-data-views/audit-an-item.md).
+- **It saves work you'd otherwise repeat.** A data view saves how to read an item, so you set it up once and refresh it when the item changes. See [Manage Your Data Views](../studio/establish-data-views/manage-data-views.md).
+
+DPUse puts people before technology. It gets your data ready, and then the analysis is up to you. No tool, however clever, can replace knowing what you're trying to find out.
+
 ## Follow the three areas
 
 ### Gather your data

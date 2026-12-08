@@ -27,5 +27,7 @@ playwright-report/
 
 # VitePress
 site/kb/
+site/public/develop/
+site/public/guide/
 site/.vitepress/cache
 site/.vitepress/dist

@@ -4,7 +4,7 @@
 import { defineLoader } from 'vitepress';
 
 // ── Local (KB Site) Framework
-import { type BlogPost, readBlogPosts } from '../blogPosts';
+import { type BlogPost, readBlogPosts } from '../blogPosts.ts';
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 

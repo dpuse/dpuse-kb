@@ -1,7 +1,7 @@
 ---
 title: Plugins
 section: Concepts
-tags: [plugin, connector, presenter, cookbook, tool, extensibility]
+tags: [plugin, context, connector, presenter, cookbook, tool, extensibility]
 audience: user
 ---
 
@@ -13,14 +13,19 @@ Each type of plugin follows a defined interface. DPUse loads the plugin and call
 
 ## Know the plugin types
 
-DPUse has four types of plugin. Each has its own list in **Manage Configuration**, where you can see the ones available to you.
+DPUse has five types of plugin. Each has its own list in **Manage Plugins**, where you can see the ones available to you.
 
 | Plugin type   | Purpose                                                   |
 | ------------- | --------------------------------------------------------- |
+| **Context**   | Describes your business as areas, models and events       |
 | **Connector** | Reaches a data source, such as Dropbox or a database      |
 | **Presenter** | Holds the ready-made presentations you can explore        |
 | **Cookbook**  | Holds recipes for building data apps with other tools     |
 | **Tool**      | Does a specialist job, such as reading a file or charting |
+
+### Describe your business
+
+Context plugins hold the context models that give data from different systems one shared meaning. A context groups its models into areas, such as finance or human resources. Each model describes entities and the events in their lifecycle. See [Entities and Events](./entities-and-events.md).
 
 ### Connect to data sources
 
@@ -42,7 +47,7 @@ Tool plugins do specialist jobs for the rest of DPUse. For example, tools read C
 
 ## Know what isn't available yet
 
-You can't add plugins of your own yet. DPUse provides every plugin you see in **Manage Configuration**.
+You can't add plugins of your own yet. DPUse provides every plugin you see in **Manage Plugins**.
 
 ## Related
 

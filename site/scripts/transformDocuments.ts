@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const SOURCE_DIRECTORY = path.resolve(import.meta.dirname, '../../docs');
 const GUIDE_DIRECTORY = path.resolve(import.meta.dirname, '../guide');
+const SITE_DIRECTORY = path.resolve(import.meta.dirname, '..');
+const PUBLIC_DIRECTORY = path.join(SITE_DIRECTORY, 'public');
 const IMAGE_EXTENSIONS = new Set(['.gif', '.jpg', '.jpeg', '.png', '.svg', '.webp']);
 
 function copyDirectory(sourceDirectory: string, destinationDirectory: string, excludedNames: string[] = []) {
@@ -19,6 +21,11 @@ function copyDirectory(sourceDirectory: string, destinationDirectory: string, ex
             fs.writeFileSync(destinationPath, transform(content));
         } else if (IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
             fs.copyFileSync(sourcePath, destinationPath); // Pages link their screenshots by a relative path, so each image goes where its page goes.
+            // The build renames each image a page uses, so the site also serves a copy under the image's own name, at
+            // the address the app's library loads it from.
+            const publicPath = path.join(PUBLIC_DIRECTORY, path.relative(SITE_DIRECTORY, destinationPath));
+            fs.mkdirSync(path.dirname(publicPath), { recursive: true });
+            fs.copyFileSync(sourcePath, publicPath);
         }
     }
 }
@@ -48,7 +55,7 @@ function extractFrontmatter(content: string): Record<string, string> {
 // The guide's index lists the pages the sidebar shows, in the sidebar's order, under their sections. Pages left out of
 // the sidebar, such as work in progress, are left out of the index too.
 function generateIndex(destinationDirectory: string): void {
-    const configText = fs.readFileSync(path.resolve(import.meta.dirname, '../.vitepress/config.ts'), 'utf-8');
+    const configText = fs.readFileSync(path.resolve(import.meta.dirname, '../.vitepress/guideSidebar.ts'), 'utf-8');
     const sidebarLinks = configText
         .matchAll(/link: '\/guide\/(?<link>[^']+)'/g)
         .map((match) => {
@@ -77,6 +84,7 @@ function generateIndex(destinationDirectory: string): void {
 }
 
 fs.rmSync(GUIDE_DIRECTORY, { recursive: true, force: true });
+fs.rmSync(path.join(PUBLIC_DIRECTORY, 'guide'), { recursive: true, force: true });
 copyDirectory(SOURCE_DIRECTORY, GUIDE_DIRECTORY, ['connectors', 'develop']); // connectors/ has its own pipeline below
 console.log(`Transformed docs from ${SOURCE_DIRECTORY} → ${GUIDE_DIRECTORY}`);
 
@@ -84,6 +92,7 @@ console.log(`Transformed docs from ${SOURCE_DIRECTORY} → ${GUIDE_DIRECTORY}`);
 const DEVELOP_SOURCE_DIRECTORY = path.join(SOURCE_DIRECTORY, 'develop');
 const DEVELOP_DIRECTORY = path.resolve(import.meta.dirname, '../develop');
 fs.rmSync(DEVELOP_DIRECTORY, { recursive: true, force: true });
+fs.rmSync(path.join(PUBLIC_DIRECTORY, 'develop'), { recursive: true, force: true });
 copyDirectory(DEVELOP_SOURCE_DIRECTORY, DEVELOP_DIRECTORY);
 console.log(`Transformed docs from ${DEVELOP_SOURCE_DIRECTORY} → ${DEVELOP_DIRECTORY}`);
 

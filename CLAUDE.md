@@ -42,6 +42,9 @@ the AI chat, which may quote a single section on its own.
   explanation, where things are on screen on a how-to. Another page gives it one sentence and links to its home, so a
   quoted section still makes sense. A page says each thing once, too. What the app can't do yet ("Today, …") lives only
   on the page that describes that screen, so it's updated in one place when the app changes.
+- **Text before its image.** Introduce an image or diagram with a full sentence, and place it directly after that
+  sentence. The text that comes after an image never describes it, because a reader takes it as the lead-in to the
+  next one.
 - **Tables only for lookups**, such as a list of options and what each means. Never put reasoning in a table cell.
   A table cell holds a few words.
 

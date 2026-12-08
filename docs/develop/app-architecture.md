@@ -32,7 +32,7 @@ The Studio has five options, reached from its option bar and its home screen:
 - **Contextualise Data**: browse context models and create event queries. Linking an event query to data views isn't built yet.
 - **Explore Presentations**: view ready-made presentations supplied by presenter plugins. They render each presenter's sample data, not the user's.
 - **Build Data Apps**: follow cookbook recipes to build apps of your own. This screen is still a placeholder.
-- **Manage Configuration**: browse the connectors, context models, presenters, cookbooks and tools available.
+- **Manage Plugins**: browse the context, connector, presenter, cookbook and tool plugins available. Its option sits apart at the bottom of the option bar.
 
 The first three form the workflow, shown as steps 1 to 3 on the Studio home screen. The other two support it.
 

@@ -11,11 +11,9 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 
 Use the Studio to work with your data through its screens and menus.
 
-To show the Studio, select **Studio** in the top-left corner.
+To show the Studio, select **Studio** in the top-left corner. On a wide screen, the option bar runs down the Studio's left edge, below the **Studio** button. It holds an icon for each of the Studio's five options.
 
 <WorkbenchDiagram scene="studio-button" description="The Studio button, outlined, in the top-left corner of the Workbench, above the option bar and beside the Studio's title" />
-
-The Studio offers five options, each with an icon in the option bar. On a wide screen, the option bar always runs down the Studio's left edge, below the **Studio** button.
 
 On a narrow screen, such as a phone, the option bar is hidden to leave room for the screen you're working on. To show or hide it, select **Studio** while the Studio is showing. The option bar also closes when you choose an option.
 
@@ -27,7 +25,7 @@ The options are:
 - ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**: Map your data to the events in a context model, so data from different systems can be combined and compared. Today, you can browse context models and create event queries.
 - ![Explore Presentations icon](./images/option-explore-presentations.svg) **Explore Presentations**: See data through ready-made presentations, such as charts and tables. Today, they show sample data rather than your own.
 - ![Build Data Apps icon](./images/option-build-data-apps.svg) **Build Data Apps**: Follow recipes to build apps of your own. This screen is still being built.
-- ![Manage Configuration icon](./images/option-manage-configuration.svg) **Manage Configuration**: See the connectors, context models, presenters, cookbooks and tools available to you.
+- ![Manage Plugins icon](./images/option-manage-plugins.svg) **Manage Plugins**: See the contexts, connectors, presenters, cookbooks and tools available to you. Its icon sits apart at the bottom of the option bar, because it supports the other options rather than being a step.
 
 The Studio's home screen lists the same options. The first three are numbered as steps 1 to 3, because you usually work through them in that order.
 

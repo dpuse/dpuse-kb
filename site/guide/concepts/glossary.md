@@ -32,8 +32,11 @@ A plugin that lets DPUse work with a specific product as a data source, such as 
 
 See [Connectors and Connections](./connectors-vs-connections.md).
 
+**Context**
+A plugin that holds context models, grouped into areas such as finance or human resources. See [Plugins](./plugins.md).
+
 **Context Model**
-A description of entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of its events, so data from different systems can be combined and compared. See them in **Manage Configuration**. See [Entities and Events](./entities-and-events.md).
+A description of entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of its events, so data from different systems can be combined and compared. See them in **Manage Plugins > Contexts**. See [Entities and Events](./entities-and-events.md).
 
 **Contextualise Data**
 The Studio option where you contextualise your data by mapping it to the events in a context model. Today, you can browse context models and create event queries there.
@@ -102,7 +105,7 @@ See [Entities and Events](./entities-and-events.md).
 ## P
 
 **Plugin**
-A module that adds a capability to DPUse, loaded only when it's needed. DPUse has four types: connectors, presenters, cookbooks and tools. See [Plugins](./plugins.md).
+A module that adds a capability to DPUse, loaded only when it's needed. DPUse has five types: contexts, connectors, presenters, cookbooks and tools. See [Plugins](./plugins.md).
 
 **Presentation**
 A ready-made view of data, such as a chart or a table, that you open in **Explore Presentations**. Today, each presentation shows sample data that comes with it, not your own data.
@@ -130,7 +133,7 @@ One entry of data, such as one person in a staff list. A file's records are usua
 The time you're signed in to DPUse. A session starts when you sign in and lasts for a set time. When it ends, DPUse signs you out. See [Set Up Your Account](../getting-started/account-setup.md).
 
 **Studio**
-The left-hand section of the Workbench, where you work with your data through screens, menus and panels. It has five options: Establish Data Views, Contextualise Data, Explore Presentations, Build Data Apps and Manage Configuration.
+The left-hand section of the Workbench, where you work with your data through screens, menus and panels. It has five options: Establish Data Views, Contextualise Data, Explore Presentations, Build Data Apps and Manage Plugins.
 
 ## T
 

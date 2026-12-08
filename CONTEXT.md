@@ -29,8 +29,14 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
   → scripts/cloudflareAISearchKVIngest.ts
   → reads each file, parses frontmatter + content
   → uploads each file to Cloudflare AI Search (skipped with --kv-only)
-  → writes each doc to KV as docs/<slug>, plus a sorted nav/index
+  → writes each doc to KV as docs/<slug>, prepared for the app's library
+  → writes nav/index, the library's contents, built from the guide's sidebar
 ```
+
+A doc in KV is the page as the app's library shows it: the site's own components are taken out, and every link and
+image has its full address on `www.dpuse.app`. `nav/index` is a tree of groups and pages in the order of
+`site/.vitepress/guideSidebar.ts`, which the site's sidebar also reads, so a page left out of the sidebar is left out of
+the library.
 
 `npm run cloudflareAISearchKVIngest` runs the full ingest locally, with secrets from 1Password. Releases run the KV-only ingest
 and deploy the site from the `publish.yml` workflow, through the `deploy` script.

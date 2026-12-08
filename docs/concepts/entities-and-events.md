@@ -9,7 +9,7 @@ Entities and events are how DPUse contextualises data from any source. You gathe
 
 ## See how a context model brings data together
 
-Suppose your HR system and your payroll system both record your employees. Each stores them in its own way, with its own column names and codes. A context model describes an employee once, in business terms, whichever system holds the data. When you map the data from both systems to the same events, such as an employee starting or leaving, they tell one story.
+Suppose you want to know whether training your service engineers pays off. Your HR system records their training, your customer relationship management (CRM) system records service calls, and your enterprise resource planning (ERP) system records orders. Each stores its data in its own way, with its own column names and codes. A context model describes an employee, a customer and a product once, in business terms, whichever system holds the data. When you map the data from all three systems to the same events, such as an employee completing a course or a service call being fixed, they tell one story. You can then see whether trained engineers fix more calls on the first visit, and whether the customers they help order again.
 
 Describing data as entities and events is a widely used approach in data modelling. The things your data is about change far less often than the systems that record them, so the same context model keeps working as your systems change.
 
@@ -28,7 +28,7 @@ DPUse isn't connected with, or endorsed by, any of these organisations.
 
 An **entity** is a thing your data is about, such as a person, an organisation or a product. A context model describes each entity once, whichever system records it.
 
-Entities are also related to each other, and these relationships are a key part of the context. An entity can belong to another, such as a position that belongs to an organisation. A data item can also refer to another entity. The relationships let you follow your data from one entity to the next, such as from a position to its organisation.
+Entities are also related to each other, and these relationships are a key part of the context. An entity can belong to another, such as a position that belongs to an organisation. A data item can also refer to another entity, such as a service call that names the employee who attended it. The relationships let you follow your data from one entity to the next, such as from a position to its organisation.
 
 Each entity in a context model lists:
 
@@ -37,7 +37,7 @@ Each entity in a context model lists:
 - **Parents**: the entities it belongs to, such as a position that belongs to an organisation.
 - **Measures**: the figures worked out from its events, such as a count or an average.
 
-To see the entities in a context model, open **Manage Configuration**, and then **Context**.
+To see the entities in a context model, open **Manage Plugins > Contexts**, select a context, and then select the model.
 
 ## Understand events
 
@@ -45,16 +45,16 @@ An **event** is a stage in an entity's life. Every entity in a context model fol
 
 Each event happens at a point in time, so it says what happened and when. That lets you answer questions such as:
 
-- How many people joined each month?
-- How has the number of employees changed over the year?
+- How many service calls were fixed on the first visit each month?
+- Had the engineer completed the product's course before the call?
 
-To see an entity's events, open **Manage Configuration**, then **Context**, and select the entity.
+To see an entity's events, open **Manage Plugins > Contexts**, select a context and a model, and then select the entity.
 
 ## Turn your data into facts, observations or transactions
 
-You map the data in your data views to the events in a context model. For example, the records in a table of new starters from your HR system map to the event when an employee starts. DPUse then turns each mapped record into a fact, observation or transaction, which records what happened, to which entity, and when.
+You map the data in your data views to the events in a context model. For example, the training records from your HR system map to the event when an employee completes a course. DPUse then turns each mapped record into a fact, observation or transaction, which records what happened, to which entity, and when.
 
-Because every source maps to the same events, facts from different systems add up together. The measures in the context model then work out figures from those facts, such as how many people joined each month.
+Because every source maps to the same events, facts from different systems add up together. The measures in the context model then work out figures from those facts, such as how many service calls were fixed on the first visit each month.
 
 Mapping isn't available yet, so DPUse can't yet turn your data into facts, observations or transactions.
 

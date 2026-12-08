@@ -75,7 +75,7 @@ body {
         background-image: url('../../../docs/getting-started/images/option-build-data-apps.svg');
     }
 
-    &.is-manage-configuration {
-        background-image: url('../../../docs/getting-started/images/option-manage-configuration.svg');
+    &.is-manage-plugins {
+        background-image: url('../../../docs/getting-started/images/option-manage-plugins.svg');
     }
 }
