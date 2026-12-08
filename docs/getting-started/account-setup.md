@@ -1,5 +1,5 @@
 ---
-title: Set Up Your Account
+title: Set Up Your Optional Account
 section: Get Started
 tags: [account, sign in, sign out, session, appearance, language]
 audience: user

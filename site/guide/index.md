@@ -5,7 +5,7 @@
 - [About DPUse](getting-started/what-is-dpuse)
 - [Find Your Way Around](getting-started/find-your-way-around)
 - [Quick Start Tutorial](getting-started/quick-start)
-- [Set Up Your Account](getting-started/account-setup)
+- [Set Up Your Optional Account](getting-started/account-setup)
 
 ## Establish Data Views
 

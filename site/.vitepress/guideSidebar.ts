@@ -14,7 +14,7 @@ export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [
             { text: 'About DPUse', link: '/guide/getting-started/what-is-dpuse' },
             { text: 'Find Your Way Around', link: '/guide/getting-started/find-your-way-around' },
             { text: 'Quick Start Tutorial', link: '/guide/getting-started/quick-start' },
-            { text: 'Set Up Your Account', link: '/guide/getting-started/account-setup' }
+            { text: 'Set Up Your Optional Account', link: '/guide/getting-started/account-setup' }
         ]
     },
     {

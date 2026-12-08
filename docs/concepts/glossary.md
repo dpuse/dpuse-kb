@@ -128,7 +128,7 @@ One entry of data, such as one person in a staff list. A file's records are usua
 ## S
 
 **Session**
-The time you're signed in to DPUse. A session starts when you sign in and lasts for a set time. When it ends, DPUse signs you out. See [Set Up Your Account](../getting-started/account-setup.md).
+The time you're signed in to DPUse. A session starts when you sign in and lasts for a set time. When it ends, DPUse signs you out. See [Set Up Your Optional Account](../getting-started/account-setup.md).
 
 **Studio**
 The left-hand section of the Workbench, where you work with your data through screens, menus and panels. It has five options: Establish Data Views, Contextualise Data, Explore Presentations, Build Data Apps and Manage Plugins.

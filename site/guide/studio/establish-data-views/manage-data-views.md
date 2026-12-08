@@ -73,7 +73,7 @@ You can't undo a deletion.
 
 ## Know where your data views are kept
 
-DPUse keeps your data views in this browser. If you aren't signed in, anyone who uses this browser while signed out can see them. When you sign in, DPUse offers to move them into your account. See [Set Up Your Account](../../getting-started/account-setup.md).
+DPUse keeps your data views in this browser. If you aren't signed in, anyone who uses this browser while signed out can see them. When you sign in, DPUse offers to move them into your account. See [Set Up Your Optional Account](../../getting-started/account-setup.md).
 
 ## Related
 

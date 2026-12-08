@@ -59,7 +59,7 @@ Sign in to keep your data views in your account. Signing in also lets you use co
 2. In the **Session** menu, select **Sign in / Register**.
 3. Sign in with the email address and password for your DPUse account.
 
-For more about accounts, see [Set Up Your Account](./account-setup.md).
+For more about accounts, see [Set Up Your Optional Account](./account-setup.md).
 
 ## Keep going
 

@@ -43,6 +43,6 @@ You can try DPUse with nothing set up. It runs in your browser, so there's nothi
 
 - [Find Your Way Around](./find-your-way-around.md)
 - [Quick Start Tutorial](./quick-start.md)
-- [Set Up Your Account](./account-setup.md)
+- [Set Up Your Optional Account](./account-setup.md)
 - [Connectors](/connectors/)
 - [Cookbooks](/cookbooks/)

@@ -12,8 +12,8 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 - ![Studio button](./images/studio-button.svg) [Use the Studio](#use-the-studio) to work with your data through screens and menus.
 - ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to chat with an AI and search this help.
 - ![Switch icon](./images/switch-sections.svg) [Switch between the Studio and the Assistant](#switch-between-the-studio-and-the-assistant), or show them side by side.
-- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage plugins](#manage-plugins) that the Studio's options rely on.
-- ![Session button](./images/session-button.svg) [Open the session menu](#open-the-session-menu) to sign in and change the appearance or language.
+- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage your plugins](#manage-your-plugins), which the Studio's options rely on.
+- ![Session button](./images/session-button.svg) [Manage your session](#manage-your-session) to sign in and change the appearance or language.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
@@ -78,13 +78,21 @@ On a narrow screen, such as a phone, you see one section at a time, and both but
 
     <WorkbenchDiagram scene="studio-narrow" description="The Studio on a phone, with the Assistant button outlined in the top-right corner" />
 
-## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage plugins
+## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage your plugins
 
 Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations.
 
-To open it, select **Manage Plugins** at the bottom of the option bar. Its icon sits apart from the other options, because it supports them rather than being a step. On a narrow screen, such as a phone, select **Studio** first to show the option bar. You can also open it from the Studio's home screen, under **Plugins**.
+To open it, select **Manage Plugins** at the bottom of the option bar. Its icon sits apart from the other options, because it supports them rather than being a step.
 
-The screen has a tab for each kind of plugin:
+<WorkbenchDiagram scene="plugins-option" description="The Manage Plugins icon, outlined, at the bottom of the option bar, above the session button" />
+
+On a narrow screen, such as a phone, select **Studio** first to show the option bar. You can also open it from the Studio's home screen, under **Plugins**.
+
+The screen has a tab for each kind of plugin, and its home tab lists them too.
+
+![The Manage Plugins screen, with its row of tabs outlined above the Contexts, Connectors, Presenters, Cookbooks and Tools cards](./images/manage-plugins.png)
+
+Each tab lists one kind of plugin:
 
 - **Contexts**: Plugins that describe your business as areas, models, entities and events. Select a context to browse its areas and models.
 - **Connectors**: Plugins that reach your data sources, such as file stores, databases and applications.
@@ -96,7 +104,7 @@ To see a plugin's details, such as its version and links to its website and docu
 
 Today, you can see the plugins available to you, but you can't add or hide them.
 
-## ![Session button](./images/session-button.svg) Open the session menu
+## ![Session button](./images/session-button.svg) Manage your session
 
 To open the **Session** menu, select the session button in the bottom-left corner. The button shows a grey outline of a person until you sign in.
 
@@ -109,4 +117,4 @@ From the **Session** menu, you can:
 - change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
 - **Sign out**
 
-You don't need to sign in to get started. See [Set Up Your Account](./account-setup.md) for what an account gives you.
+You don't need to sign in to get started. See [Set Up Your Optional Account](./account-setup.md) for what an account gives you.

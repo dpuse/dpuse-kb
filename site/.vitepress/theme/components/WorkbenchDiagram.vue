@@ -11,9 +11,18 @@ import studioButtonImageURL from '../../../../docs/getting-started/images/studio
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-type Scene = 'assistant-button' | 'assistant-narrow' | 'chat-library-buttons' | 'option-bar-narrow' | 'sections-wide' | 'session-button' | 'studio-button' | 'studio-narrow';
+type Scene =
+    | 'assistant-button'
+    | 'assistant-narrow'
+    | 'chat-library-buttons'
+    | 'option-bar-narrow'
+    | 'plugins-option'
+    | 'sections-wide'
+    | 'session-button'
+    | 'studio-button'
+    | 'studio-narrow';
 
-type Highlight = 'assistantButton' | 'chatLibraryButtons' | 'sessionButton' | 'studioButton';
+type Highlight = 'assistantButton' | 'chatLibraryButtons' | 'pluginsOption' | 'sessionButton' | 'studioButton';
 
 interface SceneConfig {
     frame: 'bottomLeft' | 'phone' | 'topLeft' | 'topRight' | 'wide';
@@ -31,6 +40,7 @@ const SCENE_CONFIGS: Record<Scene, SceneConfig> = {
     'sections-wide': { frame: 'wide', height: 170, highlights: ['studioButton', 'assistantButton'] },
     'assistant-narrow': { frame: 'phone', height: 170, highlights: ['studioButton'] },
     'studio-narrow': { frame: 'phone', height: 170, highlights: ['assistantButton'] },
+    'plugins-option': { frame: 'bottomLeft', height: 270, highlights: ['pluginsOption'] }, // Taller than the session button's corner, so the option sits below the part that fades out.
     'session-button': { frame: 'bottomLeft', height: 190, highlights: ['sessionButton'] }
 };
 
@@ -70,7 +80,7 @@ function isHighlighted(highlight: Highlight): boolean {
                 <template v-if="sceneConfig.frame !== 'bottomLeft'">
                     <span v-for="(iconURL, index) in OPTION_ICONS" :key="index" class="option" :class="{ 'is-selected': index === 0 }"><img alt="" :src="iconURL" /></span>
                 </template>
-                <span v-else class="option is-pinned"><img alt="" :src="PLUGINS_OPTION_ICON_URL" /></span>
+                <span v-else class="option is-pinned" :class="{ 'is-highlighted': isHighlighted('pluginsOption') }"><img alt="" :src="PLUGINS_OPTION_ICON_URL" /></span>
             </div>
             <template v-if="sceneConfig.frame !== 'bottomLeft'">
                 <div class="header" :class="{ 'is-centred': isNarrow }">Studio</div>
@@ -434,7 +444,7 @@ function isHighlighted(highlight: Highlight): boolean {
     }
 }
 
-.is-highlighted:is(.button, .pane-button) {
+.is-highlighted:is(.button, .option, .pane-button) {
     outline: 2px solid var(--highlight);
     outline-offset: 2px;
 }

@@ -1,11 +1,11 @@
 ---
-title: Set Up Your Account
+title: Set Up Your Optional Account
 section: Get Started
 tags: [account, sign in, sign out, session, appearance, language]
 audience: user
 ---
 
-# Set Up Your Account
+# Set Up Your Optional Account
 
 Use the session button to sign in, choose how DPUse looks and manage the data it keeps in your browser. You don't need an account to start. Data views you save without signing in stay in this browser.
 
