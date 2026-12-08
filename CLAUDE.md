@@ -8,6 +8,10 @@ writing the pages in `docs/`. What the project is and how pages are published is
 These apply to every page whose frontmatter says `audience: user`. Pages are read on the website, in the app, and by
 the AI chat, which may quote a single section on its own.
 
+The primary goal is pages that are intuitive and quick to take in. Most readers want quick visual confirmation of an
+answer with as little reading as possible, so they should only have to read on when they want more detail. Lead with
+what can be seen at a glance, such as icons, short lists and diagrams, and keep the prose for the detail after it.
+
 ### Before writing
 
 - **Name the reader and their task.** Write down, before drafting, who reads the page and what they are trying to do

@@ -7,7 +7,13 @@ audience: user
 
 # Find Your Way Around
 
-The DPUse **Workbench** opens in your browser and gives you two ways to work with your data: the **Studio** on the left and the **Assistant** on the right. This page explains the layout and how to move between them.
+The DPUse **Workbench** opens in your browser and gives you two ways to work with your data: the **Studio** on the left and the **Assistant** on the right. This page shows you where everything is:
+
+- ![Studio button](./images/studio-button.svg) [Use the Studio](#use-the-studio) to work with your data through screens and menus.
+- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage plugins](#manage-plugins) that the Studio's options rely on.
+- ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to chat with an AI and search this help.
+- ![Studio button](./images/studio-button.svg) ![Assistant button](./images/assistant-button.svg) [Switch between the Studio and the Assistant](#switch-between-the-studio-and-the-assistant), or show them side by side.
+- ![Session button](./images/session-button.svg) [Open the session menu](#open-the-session-menu) to sign in and change the appearance or language.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
@@ -27,11 +33,29 @@ The options are:
 - ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**: Map your data to the events in a context model, so data from different systems can be combined and compared. Today, you can browse context models and create event queries.
 - ![Explore Presentations icon](./images/option-explore-presentations.svg) **Explore Presentations**: See data through ready-made presentations, such as charts and tables. Today, they show sample data rather than your own.
 - ![Build Data Apps icon](./images/option-build-data-apps.svg) **Build Data Apps**: Follow recipes to build apps of your own. This screen is still being built.
-- ![Manage Plugins icon](./images/option-manage-plugins.svg) **Manage Plugins**: See the contexts, connectors, presenters, cookbooks and tools available to you. Its icon sits apart at the bottom of the option bar, because it supports the other options rather than being a step.
+- ![Manage Plugins icon](./images/option-manage-plugins.svg) **Manage Plugins**: See the plugins that the other options rely on.
 
 The Studio's home screen lists the same options. The first three are numbered as steps 1 to 3, because you usually work through them in that order.
 
 To establish your first data view, follow the [Quick Start Tutorial](./quick-start.md).
+
+## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage plugins
+
+Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations.
+
+To open it, select **Manage Plugins** at the bottom of the option bar. Its icon sits apart from the other options, because it supports them rather than being a step. On a narrow screen, such as a phone, select **Studio** first to show the option bar. You can also open it from the Studio's home screen, under **Plugins**.
+
+The screen has a tab for each kind of plugin:
+
+- **Contexts**: Plugins that describe your business as areas, models, entities and events. Select a context to browse its areas and models.
+- **Connectors**: Plugins that reach your data sources, such as file stores, databases and applications.
+- **Presenters**: Plugins that hold the ready-made presentations you can explore.
+- **Cookbooks**: Plugins with recipes for building data apps in the tools you already use.
+- **Tools**: Plugins that do specialist jobs, such as reading files and drawing charts.
+
+To see a plugin's details, such as its version and links to its website and documentation, select it in the list. A connector also shows whether it needs a DPUse account, how it signs in, what it can do and which of your connections use it.
+
+Today, you can see the plugins available to you, but you can't add or hide them.
 
 ## ![Assistant button](./images/assistant-button.svg) Use the Assistant
 

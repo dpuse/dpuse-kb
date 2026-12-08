@@ -57,22 +57,25 @@ function toSitePath(slug: string): string {
 
 // ── Document Preparation ──────────────────────────────────────────────────────────────────────────────────────────────
 
-// The app's library shows a page as plain markdown, away from the site, so the site's own components are taken out and
-// every link and image is given its full address on the site. A link to another page of the guide is opened in the
-// library by the app, which recognises the page by that address.
+// The app's library shows a page as plain markdown, away from the site, so the site's own components are replaced or
+// taken out, and every link and image is given its full address on the site. A link to another page of the guide is
+// opened in the library by the app, which recognises the page by that address.
 function prepareDocument(slug: string, content: string): string {
     const directory = path.posix.dirname(slug);
-    return content
-        .replaceAll(/<ConnectorHeader[\s\S]*?<\/ConnectorHeader>\n*/g, '') // Shows the title, which the library shows itself, and a logo.
-        .replaceAll(/^[ \t]*<WorkbenchDiagram[^>]*\/>\n*/gm, '')
-        .replaceAll(/<Badge[^>]*\stext="([^"]*)"[^>]*\/>/g, '`$1`')
-        .replaceAll(/\]\(([^)\s]+)\)/g, (match, target: string) => {
-            if (/^(?:[a-z][a-z\d+.-]*:|#)/i.test(target)) return match; // Already a full address, or a heading on the same page.
-            if (target.startsWith('/')) return `](${SITE_URL}${target})`;
-            const anchorIndex = target.includes('#') ? target.indexOf('#') : target.length;
-            const sitePath = toSitePath(path.posix.join(directory, target.slice(0, anchorIndex)).replace(/\.md$/, ''));
-            return `](${SITE_URL}${sitePath}${target.slice(anchorIndex)})`;
-        });
+    return (
+        content
+            .replaceAll(/<ConnectorHeader[\s\S]*?<\/ConnectorHeader>\n*/g, '') // Shows the title, which the library shows itself, and a logo.
+            // A diagram becomes the image captured of it, which sits in the page's 'images' folder under its scene's name.
+            .replaceAll(/<WorkbenchDiagram scene="([^"]+)" description="([^"]+)" \/>/g, '![$2](./images/workbench-$1.png)')
+            .replaceAll(/<Badge[^>]*\stext="([^"]*)"[^>]*\/>/g, '`$1`')
+            .replaceAll(/\]\(([^)\s]+)\)/g, (match, target: string) => {
+                if (/^(?:[a-z][a-z\d+.-]*:|#)/i.test(target)) return match; // Already a full address, or a heading on the same page.
+                if (target.startsWith('/')) return `](${SITE_URL}${target})`;
+                const anchorIndex = target.includes('#') ? target.indexOf('#') : target.length;
+                const sitePath = toSitePath(path.posix.join(directory, target.slice(0, anchorIndex)).replace(/\.md$/, ''));
+                return `](${SITE_URL}${sitePath}${target.slice(anchorIndex)})`;
+            })
+    );
 }
 
 // ── Navigation ────────────────────────────────────────────────────────────────────────────────────────────────────────

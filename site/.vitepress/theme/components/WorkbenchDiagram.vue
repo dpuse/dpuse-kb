@@ -427,12 +427,8 @@ function isHighlighted(highlight: Highlight): boolean {
         opacity: 0.25;
     }
 
+    > .is-assistant-logo,
     > .is-studio-logo {
-        height: 22px;
-        width: auto;
-    }
-
-    > .is-assistant-logo {
         height: 22px;
         width: 22px;
     }
