@@ -8,9 +8,9 @@ audience: user
 The DPUse **Workbench** opens in your browser and gives you two ways to work with your data: the **Studio** on the left and the **Assistant** on the right. This page shows you where everything is:
 
 - ![Studio button](./images/studio-button.svg) [Use the Studio](#use-the-studio) to work with your data through screens and menus.
-- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage plugins](#manage-plugins) that the Studio's options rely on.
 - ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to chat with an AI and search this help.
-- ![Studio button](./images/studio-button.svg) ![Assistant button](./images/assistant-button.svg) [Switch between the Studio and the Assistant](#switch-between-the-studio-and-the-assistant), or show them side by side.
+- ![Switch icon](./images/switch-sections.svg) [Switch between the Studio and the Assistant](#switch-between-the-studio-and-the-assistant), or show them side by side.
+- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage plugins](#manage-plugins) that the Studio's options rely on.
 - ![Session button](./images/session-button.svg) [Open the session menu](#open-the-session-menu) to sign in and change the appearance or language.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
@@ -37,24 +37,6 @@ The Studio's home screen lists the same options. The first three are numbered as
 
 To establish your first data view, follow the [Quick Start Tutorial](./quick-start.md).
 
-## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage plugins
-
-Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations.
-
-To open it, select **Manage Plugins** at the bottom of the option bar. Its icon sits apart from the other options, because it supports them rather than being a step. On a narrow screen, such as a phone, select **Studio** first to show the option bar. You can also open it from the Studio's home screen, under **Plugins**.
-
-The screen has a tab for each kind of plugin:
-
-- **Contexts**: Plugins that describe your business as areas, models, entities and events. Select a context to browse its areas and models.
-- **Connectors**: Plugins that reach your data sources, such as file stores, databases and applications.
-- **Presenters**: Plugins that hold the ready-made presentations you can explore.
-- **Cookbooks**: Plugins with recipes for building data apps in the tools you already use.
-- **Tools**: Plugins that do specialist jobs, such as reading files and drawing charts.
-
-To see a plugin's details, such as its version and links to its website and documentation, select it in the list. A connector also shows whether it needs a DPUse account, how it signs in, what it can do and which of your connections use it.
-
-Today, you can see the plugins available to you, but you can't add or hide them.
-
 ## ![Assistant button](./images/assistant-button.svg) Use the Assistant
 
 Use the Assistant to work with your data by chatting, and to search for help.
@@ -74,7 +56,7 @@ When the Assistant is wide enough, the **Chat** and **Library** buttons sit besi
 
 When the Assistant is narrower, you see one panel at a time. A switch labelled **Chat** and **Library** takes the place of the Assistant's title, and you select a side to bring that panel to the front.
 
-## Switch between the Studio and the Assistant
+## ![Switch icon](./images/switch-sections.svg) Switch between the Studio and the Assistant
 
 On a wide screen, the Studio and the Assistant can appear side by side, each with its button in its own top corner. Drag the divider between them to change how much room each one has.
 
@@ -93,6 +75,24 @@ On a narrow screen, such as a phone, you see one section at a time, and both but
 - To switch to the Assistant, select **Assistant** in the top-right corner. When the Assistant is already showing, **Assistant** does nothing.
 
     <WorkbenchDiagram scene="studio-narrow" description="The Studio on a phone, with the Assistant button outlined in the top-right corner" />
+
+## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage plugins
+
+Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations.
+
+To open it, select **Manage Plugins** at the bottom of the option bar. Its icon sits apart from the other options, because it supports them rather than being a step. On a narrow screen, such as a phone, select **Studio** first to show the option bar. You can also open it from the Studio's home screen, under **Plugins**.
+
+The screen has a tab for each kind of plugin:
+
+- **Contexts**: Plugins that describe your business as areas, models, entities and events. Select a context to browse its areas and models.
+- **Connectors**: Plugins that reach your data sources, such as file stores, databases and applications.
+- **Presenters**: Plugins that hold the ready-made presentations you can explore.
+- **Cookbooks**: Plugins with recipes for building data apps in the tools you already use.
+- **Tools**: Plugins that do specialist jobs, such as reading files and drawing charts.
+
+To see a plugin's details, such as its version and links to its website and documentation, select it in the list. A connector also shows whether it needs a DPUse account, how it signs in, what it can do and which of your connections use it.
+
+Today, you can see the plugins available to you, but you can't add or hide them.
 
 ## ![Session button](./images/session-button.svg) Open the session menu
 
