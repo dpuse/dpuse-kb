@@ -60,7 +60,7 @@
         "type-check": "tsc --noEmit"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.109",
+        "@dpuse/dpuse-development": "^1.1.111",
         "@dpuse/dpuse-shared": "^1.0.270",
         "@dpuse/eslint-config-dpuse": "^1.1.110",
         "@types/node": "^26.6.11",
