@@ -72,6 +72,24 @@ export default defineConfig({
                     }
                 }
             });
+            // A list whose every item starts with one icon and then words has the icons as its markers, so it is marked
+            // for 'custom.css' to drop its dots. A list with any other item keeps its dots, so no item loses its marker.
+            md.core.ruler.push('icon_lists', (state) => {
+                for (const [index, token] of state.tokens.entries()) {
+                    if (token.type !== 'bullet_list_open') continue;
+                    const leadingIconCounts: number[] = []; // One for each of the list's own items.
+                    for (let itemIndex = index + 1; itemIndex < state.tokens.length; itemIndex++) {
+                        const item = state.tokens[itemIndex]!;
+                        if (item.type === 'bullet_list_close' && item.level === token.level) break;
+                        if (item.type !== 'list_item_open' || item.level !== token.level + 1) continue;
+                        const text = state.tokens[itemIndex + 2]; // After the item's opening and its paragraph's.
+                        const children = (text?.type === 'inline' ? (text.children ?? []) : []).filter((child) => !(child.type === 'text' && child.content.trim() === ''));
+                        const firstWordIndex = children.findIndex((child) => child.type !== 'image');
+                        leadingIconCounts.push(firstWordIndex);
+                    }
+                    if (leadingIconCounts.length > 0 && leadingIconCounts.every((count) => count === 1)) token.attrJoin('class', 'is-icon-list');
+                }
+            });
             const renderImage = md.renderer.rules.image!;
             md.renderer.rules.image = (tokens, index, options, env: { path: string }, self) => {
                 const source = tokens[index]!.attrGet('src') ?? '';

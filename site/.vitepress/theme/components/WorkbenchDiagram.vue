@@ -11,18 +11,9 @@ import studioButtonImageURL from '../../../../docs/getting-started/images/studio
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-type Scene =
-    | 'assistant-button'
-    | 'assistant-narrow'
-    | 'chat-library-buttons'
-    | 'option-bar-narrow'
-    | 'plugins-option'
-    | 'sections-wide'
-    | 'session-button'
-    | 'studio-button'
-    | 'studio-narrow';
+type Scene = 'assistant-button' | 'assistant-narrow' | 'chat-library-buttons' | 'option-bar-narrow' | 'sections-wide' | 'session-button' | 'studio-button' | 'studio-narrow';
 
-type Highlight = 'assistantButton' | 'chatLibraryButtons' | 'pluginsOption' | 'sessionButton' | 'studioButton';
+type Highlight = 'assistantButton' | 'chatLibraryButtons' | 'sessionButton' | 'studioButton';
 
 interface SceneConfig {
     frame: 'bottomLeft' | 'phone' | 'topLeft' | 'topRight' | 'wide';
@@ -40,7 +31,6 @@ const SCENE_CONFIGS: Record<Scene, SceneConfig> = {
     'sections-wide': { frame: 'wide', height: 170, highlights: ['studioButton', 'assistantButton'] },
     'assistant-narrow': { frame: 'phone', height: 170, highlights: ['studioButton'] },
     'studio-narrow': { frame: 'phone', height: 170, highlights: ['assistantButton'] },
-    'plugins-option': { frame: 'bottomLeft', height: 270, highlights: ['pluginsOption'] }, // Taller than the session button's corner, so the option sits below the part that fades out.
     'session-button': { frame: 'bottomLeft', height: 190, highlights: ['sessionButton'] }
 };
 
@@ -52,9 +42,6 @@ const OPTION_ICONS = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.58 2.59 20.83 19.04" fill="none" stroke="#488f86" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.38 1.38 21.25 21.25" fill="none" stroke="#488f86" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></svg>'
 ].map((svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`);
-
-// Manage Plugins sits apart at the bottom of the option bar, above the session button, so only the bottom-left corner shows it.
-const PLUGINS_OPTION_ICON_URL = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.38 2.38 21.25 19.25" fill="none" stroke="#71717a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></svg>')}`;
 
 // ── Options, Props, Slots & Emits ────────────────────────────────────────────────────────────────────────────────────
 
@@ -77,10 +64,10 @@ function isHighlighted(highlight: Highlight): boolean {
         <!-- Studio Pane ─ Beside the Assistant in the wide scene, and alone on a phone unless the Assistant is showing. -->
         <div v-if="scene !== 'assistant-narrow' && sceneConfig.frame !== 'topRight'" class="pane" :class="{ 'has-option-bar': !isNarrow }">
             <div v-if="!isNarrow" class="option-bar">
+                <!-- The bottom-left corner shows the foot of the bar, below its options. -->
                 <template v-if="sceneConfig.frame !== 'bottomLeft'">
                     <span v-for="(iconURL, index) in OPTION_ICONS" :key="index" class="option" :class="{ 'is-selected': index === 0 }"><img alt="" :src="iconURL" /></span>
                 </template>
-                <span v-else class="option is-pinned" :class="{ 'is-highlighted': isHighlighted('pluginsOption') }"><img alt="" :src="PLUGINS_OPTION_ICON_URL" /></span>
             </div>
             <template v-if="sceneConfig.frame !== 'bottomLeft'">
                 <div class="header" :class="{ 'is-centred': isNarrow }">Studio</div>
@@ -311,24 +298,6 @@ function isHighlighted(highlight: Highlight): boolean {
 
 .diagram.is-bottomLeft .option-bar::before {
     display: none;
-}
-
-/* Manage Plugins sits 96px up from the bottom of the screen, under a line of its own, and the session button sits below
-   it. */
-.diagram.is-bottomLeft .option-bar > .is-pinned {
-    bottom: 104px;
-    left: 8px;
-    position: absolute;
-    width: 45px;
-}
-
-.diagram.is-bottomLeft .option-bar::after {
-    border-top: 1px solid var(--vp-c-divider);
-    bottom: 152px;
-    content: '';
-    left: 0;
-    position: absolute;
-    width: 61px;
 }
 
 .scrim {

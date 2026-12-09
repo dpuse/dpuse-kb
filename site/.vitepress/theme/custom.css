@@ -38,6 +38,26 @@ body {
     }
 }
 
+/* A list whose every item starts with an icon has the icons as its markers, so it has no dots. Each icon sits in its
+   item's left padding, where the dot was, so the words of every line start at the same place. */
+.vp-doc ul.is-icon-list {
+    list-style: none;
+    padding-left: 0.25rem;
+
+    > li {
+        padding-left: 1.75em;
+        position: relative;
+    }
+
+    > li > img.icon.is-leading,
+    > li > p > img.icon.is-leading {
+        left: 0;
+        margin: 0;
+        position: absolute;
+        top: calc((1lh - 1.25em) / 2); /* Centred on the item's first line. */
+    }
+}
+
 /* The session button is a round picture with a pale edge, so at the logos' height it looks smaller than they do. */
 .vp-doc img.icon[alt='Session button'] {
     height: calc(var(--vp-nav-logo-height) * 1.25);

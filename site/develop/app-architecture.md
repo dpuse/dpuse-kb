@@ -28,15 +28,14 @@ The chat can't yet establish or save a data view, contextualise data or open a p
 
 ## The Studio
 
-The Studio has five options, reached from its option bar and its home screen:
+The Studio has four options, reached from its option bar and its home screen:
 
 - **Establish Data Views**: connect to a data source, choose an item, check how it's read, and load its records.
 - **Contextualise Data**: browse context models and create event queries. Linking an event query to data views isn't built yet.
 - **Explore Presentations**: view ready-made presentations supplied by presenter plugins. They render each presenter's sample data, not the user's.
 - **Build Data Apps**: follow cookbook recipes to build apps of your own. This screen is still a placeholder.
-- **Manage Plugins**: browse the context, connector, presenter, cookbook and tool plugins available. Its option sits apart at the bottom of the option bar.
 
-The first three form the workflow, shown as steps 1 to 3 on the Studio home screen. The other two support it.
+The first three form the workflow, shown as steps 1 to 3 on the Studio home screen. The fourth supports it.
 
 ## The Assistant
 
@@ -47,7 +46,7 @@ The Assistant has two parts:
 
 ## Session
 
-The session underlies both the Studio and the Assistant. It covers signing in, signing out, account management and session lifecycle handling. Registering, the social and passkey sign-in buttons, session refresh and every **Manage account** panel except **Preferences** aren't built yet. When a session expires, the user is signed out without a notice.
+The session underlies both the Studio and the Assistant. It covers signing in, signing out, account management and session lifecycle handling, all reached from the **Settings** menu that the round button in the bottom-left corner opens. The same menu opens **Manage Plugins**, a dialog for browsing the context, connector, presenter, cookbook and tool plugins available, and **Manage data**, for what DPUse keeps in the browser. Registering, the social and passkey sign-in buttons, session refresh and every **Manage account** panel except **Preferences** aren't built yet. When a session expires, the user is signed out without a notice.
 
 Signing in is optional. A guest can establish and save data views, which are kept in the browser. After signing in, the app offers to move them into the account. Connections that need the user's own sign-in, such as Dropbox, are only available to a signed-in user.
 

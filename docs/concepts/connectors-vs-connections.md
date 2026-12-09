@@ -31,7 +31,7 @@ The plugin itself doesn't hold any account credentials. It provides the ability 
 
 Not all connector plugins need you to sign in. Some, such as the Application Emulator and File Store Emulator, connect to local or simulated data sources that have no accounts or credentials. These plugins still need a connection, but that connection holds no credentials, and there's only ever one per plugin.
 
-DPUse provides the connector plugins, so you don't install or create them. To see which ones are available, open **Manage Plugins > Connectors** in the Studio.
+DPUse provides the connector plugins, so you don't install or create them. To see which ones are available, select the settings button in the bottom-left corner, select **Manage plugins**, and then open the **Connectors** tab.
 
 ## Understand connections
 

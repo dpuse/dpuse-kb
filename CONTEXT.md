@@ -52,15 +52,14 @@ the app does today, never the plans below.
 
 ### The Studio (left pane)
 
-Five options. The first three are the workflow, numbered as steps 1 to 3 on the Studio home screen:
+Four options. The first three are the workflow, numbered as steps 1 to 3 on the Studio home screen:
 
 1. Establish Data Views
 2. Contextualise Data
 3. Explore Presentations
 
-**Build Data Apps** (cookbook recipes, still a placeholder screen) and **Manage Configuration** (connectors, context
-models, presenters, cookbooks and tools) support the workflow. Connections are added in the Select Connection step of
-Establish Data Views, not in Manage Configuration.
+**Build Data Apps** (cookbook recipes, still a placeholder screen) supports the workflow. Connections are added in the
+Select Connection step of Establish Data Views.
 
 ### The Assistant (right pane)
 
@@ -76,10 +75,12 @@ Establish Data Views, not in Manage Configuration.
 **Aim, not yet true:** the chat's tools cover everything the Studio does, so anything a user can do in the Studio they
 can also do through the chat. User pages describe only the tools the chat has today.
 
-### Session (shared foundation)
+### Settings (shared foundation)
 
-Sign-in, registration, sign-out and account management, through the session button. Not part of the Studio or the Assistant. Signing in
-is optional: guests can save data views in the browser and move them into an account later.
+The round button in the bottom-left corner opens the **Settings** menu. It holds sign-in, registration, sign-out,
+appearance and language, and opens three dialogs: **Manage account**, **Manage data** and **Manage Plugins** (contexts,
+connectors, presenters, cookbooks and tools). Not part of the Studio or the Assistant. Signing in is optional: guests
+can save data views in the browser and move them into an account later.
 
 ### Open questions (document with placeholders, do not resolve prematurely)
 
@@ -89,7 +90,7 @@ is optional: guests can save data views in the browser and move them into an acc
 
 ## Plugin system
 
-DPUse is extended through dynamically loaded **plugins**. Four types, each listed in Manage Configuration:
+DPUse is extended through dynamically loaded **plugins**. Four types, each listed in Manage Plugins:
 
 | Plugin type   | Purpose                                                                                |
 | ------------- | -------------------------------------------------------------------------------------- |

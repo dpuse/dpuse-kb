@@ -39,7 +39,7 @@ Each entity in a context model lists:
 - **Parents**: the entities it belongs to, such as a position that belongs to an organisation.
 - **Measures**: the figures worked out from its events, such as a count or an average.
 
-To see the entities in a context model, open **Manage Plugins > Contexts**, select a context, and then select the model.
+To see the entities in a context model, select the settings button in the bottom-left corner, and then select **Manage plugins**. Open the **Contexts** tab, select a context, and then select the model.
 
 ## Understand events
 
@@ -50,7 +50,7 @@ Each event happens at a point in time, so it says what happened and when. That l
 - How many service calls were fixed on the first visit each month?
 - Had the engineer completed the product's course before the call?
 
-To see an entity's events, open **Manage Plugins > Contexts**, select a context and a model, and then select the entity.
+To see an entity's events, select the settings button in the bottom-left corner, and then select **Manage plugins**. Open the **Contexts** tab, select a context and a model, and then select the entity.
 
 ## Turn your data into facts, observations or transactions
 

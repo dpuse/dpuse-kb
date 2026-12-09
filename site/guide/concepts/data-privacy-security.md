@@ -21,4 +21,4 @@ Saving data views to your account on DPUse's servers is planned. Until then, the
 
 ## Remove your data from a shared computer
 
-Use **Sign out and remove my data** in the session menu when you've finished on a shared computer. DPUse removes your data views from the browser, then signs you out. You can't undo this.
+Use **Sign out and remove my data** in the **Settings** menu when you've finished on a shared computer. DPUse removes your data views from the browser, then signs you out. You can't undo this.

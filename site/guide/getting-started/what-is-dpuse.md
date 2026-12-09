@@ -27,7 +27,7 @@ DPUse combines the three around what they share. A context model describes each 
 
 The Workbench is the DPUse app you open in your browser. It offers two ways to work with your data. Use the ![Studio icon](./images/studio-button.svg) **Studio**, on the left, to work through screens, menus and panels. The Studio has an option for each step: ![Establish Data Views icon](./images/option-establish-data-views.svg) **Establish Data Views**, ![Contextualise Data icon](./images/option-contextualise-data.svg) **Contextualise Data**, ![Explore Presentations icon](./images/option-explore-presentations.svg) **Explore Presentations** and ![Build Data Apps icon](./images/option-build-data-apps.svg) **Build Data Apps**. Use the ![Assistant icon](./images/assistant-button.svg) **Assistant**, on the right, to chat with an AI and search this help.
 
-Two more features help you run DPUse. ![Manage Plugins icon](./images/option-manage-plugins.svg) **Manage Plugins** shows the contexts, connectors and other plugins DPUse uses. The ![Session icon](./images/session-button.svg) **Session** menu lets you sign in, manage your account and change the appearance and language.
+The ![Settings icon](./images/session-button.svg) **Settings** menu helps you run DPUse. It lets you sign in, manage your account and change the appearance and language. It also opens ![Manage Plugins icon](./images/option-manage-plugins.svg) **Manage Plugins**, which shows the contexts, connectors and other plugins DPUse uses.
 
 For a tour of the screen and what each part can do today, see [Find Your Way Around](./find-your-way-around.md).
 
