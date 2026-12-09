@@ -33,8 +33,8 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
   → writes nav/index, the library's contents, built from the site's navigation
 ```
 
-A doc in KV is the page as the app's library shows it: a Workbench diagram becomes the image captured of it, the site's
-other components are taken out, and every link and image has its full address on `www.dpuse.app`. The diagram images are
+A doc in KV is the page as the app's library shows it: a Workbench diagram becomes the image captured of it, a tip
+or warning box becomes a quote headed by its title, the site's other components are taken out, and every link and image has its full address on `www.dpuse.app`. The diagram images are
 captured by `scripts/captureGuideDiagrams.ts` in dpuse-app, and are captured again when a diagram changes. `nav/index` is a tree of groups and pages: one group for each section of the site's top navigation
 (Guide, Connectors, Context and so on), holding that section's sidebar. Both come from `site/.vitepress/siteNavigation.ts`,
 which the site's own nav and sidebars also read, so the app's library always mirrors the site. A page left out of a sidebar

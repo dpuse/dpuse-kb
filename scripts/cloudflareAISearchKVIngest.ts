@@ -72,6 +72,12 @@ function prepareDocument(slug: string, content: string): string {
             // A diagram becomes the image captured of it, which sits in the page's 'images' folder under its scene's name.
             .replaceAll(/<WorkbenchDiagram scene="([^"]+)" description="([^"]+)" \/>/g, '![$2](./images/workbench-$1.png)')
             .replaceAll(/<Badge[^>]*\stext="([^"]*)"[^>]*\/>/g, '`$1`')
+            // A tip or warning box is the site's own syntax, so it becomes a quote headed by its title, or by its kind
+            // when it has none.
+            .replaceAll(/^::: ?(\w+)(?:[ \t]+(\S.*))?\n([\s\S]*?)\n:::[ \t]*$/gm, (_match, kind: string, title: string | undefined, body: string) => {
+                const heading = title?.trim() ?? `${kind.charAt(0).toUpperCase()}${kind.slice(1)}`;
+                return [`**${heading}**`, '', ...body.split('\n')].map((line) => `> ${line}`.trimEnd()).join('\n');
+            })
             .replaceAll('<BlogPostList />', () =>
                 readBlogPosts()
                     .map((blogPost) => `- [${blogPost.title}](${blogPost.url}) ─ ${blogPost.summary}`)
