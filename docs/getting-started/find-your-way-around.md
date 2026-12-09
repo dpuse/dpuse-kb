@@ -10,8 +10,8 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 - ![Studio button](./images/studio-button.svg) [Use the Studio](#use-the-studio) to work with your data through screens and menus.
 - ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to chat with an AI and search this help.
 - ![Switch icon](./images/switch-sections.svg) [Switch between the Studio and the Assistant](#switch-between-the-studio-and-the-assistant), or show them side by side.
-- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage your plugins](#manage-your-plugins), which the Studio's options rely on.
 - ![Settings button](./images/session-button.svg) [Manage your settings](#manage-your-settings) to sign in and change the appearance or language.
+- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage your plugins](#manage-your-plugins), which the Studio's options rely on.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
@@ -75,6 +75,21 @@ On a narrow screen, such as a phone, you see one section at a time, and both but
 
     <WorkbenchDiagram scene="studio-narrow" description="The Studio on a phone, with the Assistant button outlined in the top-right corner" />
 
+## ![Settings button](./images/session-button.svg) Manage your settings
+
+To open the **Settings** menu, select the settings button in the bottom-left corner. The button shows a grey outline of a person until you sign in.
+
+<WorkbenchDiagram scene="session-button" description="The settings button, outlined, in the bottom-left corner of the Workbench" />
+
+From the **Settings** menu, you can:
+
+- **Sign in / Register** to keep your work in your account
+- **Manage account**, **Manage data** and **Manage plugins**
+- change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
+- **Sign out**
+
+You don't need to sign in to get started. See [Set Up Your Optional Account](./account-setup.md) for what an account gives you.
+
 ## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage your plugins
 
 Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations.
@@ -98,18 +113,3 @@ Each tab lists one kind of plugin:
 To see a plugin's details, such as its version and links to its website and documentation, select it in the list. A connector also shows whether it needs a DPUse account, how it signs in, what it can do and which of your connections use it.
 
 Today, you can see the plugins available to you, but you can't add or hide them.
-
-## ![Settings button](./images/session-button.svg) Manage your settings
-
-To open the **Settings** menu, select the settings button in the bottom-left corner. The button shows a grey outline of a person until you sign in.
-
-<WorkbenchDiagram scene="session-button" description="The settings button, outlined, in the bottom-left corner of the Workbench" />
-
-From the **Settings** menu, you can:
-
-- **Sign in / Register** to keep your work in your account
-- **Manage account**, **Manage data** and **Manage plugins**
-- change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
-- **Sign out**
-
-You don't need to sign in to get started. See [Set Up Your Optional Account](./account-setup.md) for what an account gives you.

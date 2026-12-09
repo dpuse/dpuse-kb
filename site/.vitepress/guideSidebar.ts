@@ -4,9 +4,9 @@ import type { DefaultTheme } from 'vitepress';
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 // The guide follows the app: the studio's options in the order a user works through them, then the assistant and the
-// session menu. Groups with no pages yet are kept so the outline stays visible. The list has its own file because the
-// ingest script builds the contents of the app's library from it, so the site and the app list the guide's pages in
-// one order.
+// settings menu, which also opens the plugins. Groups with no pages yet are kept so the outline stays visible. The
+// list has its own file because the ingest script builds the contents of the app's library from it, so the site and
+// the app list the guide's pages in one order.
 export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [
     {
         text: 'Get Started',
@@ -62,14 +62,16 @@ export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [
             },
             { text: '<span class="sidebar-option-icon is-contextualise-data"></span>Contextualise Data', items: [] },
             { text: '<span class="sidebar-option-icon is-explore-presentations"></span>Explore Presentations', items: [] },
-            { text: '<span class="sidebar-option-icon is-build-data-apps"></span>Build Data Apps', items: [] },
-            { text: '<span class="sidebar-option-icon is-manage-plugins"></span>Manage Plugins', items: [] }
+            { text: '<span class="sidebar-option-icon is-build-data-apps"></span>Build Data Apps', items: [] }
         ]
     },
     { text: 'Use the Assistant', items: [] },
     {
-        text: 'Manage Your Account and Data',
-        items: [{ text: 'Data Privacy and Security', link: '/guide/concepts/data-privacy-security' }]
+        text: 'Manage Your Settings',
+        items: [
+            { text: 'Data Privacy and Security', link: '/guide/concepts/data-privacy-security' },
+            { text: '<span class="sidebar-option-icon is-manage-plugins"></span>Manage Plugins', items: [] }
+        ]
     },
     {
         text: 'Concepts',

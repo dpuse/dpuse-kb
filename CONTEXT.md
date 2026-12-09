@@ -211,7 +211,7 @@ docs/
 | ----- | ---------------------------------- | ----------- |
 | 1     | Concepts + Getting Started         | Done        |
 | 2     | Studio user guides (one per stage) | Not started |
-| 3     | Account + Manage Configuration     | Not started |
+| 3     | Account + Manage Plugins           | Not started |
 | 4     | API reference                      | Not started |
 | 5     | Ingest script (D1 + RAG pipeline)  | Not started |
 

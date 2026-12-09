@@ -69,8 +69,9 @@ body {
     z-index: 100;
 }
 
-/* A Studio option's icon beside its name in the sidebar, as in the app. VitePress shows a sidebar label as HTML, so the
-   icon is a span in the label, and its picture comes from here so that the build bundles it. */
+/* The icon of a Studio option, or of Manage Plugins, beside its name in the sidebar, as in the app. VitePress shows a
+   sidebar label as HTML, so the icon is a span in the label, and its picture comes from here so that the build bundles
+   it. */
 .sidebar-option-icon {
     display: inline-block;
     width: 1.25em;
