@@ -1,6 +1,6 @@
 ---
 title: Data Privacy and Security
-section: Manage Your Account and Data
+section: Manage Your Settings
 tags: [privacy, security, data views, browser storage, guest, sign out]
 audience: user
 ---

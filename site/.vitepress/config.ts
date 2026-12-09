@@ -5,24 +5,7 @@ import path from 'node:path';
 import mkcert from 'vite-plugin-mkcert';
 
 // ── Local (KB Site) Framework
-import { GUIDE_SIDEBAR } from './guideSidebar.ts';
-import { readBlogPosts } from './blogPosts.ts';
-
-// ── Connector Metadata ───────────────────────────────────────────────────────────────────────────────────────────────
-
-const CONNECTOR_CATEGORIES: Record<string, string> = {
-    application: 'Application',
-    curatedDataset: 'Curated Dataset',
-    database: 'Database',
-    fileStore: 'File Store'
-};
-const CONNECTOR_CATEGORY_ORDER = ['Application', 'Curated Dataset', 'Database', 'File Store'];
-const CONNECTOR_CATEGORY_SLUGS: Record<string, string> = {
-    Application: 'application',
-    'Curated Dataset': 'curated-dataset',
-    Database: 'database',
-    'File Store': 'file-store'
-};
+import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation.ts';
 
 // ── VitePress Configuration ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -111,85 +94,11 @@ export default defineConfig({
         logo: '/images/favicon.svg',
         // siteTitle: 'DPUse',
 
-        nav: [
-            { text: 'Guide', link: '/guide/' },
-            { text: 'Connectors', link: '/connectors/', activeMatch: '/connectors/' },
-            { text: 'Context', link: '/context/' },
-            { text: 'Presenters', link: '/presenters/' },
-            { text: 'Cookbooks', link: '/cookbooks/' },
-            { text: 'Tools', link: '/tools/' },
-            { text: 'Developers', link: '/develop/app-architecture', activeMatch: '/develop/' },
-            { text: 'Blog', link: '/blog/' }
-        ],
+        nav: SITE_NAV,
 
         outline: [2, 3], // Shows heading levels H2 and H3 in the right-side table of contents.
 
-        sidebar: {
-            '/guide/': GUIDE_SIDEBAR,
-            '/connectors/': [{ text: 'Introduction', items: [{ text: 'Connectors', link: '/connectors/' }] }, ...buildConnectorsSidebar()],
-            '/context/': [
-                {
-                    text: 'Introduction',
-                    items: [{ text: 'What is the Context?', link: '/context/' }]
-                },
-                {
-                    text: 'Areas',
-                    items: buildContextAreasSidebar()
-                },
-                {
-                    text: 'Indexes',
-                    items: [
-                        { text: 'Characteristics', link: '' },
-                        { text: 'Measures', link: '' },
-                        { text: 'Dimensions', link: '' },
-                        { text: 'Entities', link: '' },
-                        { text: 'Events', link: '' },
-                        { text: 'Models', link: '' }
-                    ]
-                }
-            ],
-            '/presenters/': [
-                {
-                    text: 'Introduction',
-                    items: [{ text: 'What is a Presenter?', link: '/presenters/' }]
-                }
-            ],
-            '/cookbooks/': [
-                {
-                    text: 'Introduction',
-                    items: [{ text: 'What is a Recipe?', link: '/cookbooks/' }]
-                }
-            ],
-            '/tools/': [
-                {
-                    text: 'Introduction',
-                    items: [{ text: 'What is a Tool?', link: '/tools/' }]
-                }
-            ],
-            '/develop/': [
-                {
-                    text: 'Architecture',
-                    items: [{ text: 'App Architecture', link: '/develop/app-architecture' }]
-                },
-                {
-                    text: 'Plugins',
-                    items: [
-                        { text: 'Connector Plugin', link: '/develop/connector-plugin' },
-                        { text: 'Presenter Plugin', link: '/develop/presenter-plugin' }
-                    ]
-                },
-                {
-                    text: 'Connectors',
-                    items: [{ text: 'Building Connectors', link: '/develop/building-connectors' }]
-                }
-            ],
-            '/blog/': [
-                {
-                    text: 'Blog',
-                    items: [{ text: 'All Posts', link: '/blog/' }, ...readBlogPosts().map((blogPost) => ({ text: blogPost.title, link: blogPost.url }))]
-                }
-            ]
-        },
+        sidebar: SITE_SIDEBAR,
 
         socialLinks: [{ icon: 'github', link: 'https://github.com/dpuse' }]
     }
@@ -207,53 +116,4 @@ function readPngWidth(filePath: string): number {
         fs.closeSync(fileDescriptor);
     }
     return header.readUInt32BE(16);
-}
-
-function buildContextAreasSidebar(): { text: string; link: string; items?: { text: string; link: string }[] }[] {
-    const jsonPath = path.resolve(import.meta.dirname, '../scripts/defaultContext.json');
-    if (!fs.existsSync(jsonPath)) return [];
-    const { areas } = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
-    return areas.map((area: { id: string; label: string; models: { id: string; label: string }[] }) => ({
-        text: area.label,
-        link: `/context/${area.id}`,
-        ...(area.models?.length > 0 && {
-            collapsed: true,
-            items: area.models.map((model) => ({
-                text: model.label,
-                link: `/context/${area.id}/${model.id}`
-            }))
-        })
-    }));
-}
-
-function loadConnectorGroups(): Map<string, { text: string; link: string }[]> {
-    const groups = new Map<string, { text: string; link: string }[]>();
-    for (const cat of CONNECTOR_CATEGORY_ORDER) groups.set(cat, []);
-
-    const dir = path.resolve(import.meta.dirname, '../connectors');
-    if (!fs.existsSync(dir)) return groups;
-
-    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'index.md')) {
-        const content = fs.readFileSync(path.join(dir, f), 'utf-8');
-        const titleMatch = content.match(/^title:\s*(.+)$/m);
-        const tagsMatch = content.match(/^tags:\s*\[([^\]]+)\]/m);
-        const text = titleMatch ? titleMatch[1]!.trim() : f.replace('.md', '');
-        const tags = tagsMatch ? tagsMatch[1]!.split(',').map((t) => t.trim()) : [];
-        const categoryKey = tags.find((t) => t in CONNECTOR_CATEGORIES) ?? 'application';
-        const category = CONNECTOR_CATEGORIES[categoryKey]!;
-        groups.get(category)!.push({ text, link: `/connectors/${f.replace('.md', '')}` });
-    }
-
-    for (const items of groups.values()) items.sort((a, b) => a.text.localeCompare(b.text));
-
-    return groups;
-}
-
-function buildConnectorsSidebar(): { text: string; link?: string; items: { text: string; link: string }[] }[] {
-    const groups = loadConnectorGroups();
-    return CONNECTOR_CATEGORY_ORDER.filter((cat) => groups.get(cat)!.length > 0).map((cat) => ({
-        text: cat,
-        link: `/connectors/${CONNECTOR_CATEGORY_SLUGS[cat]!}/`,
-        items: groups.get(cat)!
-    }));
 }

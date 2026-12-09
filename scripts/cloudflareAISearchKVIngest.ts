@@ -4,7 +4,8 @@ import { readdir, readFile } from 'node:fs/promises';
 
 import type { DefaultTheme } from 'vitepress';
 
-import { GUIDE_SIDEBAR } from '../site/.vitepress/guideSidebar.ts';
+import { readBlogPosts } from '../site/.vitepress/blogPosts.ts';
+import { SITE_NAV, SITE_SIDEBAR } from '../site/.vitepress/siteNavigation.ts';
 
 const isKVOnly = process.argv.includes('--kv-only');
 
@@ -23,6 +24,9 @@ if (!ACCOUNT_ID || !KV_TOKEN) {
 }
 
 const DOCS_DIRECTORY = path.join(import.meta.dirname, '..', 'docs');
+const SITE_DIRECTORY = path.join(import.meta.dirname, '..', 'site');
+// Sections whose pages are written in 'site/' rather than 'docs/', because they are not built from the guide.
+const SITE_ONLY_SECTIONS = ['blog', 'context', 'cookbooks', 'presenters', 'tools'];
 const KV_NAMESPACE_ID = '374cdb590edf445da6bcb0db59694d64'; // The 'KB' namespace dpuse-api reads. An id, not a secret.
 const ITEMS_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai-search/instances/${INSTANCE_ID ?? ''}/items`;
 const SITE_URL = 'https://www.dpuse.app';
@@ -44,14 +48,14 @@ async function findMarkdownFiles(directory: string): Promise<string[]> {
     return files;
 }
 
-function toSlug(filePath: string): string {
-    return path.relative(DOCS_DIRECTORY, filePath).replace(/\.md$/, '');
+function toSlug(filePath: string, directory: string): string {
+    return path.relative(directory, filePath).replace(/\.md$/, '');
 }
 
-// The site publishes the pages for developers and the connector pages as their own sections, and every other page under
-// the guide.
+// The site publishes the pages for developers, the connector pages and the site-only sections as their own sections,
+// and every other page under the guide.
 function toSitePath(slug: string): string {
-    const section = /^(?:connectors|develop)\//.test(slug) ? '' : 'guide/';
+    const section = ['connectors', 'develop', ...SITE_ONLY_SECTIONS].includes(slug.split('/', 1)[0] ?? '') ? '' : 'guide/';
     return `/${section}${slug.replace(/(^|\/)index$/, '$1')}`;
 }
 
@@ -68,6 +72,11 @@ function prepareDocument(slug: string, content: string): string {
             // A diagram becomes the image captured of it, which sits in the page's 'images' folder under its scene's name.
             .replaceAll(/<WorkbenchDiagram scene="([^"]+)" description="([^"]+)" \/>/g, '![$2](./images/workbench-$1.png)')
             .replaceAll(/<Badge[^>]*\stext="([^"]*)"[^>]*\/>/g, '`$1`')
+            .replaceAll('<BlogPostList />', () =>
+                readBlogPosts()
+                    .map((blogPost) => `- [${blogPost.title}](${blogPost.url}) ─ ${blogPost.summary}`)
+                    .join('\n')
+            )
             .replaceAll(/\]\(([^)\s]+)\)/g, (match, target: string) => {
                 if (/^(?:[a-z][a-z\d+.-]*:|#)/i.test(target)) return match; // Already a full address, or a heading on the same page.
                 if (target.startsWith('/')) return `](${SITE_URL}${target})`;
@@ -89,24 +98,29 @@ interface NavEntry {
     items?: NavEntry[];
 }
 
-// The contents follow the guide's sidebar, so a page left out of the sidebar, such as work in progress, is left out of
-// the library too.
+// The contents follow the site: a group for each section of its top navigation, holding that section's sidebar. A page
+// left out of a sidebar, such as work in progress, is left out of the library too. An entry with items is a group even
+// when it also links to a page, as a context area does, so the pages inside it are kept. Its own page, when the library
+// has it, comes first in the group.
 function buildNavEntries(sidebarItems: DefaultTheme.SidebarItem[], documentTitles: Map<string, string>): NavEntry[] {
     const entries: NavEntry[] = [];
     for (const item of sidebarItems) {
         const label = (item.text ?? '').replaceAll(/<[^>]+>/g, ''); // Some labels carry the markup of an icon.
-        if (item.link === undefined) {
+        if (item.items !== undefined || item.link === undefined) {
             const id = label
                 .toLowerCase()
                 .replaceAll(/[^a-z\d]+/g, '-')
                 .replaceAll(/^-|-$/g, '');
-            entries.push({ id, label, items: buildNavEntries(item.items ?? [], documentTitles) });
+            const groupSlug = item.link === undefined ? undefined : toNavSlug(item.link);
+            const groupTitle = groupSlug === undefined ? undefined : documentTitles.get(groupSlug);
+            const groupPage = groupSlug === undefined || groupTitle === undefined ? [] : [{ id: path.posix.basename(groupSlug), label, slug: groupSlug, title: groupTitle }];
+            entries.push({ id, label, items: [...groupPage, ...buildNavEntries(item.items ?? [], documentTitles)] });
             continue;
         }
-        const slug = item.link.replace(/^\/guide\//, '').replace(/\/$/, '/index');
+        const slug = toNavSlug(item.link);
         const title = documentTitles.get(slug);
         if (title === undefined) {
-            console.warn(`skipped:  ${slug} — in the sidebar but not in docs/`);
+            console.warn(`skipped:  ${slug} — in the sidebar but has no page`);
             continue;
         }
         entries.push({ id: path.posix.basename(slug), label, slug, title });
@@ -117,11 +131,23 @@ function buildNavEntries(sidebarItems: DefaultTheme.SidebarItem[], documentTitle
     return entries;
 }
 
+function toNavSlug(link: string): string {
+    return link.replace(/^\/(?:guide\/)?/, '').replace(/\/$/, '/index'); // The reverse of 'toSitePath'.
+}
+
+// Each section of the site's top navigation as a group holding its sidebar. A section's sidebar is the one whose path
+// starts its link, as VitePress chooses it.
+function buildSiteSections(): DefaultTheme.SidebarItem[] {
+    return SITE_NAV.map((navItem) => {
+        const sidebarPath = Object.keys(SITE_SIDEBAR).find((candidatePath) => navItem.link.startsWith(candidatePath));
+        return { text: navItem.text, items: sidebarPath === undefined ? [] : SITE_SIDEBAR[sidebarPath] };
+    });
+}
+
 // ── AI Search Upload ──────────────────────────────────────────────────────────────────────────────────────────────────
 
-async function uploadToAISearch(filePath: string, raw: string): Promise<void> {
+async function uploadToAISearch(slug: string, raw: string): Promise<void> {
     const { data } = matter(raw);
-    const slug = toSlug(filePath);
 
     const form = new FormData();
     form.append('file', new Blob([raw], { type: 'text/plain' }), `${slug}.md`); // The item's key. A bare file name would let the two 'index.md' pages overwrite each other.
@@ -170,7 +196,12 @@ async function writeKV(key: string, value: string): Promise<void> {
 
 // ── Main ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const files = await findMarkdownFiles(DOCS_DIRECTORY);
+const documentsFilePaths = await findMarkdownFiles(DOCS_DIRECTORY);
+const files = documentsFilePaths.map((filePath) => ({ filePath, slug: toSlug(filePath, DOCS_DIRECTORY), isSiteOnly: false }));
+for (const section of SITE_ONLY_SECTIONS) {
+    const sectionFilePaths = await findMarkdownFiles(path.join(SITE_DIRECTORY, section));
+    files.push(...sectionFilePaths.map((filePath) => ({ filePath, slug: toSlug(filePath, SITE_DIRECTORY), isSiteOnly: true })));
+}
 console.log(`Found ${String(files.length)} markdown files\n`);
 
 // Phase 1: read files (+ AI Search upload if not --kv-only)
@@ -179,17 +210,19 @@ let aiSearchFailed = 0;
 const documentTitles = new Map<string, string>();
 const documentContents = new Map<string, string>();
 
-for (const file of files) {
-    const slug = toSlug(file);
-    const raw = await readFile(file, 'utf-8');
+for (const { filePath, slug, isSiteOnly } of files) {
+    const raw = await readFile(filePath, 'utf-8');
     const { data, content } = matter(raw);
+    // A site-only page opens with its title as a heading, which the library already shows above the page. Some have no
+    // title in their front matter, so the heading is their title.
+    const heading = isSiteOnly ? /^# (.+)\n+/.exec(content.trim()) : null;
 
-    documentTitles.set(slug, String(data['title'] ?? slug));
-    documentContents.set(slug, prepareDocument(slug, content.trim()));
+    documentTitles.set(slug, String(data['title'] ?? heading?.[1] ?? slug));
+    documentContents.set(slug, prepareDocument(slug, content.trim().slice(heading?.[0].length ?? 0)));
 
     if (!isKVOnly) {
         try {
-            await uploadToAISearch(file, raw);
+            await uploadToAISearch(slug, raw);
             console.log(`uploaded: ${slug}`);
         } catch (error) {
             console.error(`failed:   ${slug} — ${error instanceof Error ? error.message : String(error)}`);
@@ -204,8 +237,9 @@ if (!isKVOnly) console.log(`\nAI Search: ${String(files.length - aiSearchFailed)
 console.log('── KV write ──');
 let kvFailed = 0;
 
+const navEntries = buildNavEntries(buildSiteSections(), documentTitles);
 try {
-    await writeKV('nav/index', JSON.stringify(buildNavEntries(GUIDE_SIDEBAR, documentTitles)));
+    await writeKV('nav/index', JSON.stringify(navEntries));
     console.log('written:  nav/index');
 } catch (error) {
     console.error(`failed:   nav/index — ${error instanceof Error ? error.message : String(error)}`);

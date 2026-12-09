@@ -25,19 +25,22 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
 ## Ingestion pipeline
 
 ```text
-.md files in docs/
+.md files in docs/, and in site/ for blog, context, cookbooks, presenters and tools
   → scripts/cloudflareAISearchKVIngest.ts
   → reads each file, parses frontmatter + content
   → uploads each file to Cloudflare AI Search (skipped with --kv-only)
   → writes each doc to KV as docs/<slug>, prepared for the app's library
-  → writes nav/index, the library's contents, built from the guide's sidebar
+  → writes nav/index, the library's contents, built from the site's navigation
 ```
 
 A doc in KV is the page as the app's library shows it: a Workbench diagram becomes the image captured of it, the site's
 other components are taken out, and every link and image has its full address on `www.dpuse.app`. The diagram images are
-captured by `scripts/captureGuideDiagrams.ts` in dpuse-app, and are captured again when a diagram changes. `nav/index` is a tree of groups and pages in the order of
-`site/.vitepress/guideSidebar.ts`, which the site's sidebar also reads, so a page left out of the sidebar is left out of
-the library.
+captured by `scripts/captureGuideDiagrams.ts` in dpuse-app, and are captured again when a diagram changes. `nav/index` is a tree of groups and pages: one group for each section of the site's top navigation
+(Guide, Connectors, Context and so on), holding that section's sidebar. Both come from `site/.vitepress/siteNavigation.ts`,
+which the site's own nav and sidebars also read, so the app's library always mirrors the site. A page left out of a sidebar
+is left out of the library. The Blog, Context, Cookbooks, Presenters and Tools pages are written in `site/`, not `docs/`,
+so the ingest reads them from there. Their leading `# Title` is dropped, because the library shows the title above the
+page, and the blog's post list becomes a plain list of links.
 
 `npm run cloudflareAISearchKVIngest` runs the full ingest locally, with secrets from 1Password. Releases run the KV-only ingest
 and deploy the site from the `publish.yml` workflow, through the `deploy` script.

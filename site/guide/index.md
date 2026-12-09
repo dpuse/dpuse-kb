@@ -23,7 +23,7 @@
 - [Supported File Formats](studio/establish-data-views/file-formats)
 - [Data Types](studio/establish-data-views/data-types)
 
-## Manage Your Account and Data
+## Manage Your Settings
 
 - [Data Privacy and Security](concepts/data-privacy-security)
 
