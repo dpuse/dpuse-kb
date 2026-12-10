@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import matter from 'gray-matter';
 import path from 'node:path';
 import { readdir, readFile } from 'node:fs/promises';
@@ -64,13 +65,18 @@ function toSitePath(slug: string): string {
 // The app's library shows a page as plain markdown, away from the site, so the site's own components are replaced or
 // taken out, and every link and image is given its full address on the site. A link to another page of the guide is
 // opened in the library by the app, which recognises the page by that address.
-function prepareDocument(slug: string, content: string): string {
+function prepareDocument(slug: string, content: string, filePath: string): string {
     const directory = path.posix.dirname(slug);
     return (
         content
             .replaceAll(/<ConnectorHeader[\s\S]*?<\/ConnectorHeader>\n*/g, '') // Shows the title, which the library shows itself, and a logo.
             // A diagram becomes the image captured of it, which sits in the page's 'images' folder under its scene's name.
             .replaceAll(/<WorkbenchDiagram scene="([^"]+)" description="([^"]+)" \/>/g, '![$2](./images/workbench-$1.png)')
+            // An image with a copy for the dark appearance, named with '-dark' before its extension, is followed by that
+            // copy. The app shows only the one for the appearance in use, and tells the copy by its name.
+            .replaceAll(/!\[([^\]]*)\]\((\.{1,2}\/[^)\s]+)\.png\)/g, (match, description: string, target: string) =>
+                existsSync(path.resolve(path.dirname(filePath), `${target}-dark.png`)) ? `${match}![${description}](${target}-dark.png)` : match
+            )
             .replaceAll(/<Badge[^>]*\stext="([^"]*)"[^>]*\/>/g, '`$1`')
             // A tip or warning box is the site's own syntax, so it becomes a quote headed by its title, or by its kind
             // when it has none.
@@ -224,7 +230,7 @@ for (const { filePath, slug, isSiteOnly } of files) {
     const heading = isSiteOnly ? /^# (.+)\n+/.exec(content.trim()) : null;
 
     documentTitles.set(slug, String(data['title'] ?? heading?.[1] ?? slug));
-    documentContents.set(slug, prepareDocument(slug, content.trim().slice(heading?.[0].length ?? 0)));
+    documentContents.set(slug, prepareDocument(slug, content.trim().slice(heading?.[0].length ?? 0), filePath));
 
     if (!isKVOnly) {
         try {

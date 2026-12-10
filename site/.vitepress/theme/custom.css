@@ -9,6 +9,12 @@ body {
     border-radius: 8px;
 }
 
+/* An image with a copy for the dark appearance is on the page twice, and only the one for the appearance in use shows. */
+.dark .vp-doc img.light-only,
+html:not(.dark) .vp-doc img.dark-only {
+    display: none;
+}
+
 /* A button's icon in a heading, centred on the heading's text. The heading is a row, because 'vertical-align: middle'
    centres on the lower-case letters and leaves the icon sitting low. */
 .vp-doc :is(h2, h3):has(> img.icon) {

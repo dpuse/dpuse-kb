@@ -74,13 +74,22 @@ export default defineConfig({
                 }
             });
             const renderImage = md.renderer.rules.image!;
+            // An image with a copy for the dark appearance, named with '-dark' before its extension, is drawn twice, and
+            // 'custom.css' shows only the one for the appearance in use.
             md.renderer.rules.image = (tokens, index, options, env: { path: string }, self) => {
-                const source = tokens[index]!.attrGet('src') ?? '';
-                if (/^\.{1,2}\/.+\.png$/i.test(source)) {
-                    tokens[index]!.attrSet('width', String(readPngWidth(path.resolve(path.dirname(env.path), source)) / 2));
-                    if (tokens[index]!.attrGet('class') !== 'icon') tokens[index]!.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
-                }
-                return renderImage(tokens, index, options, env, self);
+                const token = tokens[index]!;
+                const source = token.attrGet('src') ?? '';
+                if (!/^\.{1,2}\/.+\.png$/i.test(source)) return renderImage(tokens, index, options, env, self);
+                token.attrSet('width', String(readPngWidth(path.resolve(path.dirname(env.path), source)) / 2));
+                if (token.attrGet('class') !== 'icon') token.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
+                const darkSource = source.replace(/\.png$/i, '-dark.png');
+                if (!fs.existsSync(path.resolve(path.dirname(env.path), darkSource))) return renderImage(tokens, index, options, env, self);
+                const sharedClass = token.attrGet('class') ?? '';
+                token.attrSet('class', `${sharedClass} light-only`.trim());
+                const lightImage = renderImage(tokens, index, options, env, self);
+                token.attrSet('src', darkSource);
+                token.attrSet('class', `${sharedClass} dark-only`.trim());
+                return lightImage + renderImage(tokens, index, options, env, self);
             };
         }
     },
