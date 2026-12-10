@@ -58,8 +58,8 @@ To show the Library, select **Library** in the top-right corner. To hide it, sel
 
 The Library holds the same pages as the DPUse website, in the same sections: **Guide**, **Connectors**, **Contexts**, **Presenters**, **Cookbooks**, **Tools**, **Developers** and **Blog**.
 
-- To find a page, type in the search field at the top of the Library.
-- To browse, select a section, and then select a page. The trail under the search field shows where you are, and you can select any part of it to go back.
+- To find a page, select **Search the library**, the magnifying glass under the **Library** button, and type in the field that opens. You can also press **/** to open the field, and **Esc** to close it.
+- To browse, select a section, and then select a page. The trail under the Library's title shows where you are, and you can select any part of it to go back.
 
 ## ![Switch icon](./images/switch-sections.svg) Switch between the Studio, the Assistant and the Library
 
