@@ -23,9 +23,12 @@
 - [Supported File Formats](studio/establish-data-views/file-formats)
 - [Data Types](studio/establish-data-views/data-types)
 
-## Manage Your Settings
+## Manage Your Account and Settings
 
+- [Manage Your Account](settings/manage-account)
+- [Manage Your Data](settings/manage-data)
 - [Data Privacy and Security](concepts/data-privacy-security)
+- [Manage Your Plugins](settings/manage-plugins)
 
 ## Concepts
 

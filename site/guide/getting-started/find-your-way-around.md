@@ -1,7 +1,7 @@
 ---
 title: Find Your Way Around
 section: Get Started
-tags: [workbench, studio, assistant, library, settings, plugins, layout, navigation]
+tags: [workbench, studio, assistant, library, settings, account, layout, navigation]
 audience: user
 ---
 
@@ -13,8 +13,7 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 - ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to work with your data by chatting with an AI.
 - ![Library button](./images/library-button.svg) [Use the Library](#use-the-library) to search and browse this help.
 - ![Switch icon](./images/switch-sections.svg) [Switch between the Studio, the Assistant and the Library](#switch-between-the-studio-the-assistant-and-the-library), or show them side by side.
-- ![Settings button](./images/session-button.svg) [Manage your settings](#manage-your-settings) to sign in and change the appearance or language.
-- ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage your plugins](#manage-your-plugins), which the Studio's options rely on.
+- ![Settings button](./images/session-button.svg) [Manage your account and settings](#manage-your-account-and-settings) to sign in, change the appearance or language, and manage your data and plugins.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
@@ -57,7 +56,7 @@ To show the Library, select **Library** in the top-right corner. To hide it, sel
 
 <WorkbenchDiagram scene="library-button" description="The Library button, outlined, in the top-right corner of the Workbench, to the right of the Assistant button" />
 
-The Library holds the same pages as the DPUse website, in the same sections: **Guide**, **Connectors**, **Context**, **Presenters**, **Cookbooks**, **Tools**, **Developers** and **Blog**.
+The Library holds the same pages as the DPUse website, in the same sections: **Guide**, **Connectors**, **Contexts**, **Presenters**, **Cookbooks**, **Tools**, **Developers** and **Blog**.
 
 - To find a page, type in the search field at the top of the Library.
 - To browse, select a section, and then select a page. The trail under the search field shows where you are, and you can select any part of it to go back.
@@ -89,7 +88,7 @@ On a narrow screen, such as a phone, you see the Studio, the Assistant or the Li
 
     <WorkbenchDiagram scene="library-narrow" description="The Studio on a phone, with the Library button outlined in the top-right corner" />
 
-## ![Settings button](./images/session-button.svg) Manage your settings
+## ![Settings button](./images/session-button.svg) Manage your account and settings
 
 To open the **Settings** menu, select the settings button in the bottom-left corner. The button shows a grey outline of a person until you sign in.
 
@@ -97,33 +96,10 @@ To open the **Settings** menu, select the settings button in the bottom-left cor
 
 From the **Settings** menu, you can:
 
-- **Sign in / Register** to keep your work in your account
-- **Manage account**, **Manage data** and **Manage plugins**
 - change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
-- **Sign out**
+- **Sign in / Register** to keep your work in your account, and **Sign out**. See [Set Up Your Optional Account](./account-setup.md).
+- **Manage account**, once you've signed in. See [Manage Your Account](../settings/manage-account.md).
+- **Manage data** that DPUse keeps in your browser. See [Manage Your Data](../settings/manage-data.md).
+- **Manage plugins**, which the Studio's options rely on. See [Manage Your Plugins](../settings/manage-plugins.md).
 
-You don't need to sign in to get started. See [Set Up Your Optional Account](./account-setup.md) for what an account gives you.
-
-## ![Manage Plugins icon](./images/option-manage-plugins.svg) Manage your plugins
-
-Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations.
-
-To open it, select the settings button in the bottom-left corner, and then select **Manage plugins** in the **Settings** menu.
-
-<WorkbenchDiagram scene="session-button" description="The settings button, outlined, in the bottom-left corner of the Workbench" />
-
-**Manage Plugins** opens over the Workbench. It has a tab for each kind of plugin, and its home tab lists them too.
-
-![The Manage Plugins dialog, with its row of tabs outlined above the Contexts, Connectors, Presenters, Cookbooks and Tools cards](./images/manage-plugins.png)
-
-Each tab lists one kind of plugin:
-
-- **Contexts**: Plugins that describe your business as areas, models, entities and events. Select a context to browse its areas and models.
-- **Connectors**: Plugins that reach your data sources, such as file stores, databases and applications.
-- **Presenters**: Plugins that hold the ready-made presentations you can explore.
-- **Cookbooks**: Plugins with recipes for building data apps in the tools you already use.
-- **Tools**: Plugins that do specialist jobs, such as reading files and drawing charts.
-
-To see a plugin's details, such as its version and links to its website and documentation, select it in the list. A connector also shows whether it needs a DPUse account, how it signs in, what it can do and which of your connections use it.
-
-Today, you can see the plugins available to you, but you can't add or hide them.
+You don't need to sign in to get started.

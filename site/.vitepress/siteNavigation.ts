@@ -29,7 +29,7 @@ export const SITE_NAV: (DefaultTheme.NavItemWithLink & { link: string })[] = [
     // A link is always a path, which the ingest script matches to a sidebar.
     { text: 'Guide', link: '/guide/' },
     { text: 'Connectors', link: '/connectors/', activeMatch: '/connectors/' },
-    { text: 'Context', link: '/context/' },
+    { text: 'Contexts', link: '/contexts/' },
     { text: 'Presenters', link: '/presenters/' },
     { text: 'Cookbooks', link: '/cookbooks/' },
     { text: 'Tools', link: '/tools/' },
@@ -40,10 +40,10 @@ export const SITE_NAV: (DefaultTheme.NavItemWithLink & { link: string })[] = [
 export const SITE_SIDEBAR: Record<string, DefaultTheme.SidebarItem[]> = {
     '/guide/': GUIDE_SIDEBAR,
     '/connectors/': [{ text: 'Introduction', items: [{ text: 'Connectors', link: '/connectors/' }] }, ...buildConnectorsSidebar()],
-    '/context/': [
+    '/contexts/': [
         {
             text: 'Introduction',
-            items: [{ text: 'What is the Context?', link: '/context/' }]
+            items: [{ text: 'What is the Context?', link: '/contexts/' }]
         },
         {
             text: 'Areas',
@@ -112,12 +112,12 @@ function buildContextAreasSidebar(): { text: string; link: string; items?: { tex
     const { areas } = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
     return areas.map((area: { id: string; label: string; models: { id: string; label: string }[] }) => ({
         text: area.label,
-        link: `/context/${area.id}`,
+        link: `/contexts/${area.id}`,
         ...(area.models?.length > 0 && {
             collapsed: true,
             items: area.models.map((model) => ({
                 text: model.label,
-                link: `/context/${area.id}/${model.id}`
+                link: `/contexts/${area.id}/${model.id}`
             }))
         })
     }));

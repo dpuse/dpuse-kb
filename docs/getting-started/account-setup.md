@@ -45,13 +45,15 @@ Choose how to sign out in the **Settings** menu:
 - **Sign out**: Ends your session. Any changes you haven't saved are lost.
 - **Sign out and remove my data**: Ends your session and removes your data views from this browser. You can't bring them back, because they aren't saved anywhere else.
 
-To remove more of what DPUse keeps in your browser, see [Data Privacy and Security](../concepts/data-privacy-security.md).
+To remove more of what DPUse keeps in your browser, see [Manage Your Data](../settings/manage-data.md).
 
-## Know what isn't available yet
+## Manage your account
 
-**Manage account** appears in the **Settings** menu once you've signed in. Its panels are still being built. Only **Preferences** works today, and it lets you choose **English** or **Español**. **Delete account** doesn't work yet.
+**Manage account** appears in the **Settings** menu once you've signed in. See [Manage Your Account](../settings/manage-account.md) for its options.
 
 ## Related
 
 - [Quick Start Tutorial](./quick-start.md)
+- [Manage Your Account](../settings/manage-account.md)
+- [Manage Your Data](../settings/manage-data.md)
 - [Data Privacy and Security](../concepts/data-privacy-security.md)

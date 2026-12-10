@@ -249,7 +249,7 @@ function generateContextAreas(): void {
     if (!fs.existsSync(jsonPath)) return;
 
     const { areas } = JSON.parse(fs.readFileSync(jsonPath, 'utf-8')) as { areas: ContextArea[] };
-    const contextDirectory = path.resolve(import.meta.dirname, '../context');
+    const contextDirectory = path.resolve(import.meta.dirname, '../contexts');
     fs.mkdirSync(contextDirectory, { recursive: true });
 
     for (const area of areas) {

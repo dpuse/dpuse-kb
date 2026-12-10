@@ -26,7 +26,7 @@ if (!ACCOUNT_ID || !KV_TOKEN) {
 const DOCS_DIRECTORY = path.join(import.meta.dirname, '..', 'docs');
 const SITE_DIRECTORY = path.join(import.meta.dirname, '..', 'site');
 // Sections whose pages are written in 'site/' rather than 'docs/', because they are not built from the guide.
-const SITE_ONLY_SECTIONS = ['blog', 'context', 'cookbooks', 'presenters', 'tools'];
+const SITE_ONLY_SECTIONS = ['blog', 'contexts', 'cookbooks', 'presenters', 'tools'];
 const KV_NAMESPACE_ID = '374cdb590edf445da6bcb0db59694d64'; // The 'KB' namespace dpuse-api reads. An id, not a secret.
 const ITEMS_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai-search/instances/${INSTANCE_ID ?? ''}/items`;
 const SITE_URL = 'https://www.dpuse.app';
