@@ -5,7 +5,7 @@ import path from 'node:path';
 import mkcert from 'vite-plugin-mkcert';
 
 // ── Local (KB Site) Framework
-import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation.ts';
+import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
 
 // ── VitePress Configuration ──────────────────────────────────────────────────────────────────────────────────────────
 
