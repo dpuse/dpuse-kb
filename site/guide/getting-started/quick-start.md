@@ -67,5 +67,6 @@ For more about accounts, see [Set Up Your Optional Account](./account-setup.md).
 
 - **Contextualise Data**: Relate your data to the business events it describes.
 - **Explore Presentations**: Browse the presentations available to you.
-- **Assistant**: Ask questions in the chat, or search and browse this help in the **Library**.
+- **Assistant**: Ask an AI to work with your data or to explain DPUse.
+- **Library**: Search and browse this help beside your work.
 - [Connectors](/connectors/): See every data source DPUse can connect to.

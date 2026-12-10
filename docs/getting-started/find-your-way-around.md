@@ -1,15 +1,16 @@
 ---
 title: Find Your Way Around
 section: Get Started
-tags: [workbench, studio, assistant, settings, plugins, layout, navigation]
+tags: [workbench, studio, assistant, library, settings, plugins, layout, navigation]
 audience: user
 ---
 
-The DPUse **Workbench** opens in your browser and gives you two ways to work with your data: the **Studio** on the left and the **Assistant** on the right. This page shows you where everything is:
+The DPUse **Workbench** opens in your browser and gives you two ways to work with your data: the **Studio** on the left and the **Assistant** on the right. The **Library** opens beside them, so you can read this help while you work. This page shows you where everything is:
 
 - ![Studio button](./images/studio-button.svg) [Use the Studio](#use-the-studio) to work with your data through screens and menus.
-- ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to chat with an AI and search this help.
-- ![Switch icon](./images/switch-sections.svg) [Switch between the Studio and the Assistant](#switch-between-the-studio-and-the-assistant), or show them side by side.
+- ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to work with your data by chatting with an AI.
+- ![Library button](./images/library-button.svg) [Use the Library](#use-the-library) to search and browse this help.
+- ![Switch icon](./images/switch-sections.svg) [Switch between the Studio, the Assistant and the Library](#switch-between-the-studio-the-assistant-and-the-library), or show them side by side.
 - ![Settings button](./images/session-button.svg) [Manage your settings](#manage-your-settings) to sign in and change the appearance or language.
 - ![Manage Plugins icon](./images/option-manage-plugins.svg) [Manage your plugins](#manage-your-plugins), which the Studio's options rely on.
 
@@ -38,34 +39,41 @@ To establish your first data view, follow the [Quick Start Tutorial](./quick-sta
 
 ## ![Assistant button](./images/assistant-button.svg) Use the Assistant
 
-Use the Assistant to work with your data by chatting, and to search for help.
+Use the Assistant to work with your data by chatting with an AI.
 
-To show the Assistant, select **Assistant** in the top-right corner.
+To show the Assistant, select **Assistant** in the top-right corner, to the left of **Library**.
 
-<WorkbenchDiagram scene="assistant-button" description="The Assistant button, outlined, in the top-right corner of the Workbench" />
+<WorkbenchDiagram scene="assistant-button" description="The Assistant button, outlined, in the top-right corner of the Workbench, to the left of the Library button" />
 
-The Assistant holds two panels, **Chat** and **Library**:
+Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet establish or save a data view for you.
 
-- ![Chat icon](./images/chat-button.svg) **Chat**: Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet establish or save a data view for you.
-- ![Library icon](./images/library-button.svg) **Library**: Search and browse this help, and the connectors, context models and data views available to you. Show it beside the Chat or the Studio to look things up while you work.
+## ![Library button](./images/library-button.svg) Use the Library
 
-When the Assistant is wide enough, the **Chat** and **Library** buttons sit beside the **Assistant** button, and both panels can appear side by side. Select a panel's button to show it, and select it again to hide it while the other panel is showing. The last panel showing always stays open.
+Use the Library to search and browse this help while you work in the Studio or the Assistant.
 
-<WorkbenchDiagram scene="chat-library-buttons" description="The Chat and Library buttons, outlined, beside the Assistant button in the top-right corner" />
+To show the Library, select **Library** in the top-right corner. To hide it, select **Library** again.
 
-When the Assistant is narrower, you see one panel at a time. A switch labelled **Chat** and **Library** takes the place of the Assistant's title, and you select a side to bring that panel to the front.
+<WorkbenchDiagram scene="library-button" description="The Library button, outlined, in the top-right corner of the Workbench, to the right of the Assistant button" />
 
-## ![Switch icon](./images/switch-sections.svg) Switch between the Studio and the Assistant
+The Library holds the same pages as the DPUse website, in the same sections: **Guide**, **Connectors**, **Context**, **Presenters**, **Cookbooks**, **Tools**, **Developers** and **Blog**.
 
-On a wide screen, the Studio and the Assistant can appear side by side, each with its button in its own top corner. Drag the divider between them to change how much room each one has.
+- To find a page, type in the search field at the top of the Library.
+- To browse, select a section, and then select a page. The trail under the search field shows where you are, and you can select any part of it to go back.
 
-<WorkbenchDiagram scene="sections-wide" description="The tops of the Studio and the Assistant side by side, with the Studio button outlined on the left and the Assistant button outlined on the right" />
+## ![Switch icon](./images/switch-sections.svg) Switch between the Studio, the Assistant and the Library
 
-- To show a section beside the other, select its button.
-- To hide a section while both are showing, select its button again.
-- When only one section is showing, its button does nothing, so the screen is never empty. To hide that section, first show the other one.
+On a wide screen, the Studio and the Assistant can appear side by side, and the Library opens as a panel to their right. Each has its own button: **Studio** in the top-left corner, and **Assistant** and **Library** in the top-right corner. Drag the divider between two of them to change how much room each one has.
 
-On a narrow screen, such as a phone, you see one section at a time, and both buttons stay at the top of the screen.
+<WorkbenchDiagram scene="sections-wide" description="The tops of the Studio, the Assistant and the Library side by side, with the Studio button outlined on the left and the Assistant and Library buttons outlined on the right" />
+
+- To show the Studio or the Assistant beside the other, select its button.
+- To hide the Studio or the Assistant while both are open, select its button again.
+- When only one of the Studio and the Assistant is open, its button does nothing, so the screen is never empty. To hide it, first show the other one.
+- To show or hide the Library, select **Library**. Hiding the Library never hides the Studio or the Assistant.
+
+On a very wide screen, all three appear at once. When the screen has room for only two, the Library appears beside whichever of the Studio and the Assistant you used last. To bring the other one beside the Library, select its button.
+
+On a narrow screen, such as a phone, you see the Studio, the Assistant or the Library, one at a time, and all three buttons stay at the top of the screen.
 
 - To switch to the Studio, select **Studio** in the top-left corner. When the Studio is already showing, **Studio** shows or hides the option bar instead.
 
@@ -74,6 +82,10 @@ On a narrow screen, such as a phone, you see one section at a time, and both but
 - To switch to the Assistant, select **Assistant** in the top-right corner. When the Assistant is already showing, **Assistant** does nothing.
 
     <WorkbenchDiagram scene="studio-narrow" description="The Studio on a phone, with the Assistant button outlined in the top-right corner" />
+
+- To switch to the Library, select **Library** in the top-right corner. When the Library is already showing, **Library** does nothing.
+
+    <WorkbenchDiagram scene="library-narrow" description="The Studio on a phone, with the Library button outlined in the top-right corner" />
 
 ## ![Settings button](./images/session-button.svg) Manage your settings
 

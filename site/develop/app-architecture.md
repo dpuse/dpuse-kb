@@ -13,7 +13,9 @@ The DPUse app, the **Workbench**, gives users two ways to work with their data, 
 
 The **Studio** is the conventional interface: panels, forms, buttons and step-by-step workflows. It fills the left pane.
 
-The **Assistant** is the conversational interface. It fills the right pane and holds two panels: the AI chat, and the Library for searching and browsing the help.
+The **Assistant** is the conversational interface. It fills the right pane and holds the AI chat.
+
+The **Library** is a side panel docked to the right of both, for searching and browsing the help. It has its own button, so it opens beside the Studio, the Assistant or both.
 
 The Studio and the chat share one functional core. The Studio surfaces it through its screens. The chat surfaces it through **tools**, which are capabilities the AI calls on the user's behalf, each described so the AI can reason about when to use it. The tools are client tools: they run in the browser and call the same engine worker as the Studio.
 
@@ -39,10 +41,11 @@ The first three form the workflow, shown as steps 1 to 3 on the Studio home scre
 
 ## The Assistant
 
-The Assistant has two parts:
+The Assistant holds the chat: an AI assistant with access to the tools listed above. It can also answer questions, using the knowledge base as context.
 
-- **Chat**: an AI assistant with access to the tools listed above. It can also answer questions, using the knowledge base as context.
-- **Library**: a search and browse panel over the help documents, connectors, context models and data views. It can show beside the chat when the Assistant is at least 640px wide, and beside the Studio on a wide screen, so it supports work in both.
+## The Library
+
+The Library is a search and browse panel over the pages published on the DPUse website, arranged by the site's own navigation. It opens beside the Studio, the Assistant or both. When all three are open, a screen at least 1280px wide shows them all, and a narrower one shows the Library beside whichever of the Studio and the Assistant was used last.
 
 ## Session
 

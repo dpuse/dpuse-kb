@@ -7,13 +7,15 @@ import { computed } from 'vue';
 
 // ── Local (KB Site) Framework
 import assistantButtonImageURL from '../../../../docs/getting-started/images/assistant-button.svg';
+import libraryButtonImageURL from '../../../../docs/getting-started/images/library-button.svg';
 import studioButtonImageURL from '../../../../docs/getting-started/images/studio-button.svg';
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-type Scene = 'assistant-button' | 'assistant-narrow' | 'chat-library-buttons' | 'option-bar-narrow' | 'sections-wide' | 'session-button' | 'studio-button' | 'studio-narrow';
+type Scene =
+    'assistant-button' | 'assistant-narrow' | 'library-button' | 'library-narrow' | 'option-bar-narrow' | 'sections-wide' | 'session-button' | 'studio-button' | 'studio-narrow';
 
-type Highlight = 'assistantButton' | 'chatLibraryButtons' | 'sessionButton' | 'studioButton';
+type Highlight = 'assistantButton' | 'libraryButton' | 'sessionButton' | 'studioButton';
 
 interface SceneConfig {
     frame: 'bottomLeft' | 'phone' | 'topLeft' | 'topRight' | 'wide';
@@ -27,10 +29,11 @@ const SCENE_CONFIGS: Record<Scene, SceneConfig> = {
     'studio-button': { frame: 'topLeft', height: 200, highlights: ['studioButton'] },
     'option-bar-narrow': { frame: 'phone', height: 200, highlights: ['studioButton'] },
     'assistant-button': { frame: 'topRight', height: 110, highlights: ['assistantButton'] },
-    'chat-library-buttons': { frame: 'topRight', height: 110, highlights: ['chatLibraryButtons'] },
-    'sections-wide': { frame: 'wide', height: 170, highlights: ['studioButton', 'assistantButton'] },
+    'library-button': { frame: 'topRight', height: 110, highlights: ['libraryButton'] },
+    'sections-wide': { frame: 'wide', height: 170, highlights: ['studioButton', 'assistantButton', 'libraryButton'] },
     'assistant-narrow': { frame: 'phone', height: 170, highlights: ['studioButton'] },
     'studio-narrow': { frame: 'phone', height: 170, highlights: ['assistantButton'] },
+    'library-narrow': { frame: 'phone', height: 170, highlights: ['libraryButton'] },
     'session-button': { frame: 'bottomLeft', height: 190, highlights: ['sessionButton'] }
 };
 
@@ -79,12 +82,9 @@ function isHighlighted(highlight: Highlight): boolean {
             </template>
         </div>
 
-        <!-- Assistant Pane ─ Wide enough for its Chat and Library buttons in a corner, and a Chat / Library switch in place
-             of its title when it shares the screen or is on a phone. -->
-        <div v-if="scene === 'assistant-narrow' || scene === 'sections-wide' || sceneConfig.frame === 'topRight'" class="pane">
-            <div class="header" :class="{ 'is-centred': isNarrow }">
-                <span v-if="sceneConfig.frame !== 'topRight'" class="switch"><span class="is-selected">Chat</span><span>Library</span></span>
-            </div>
+        <!-- Assistant Pane ─ Beside the Studio in the wide scene, and alone in its own corner and on a phone. -->
+        <div v-if="scene === 'assistant-narrow' || scene === 'sections-wide' || scene === 'assistant-button'" class="pane">
+            <div class="header" :class="{ 'is-centred': isNarrow }">Assistant</div>
             <div class="content">
                 <span class="line is-heading" />
                 <span class="line" />
@@ -92,24 +92,15 @@ function isHighlighted(highlight: Highlight): boolean {
             </div>
         </div>
 
-        <!-- Chat and Library Buttons ─ A pill that runs into the Assistant button, which sits over its empty right end. -->
-        <span v-if="sceneConfig.frame === 'topRight'" class="pane-buttons">
-            <span class="pane-button is-selected" :class="{ 'is-highlighted': isHighlighted('chatLibraryButtons') }">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                    <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
-                </svg>
-            </span>
-            <span class="pane-button" :class="{ 'is-highlighted': isHighlighted('chatLibraryButtons') }">
-                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path d="m16 6 4 14" />
-                    <path d="M12 6v14" />
-                    <path d="M8 8v12" />
-                    <path d="M4 4v16" />
-                </svg>
-            </span>
-            <span class="pane-button-space" />
-        </span>
+        <!-- Library Pane ─ A narrower panel on the right in the wide scene, and alone in its own corner. -->
+        <div v-if="scene === 'sections-wide' || scene === 'library-button'" class="pane" :class="{ 'is-side-panel': scene === 'sections-wide' }">
+            <div class="header">Library</div>
+            <div class="content">
+                <span class="line is-heading" />
+                <span class="line" />
+                <span class="line is-short" />
+            </div>
+        </div>
 
         <!-- Option Bar Overlay ─ On a phone the option bar opens over the Studio, which dims behind it. -->
         <template v-if="scene === 'option-bar-narrow'">
@@ -130,6 +121,13 @@ function isHighlighted(highlight: Highlight): boolean {
         >
             <img alt="" class="is-assistant-logo" :src="assistantButtonImageURL" />
         </span>
+        <span
+            v-if="sceneConfig.frame !== 'topLeft' && sceneConfig.frame !== 'bottomLeft'"
+            class="button is-library"
+            :class="{ 'is-highlighted': isHighlighted('libraryButton'), 'is-dimmed': scene === 'option-bar-narrow' }"
+        >
+            <img alt="" class="is-library-logo" :src="libraryButtonImageURL" />
+        </span>
         <span v-if="sceneConfig.frame === 'bottomLeft'" class="button is-session" :class="{ 'is-highlighted': isHighlighted('sessionButton') }">
             <svg viewBox="3.75 1.5 16.5 21">
                 <path
@@ -146,10 +144,8 @@ function isHighlighted(highlight: Highlight): boolean {
 /* ── Frame ─ Each corner fades out on the sides that open onto the rest of the screen. */
 .diagram {
     --highlight: #bc4c00; /* The outline the guide's screenshots used. */
-    --segment-fill: var(--vp-c-bg);
     --selected-fill: rgb(0 0 0 / 6%);
     --session-border: #e4e4e7;
-    --track-fill: rgb(0 0 0 / 4%);
     --scrim: color-mix(in srgb, #e4e4e7 75%, transparent);
 
     background-color: var(--vp-c-bg);
@@ -192,10 +188,8 @@ function isHighlighted(highlight: Highlight): boolean {
 }
 
 .dark .diagram {
-    --segment-fill: rgb(255 255 255 / 14%);
     --selected-fill: rgb(255 255 255 / 12%);
     --session-border: #a1a1aa;
-    --track-fill: rgb(255 255 255 / 6%);
     --scrim: color-mix(in srgb, black 60%, transparent);
 }
 
@@ -212,6 +206,11 @@ function isHighlighted(highlight: Highlight): boolean {
 
     &.has-option-bar {
         grid-template-columns: 61px 1fr;
+    }
+
+    &.is-side-panel {
+        flex: none;
+        width: 30%;
     }
 }
 
@@ -307,69 +306,8 @@ function isHighlighted(highlight: Highlight): boolean {
     position: absolute;
 }
 
-/* ── Chat and Library */
-.switch {
-    background-color: var(--track-fill);
-    border-radius: 9999px;
-    display: flex;
-    font-size: 14px;
-    gap: 4px;
-    padding: 4px;
-
-    > span {
-        border-radius: 9999px;
-        padding: 4px 12px;
-    }
-
-    > .is-selected {
-        background-color: var(--segment-fill);
-        box-shadow:
-            0 1px 2px rgb(0 0 0 / 5%),
-            inset 0 0 0 1px rgb(0 0 0 / 8%);
-    }
-}
-
-.pane-buttons {
-    align-items: center;
-    background-color: var(--track-fill);
-    border-radius: 9999px;
-    display: flex;
-    gap: 4px;
-    height: 40px;
-    padding-left: 3px;
-    position: absolute;
-    right: 10px;
-    top: 7px;
-
-    > .pane-button {
-        align-items: center;
-        border-radius: 9999px;
-        color: var(--vp-c-text-1);
-        display: flex;
-        height: 34px;
-        justify-content: center;
-        width: 34px;
-
-        &.is-selected {
-            background-color: var(--segment-fill);
-            box-shadow:
-                0 1px 2px rgb(0 0 0 / 5%),
-                inset 0 0 0 1px rgb(0 0 0 / 8%);
-        }
-
-        > svg {
-            height: 20px;
-            width: 20px;
-        }
-    }
-
-    > .pane-button-space {
-        height: 40px;
-        width: 40px;
-    }
-}
-
-/* ── Buttons ─ 40px circles, 7px from the top and 10px from the side, as in the app. */
+/* ── Buttons ─ 40px circles, 7px from the top and 10px from the side, as in the app. The Assistant's is one button and a
+   4px gap in from the corner, which holds the Library's. */
 .button {
     align-items: center;
     border-radius: 50%;
@@ -385,6 +323,11 @@ function isHighlighted(highlight: Highlight): boolean {
     }
 
     &.is-assistant {
+        right: 54px;
+        top: 7px;
+    }
+
+    &.is-library {
         right: 10px;
         top: 7px;
     }
@@ -408,13 +351,14 @@ function isHighlighted(highlight: Highlight): boolean {
     }
 
     > .is-assistant-logo,
+    > .is-library-logo,
     > .is-studio-logo {
         height: 22px;
         width: 22px;
     }
 }
 
-.is-highlighted:is(.button, .option, .pane-button) {
+.is-highlighted:is(.button, .option) {
     outline: 2px solid var(--highlight);
     outline-offset: 2px;
 }

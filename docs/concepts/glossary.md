@@ -10,7 +10,7 @@ Use this glossary to look up the terms used throughout the DPUse documentation. 
 ## A
 
 **Assistant**
-The right-hand section of the Workbench. It holds the chat, where you work with your data by asking an AI that uses the same tools as the Studio, and the **Library**, where you search or browse this help and your resources. The Library can appear beside the chat or the Studio, so you can look things up as you work. To show the Assistant, select **Assistant** in the top-right corner. On a wide screen, you can show it beside the Studio or on its own.
+The right-hand section of the Workbench, where you work with your data by chatting with an AI that uses the same tools as the Studio. To show the Assistant, select **Assistant** in the top-right corner. On a wide screen, you can show it beside the Studio or on its own.
 
 **Audit**
 Reading an item beyond its preview, up to the whole item, to check every value. An audit counts each column's values, finds issues and shows whether a column appears to be a key. See [Audit an Item](../studio/establish-data-views/audit-an-item.md).
@@ -87,6 +87,9 @@ The thing a data view reads from a connection: a file, a table or an API respons
 
 ## L
 
+**Library**
+The panel on the right of the Workbench where you search or browse this help. It holds the same pages as the DPUse website and opens beside the Studio, the Assistant or both. To show or hide the Library, select **Library** in the top-right corner.
+
 **Line**
 One line of text in a file. A header, an empty line and a comment are lines but not records, so DPUse counts lines and records separately.
 
@@ -141,4 +144,4 @@ A plugin that does a specialist job for the rest of DPUse, such as reading a CSV
 ## W
 
 **Workbench**
-The DPUse app you open in your browser. It gives you two ways to work with your data: the Studio, with its screens and menus, and the Assistant, where you chat with an AI. The Assistant's **Library** lets you search or browse this help beside the Studio or the chat while you work. See [Find Your Way Around](../getting-started/find-your-way-around.md).
+The DPUse app you open in your browser. It gives you two ways to work with your data: the Studio, with its screens and menus, and the Assistant, where you chat with an AI. The **Library** opens beside them, so you can search or browse this help while you work. See [Find Your Way Around](../getting-started/find-your-way-around.md).
