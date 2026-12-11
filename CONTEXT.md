@@ -214,10 +214,10 @@ docs/
 | Phase | Content                            | Status      |
 | ----- | ---------------------------------- | ----------- |
 | 1     | Concepts + Getting Started         | Done        |
-| 2     | Studio user guides (one per stage) | Not started |
+| 2     | Studio user guides (one per stage) | In progress |
 | 3     | Account + Manage Plugins           | Not started |
 | 4     | API reference                      | Not started |
-| 5     | Ingest script (D1 + RAG pipeline)  | Not started |
+| 5     | Ingest script (KV + AI Search)     | Done        |
 
 ---
 
