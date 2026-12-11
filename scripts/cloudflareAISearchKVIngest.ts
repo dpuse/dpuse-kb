@@ -156,6 +156,32 @@ function buildSiteSections(): DefaultTheme.SidebarItem[] {
     });
 }
 
+// ── Search Index ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// One page as the app's library searches it. The app builds its search index from these in the browser, so a search
+// there needs no request.
+interface SearchDocument {
+    slug: string;
+    title: string;
+    headings: string; // The page's section headings, one to a line, which the app ranks above the text.
+    text: string;
+}
+
+// A page's words without its markup, so a search matches only what a reader sees: an image is dropped with its
+// description, which names an icon rather than the page's subject, and a link keeps its words but not its address.
+function buildSearchDocument(slug: string, title: string, content: string): SearchDocument {
+    const text = content
+        .replaceAll(/!\[[^\]]*\]\([^)\s]+\)/g, '')
+        .replaceAll(/\[([^\]]*)\]\([^)\s]+\)/g, '$1')
+        .replaceAll(/<[^>]+>/g, ' ')
+        .replaceAll(/[ \t]+/g, ' ');
+    const headings = text
+        .matchAll(/^#{2,6} (\S.*)$/gm)
+        .map((match) => match[1].trim())
+        .toArray();
+    return { slug, title, headings: headings.join('\n'), text };
+}
+
 // ── AI Search Upload ──────────────────────────────────────────────────────────────────────────────────────────────────
 
 async function uploadToAISearch(slug: string, raw: string): Promise<void> {
@@ -258,6 +284,15 @@ try {
     kvFailed++;
 }
 
+const searchDocuments = [...documentContents].map(([slug, content]) => buildSearchDocument(slug, documentTitles.get(slug) ?? slug, content));
+try {
+    await writeKV('search/index', JSON.stringify(searchDocuments));
+    console.log('written:  search/index');
+} catch (error) {
+    console.error(`failed:   search/index — ${error instanceof Error ? error.message : String(error)}`);
+    kvFailed++;
+}
+
 for (const [slug, content] of documentContents) {
     try {
         await writeKV(`docs/${slug}`, content);
@@ -268,7 +303,7 @@ for (const [slug, content] of documentContents) {
     }
 }
 
-const kvTotal = 1 + documentContents.size;
+const kvTotal = 2 + documentContents.size;
 console.log(`\nKV: ${String(kvTotal - kvFailed)} written, ${String(kvFailed)} failed`);
 
 if ((!isKVOnly && aiSearchFailed > 0) || kvFailed > 0) process.exit(1);

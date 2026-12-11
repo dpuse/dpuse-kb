@@ -31,6 +31,7 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
   → uploads each file to Cloudflare AI Search (skipped with --kv-only)
   → writes each doc to KV as docs/<slug>, prepared for the app's library
   → writes nav/index, the library's contents, built from the site's navigation
+  → writes search/index, each page's title, headings and words, which the library searches in the browser
 ```
 
 A doc in KV is the page as the app's library shows it: a Workbench diagram becomes the image captured of it, a tip

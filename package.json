@@ -1,6 +1,6 @@
 {
     "name": "dpuse-kb",
-    "version": "1.0.163",
+    "version": "1.0.164",
     "private": false,
     "description": "The DPUse knowledge base — documentation source and ingestion scripts.",
     "license": "MIT",
@@ -67,6 +67,6 @@
         "gray-matter": "^4.0.3",
         "prettier": "^3.10.2",
         "typescript": "^6.0.3",
-        "wrangler": "^4.173.0"
+        "wrangler": "^4.173.1"
     }
 }
