@@ -58,10 +58,11 @@ The Library holds the same pages as the DPUse website, in the same sections: **G
 
 - To find a page, select **Search the library**, the magnifying glass under the **Library** button, and type in the field that opens. You can also press **/** to open the field, and **Esc** to close it.
 - To browse, select a section, and then select a page. The trail under the Library's title shows where you are, and you can select any part of it to go back.
+- To give a page more room on a wide screen, select **Widen the library**, the arrow to the left of the magnifying glass. To make the Library narrower again, select the same button, which is now **Narrow the library**.
 
 ## ![Switch icon](./images/switch-sections.svg) Switch between the Studio, the Assistant and the Library
 
-On a wide screen, the Studio and the Assistant can appear side by side, and the Library opens as a panel to their right. Each has its own button: **Studio** in the top-left corner, and **Assistant** and **Library** in the top-right corner. Drag the divider between two of them to change how much room each one has.
+On a wide screen, the Studio and the Assistant can appear side by side, and the Library opens as a panel to their right. Each has its own button: **Studio** in the top-left corner, and **Assistant** and **Library** in the top-right corner. Drag the divider between the Studio and the Assistant to change how much room each one has. The Library has two widths instead, which you switch between with [a button of its own](#use-the-library).
 
 <WorkbenchDiagram scene="sections-wide" description="The tops of the Studio, the Assistant and the Library side by side, with the Studio button outlined on the left and the Assistant and Library buttons outlined on the right" />
 
@@ -78,11 +79,11 @@ On a narrow screen, such as a phone, you see the Studio, the Assistant or the Li
 
     <WorkbenchDiagram scene="assistant-narrow" description="The Assistant on a phone, with the Studio button outlined in the top-left corner" />
 
-- To switch to the Assistant, select **Assistant** in the top-right corner. When the Assistant is already showing, **Assistant** does nothing.
+- To switch to the Assistant, select **Assistant** in the top-right corner. When the Assistant is already showing, **Assistant** switches back to the Studio.
 
     <WorkbenchDiagram scene="studio-narrow" description="The Studio on a phone, with the Assistant button outlined in the top-right corner" />
 
-- To switch to the Library, select **Library** in the top-right corner. When the Library is already showing, **Library** does nothing.
+- To switch to the Library, select **Library** in the top-right corner. When the Library is already showing, **Library** hides it and shows whichever of the Studio and the Assistant you used last.
 
     <WorkbenchDiagram scene="library-narrow" description="The Studio on a phone, with the Library button outlined in the top-right corner" />
 
