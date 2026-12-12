@@ -32,7 +32,7 @@ The preview has up to four tabs:
 - **Table**: the records, under their column names. Select a column name to see its detail. See [Check Column Types](./check-column-types.md).
 - **Text**: the file as plain text, with any lines that have a problem shown in colour. Only files have this tab.
 - **Structure**: the parts of a JSON or JSON Lines file. See [Choose the Table in a File](./choose-a-table.md).
-- **Details**: a summary of the item, how it's read, and what the audit and load found.
+- **Details**: a summary of the item, how it's read, and what the audit and load found. To see its **Columns** table at full width, see [Manage Your Data Views](./manage-data-views.md#see-the-whole-columns-table).
 
 A tab that doesn't apply to your item is dimmed.
 
@@ -50,7 +50,7 @@ Changing **Format**, **Encoding**, **Parser** or **Value delimiter** reads the f
 
 A table or API endpoint has none of these choices, because its source already says how to read it. Any setting the source fixes appears as plain text.
 
-If the preview looks wrong, see [How DPUse Reads a File](./reading-a-file.md).
+For what every option of each setting means, see [File Reading Settings](./reading-settings.md). If the preview looks wrong, see [How DPUse Reads a File](./reading-a-file.md).
 
 ## Fix issues the preview finds
 

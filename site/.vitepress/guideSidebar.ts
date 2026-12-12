@@ -55,6 +55,7 @@ export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [
                         collapsed: false,
                         items: [
                             { text: 'Supported File Formats', link: '/guide/studio/establish-data-views/file-formats' },
+                            { text: 'File Reading Settings', link: '/guide/studio/establish-data-views/reading-settings' },
                             { text: 'Data Types', link: '/guide/studio/establish-data-views/data-types' }
                         ]
                     }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { readdir, readFile } from 'node:fs/promises';
 
 import type { DefaultTheme } from 'vitepress';
+import type { KnowledgeBaseSearchDocument } from '@dpuse/dpuse-shared';
 
 import { readBlogPosts } from '../site/.vitepress/blogPosts.ts';
 import { SITE_NAV, SITE_SIDEBAR } from '../site/.vitepress/siteNavigation.ts';
@@ -74,8 +75,8 @@ function prepareDocument(slug: string, content: string, filePath: string): strin
             .replaceAll(/<WorkbenchDiagram scene="([^"]+)" description="([^"]+)" \/>/g, '![$2](./images/workbench-$1.png)')
             // An image with a copy for the dark appearance, named with '-dark' before its extension, is followed by that
             // copy. The app shows only the one for the appearance in use, and tells the copy by its name.
-            .replaceAll(/!\[([^\]]*)\]\((\.{1,2}\/[^)\s]+)\.png\)/g, (match, description: string, target: string) =>
-                existsSync(path.resolve(path.dirname(filePath), `${target}-dark.png`)) ? `${match}![${description}](${target}-dark.png)` : match
+            .replaceAll(/!\[([^\]]*)\]\((\.{1,2}\/[^)\s]+)\.(png|svg)\)/g, (match, description: string, target: string, extension: string) =>
+                existsSync(path.resolve(path.dirname(filePath), `${target}-dark.${extension}`)) ? `${match}![${description}](${target}-dark.${extension})` : match
             )
             .replaceAll(/<Badge[^>]*\stext="([^"]*)"[^>]*\/>/g, '`$1`')
             // A tip or warning box is the site's own syntax, so it becomes a quote headed by its title, or by its kind
@@ -158,18 +159,10 @@ function buildSiteSections(): DefaultTheme.SidebarItem[] {
 
 // ── Search Index ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-// One page as the app's library searches it. The app builds its search index from these in the browser, so a search
-// there needs no request.
-interface SearchDocument {
-    slug: string;
-    title: string;
-    headings: string; // The page's section headings, one to a line, which the app ranks above the text.
-    text: string;
-}
-
 // A page's words without its markup, so a search matches only what a reader sees: an image is dropped with its
-// description, which names an icon rather than the page's subject, and a link keeps its words but not its address.
-function buildSearchDocument(slug: string, title: string, content: string): SearchDocument {
+// description, which names an icon rather than the page's subject, and a link keeps its words but not its address. The
+// app's library and the website build their search index from these in the browser, so a search needs no request.
+function buildSearchDocument(slug: string, title: string, content: string): KnowledgeBaseSearchDocument {
     const text = content
         .replaceAll(/!\[[^\]]*\]\([^)\s]+\)/g, '')
         .replaceAll(/\[([^\]]*)\]\([^)\s]+\)/g, '$1')

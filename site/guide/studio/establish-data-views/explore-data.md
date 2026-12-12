@@ -37,7 +37,7 @@ Some private browser windows have no storage, so you can't load records in them.
 Use the two tabs at the right of the toolbar to browse your records:
 
 - **Table**: Shows the records. Scroll to see more. Columns you chose to ignore don't appear.
-- **Details**: Shows a summary of the data view, including its item, how the item is read, and what the audit and load found.
+- **Details**: Shows a summary of the data view, including its item, how the item is read, and what the audit and load found. To see its **Columns** table at full width, see [Manage Your Data Views](./manage-data-views.md#see-the-whole-columns-table).
 
 ![The Explore Data step after loading all records of engagements.csv, with the records in the Table tab and the Table and Details tabs outlined](./images/explore-data.png)
 

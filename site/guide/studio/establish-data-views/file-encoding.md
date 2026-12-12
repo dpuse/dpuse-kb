@@ -74,7 +74,7 @@ DPUse saves your choice with the data view and uses it whenever it reads the fil
 
 Some encodings in the list are marked:
 
-- **iconv** ─ DPUse needs a moment to load extra support the first time you use one of these.
+- **Extended** ─ DPUse needs a moment to load extra support the first time you use one of these.
 - **can't be decoded** ─ DPUse can't read this encoding yet, so you can't choose it.
 
 ## Avoid encoding problems

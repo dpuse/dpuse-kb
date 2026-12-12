@@ -2,6 +2,7 @@
 import { defineConfig } from 'vitepress';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import mkcert from 'vite-plugin-mkcert';
 
 // ── Local (KB Site) Framework
@@ -10,7 +11,14 @@ import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
 // ── VitePress Configuration ──────────────────────────────────────────────────────────────────────────────────────────
 
 export default defineConfig({
-    vite: { plugins: [mkcert()] },
+    vite: {
+        plugins: [mkcert()],
+        resolve: {
+            // The local search box is replaced by a copy that searches the app's library index, so a search on the site
+            // gives the same pages as one in the app. VitePress's search button and shortcuts stay as they are.
+            alias: [{ find: /^.*\/VPLocalSearchBox\.vue$/, replacement: fileURLToPath(new URL('theme/components/LocalSearchBox.vue', import.meta.url)) }]
+        }
+    },
     head: [['link', { rel: 'icon', href: '/images/favicon.ico' }]],
     title: 'DPUse',
     description: 'Data positioning for modern applications.',
@@ -32,15 +40,15 @@ export default defineConfig({
         },
         config(md) {
             // An image in a heading is the icon of the button the heading names, so it sits in line with the heading's
-            // text rather than framed as a screenshot. Images in a paragraph or a list item that also has words are the
-            // icons of what those words name, so they sit in line with the text. Their alt text is dropped from the
-            // page, because the words already name them and a screen reader would read the name twice. An image with no
-            // words beside it is a screenshot, and is left as one.
+            // text rather than framed as a screenshot. Images in a paragraph, a list item or a table cell that also has
+            // words are the icons of what those words name, so they sit in line with the text. Their alt text is dropped
+            // from the page, because the words already name them and a screen reader would read the name twice. An image
+            // with no words beside it is a screenshot, and is left as one.
             md.core.ruler.push('heading_icons', (state) => {
                 for (const [index, token] of state.tokens.entries()) {
                     if (token.type === 'heading_open') {
                         for (const child of state.tokens[index + 1]?.children ?? []) if (child.type === 'image') child.attrJoin('class', 'icon');
-                    } else if (token.type === 'paragraph_open') {
+                    } else if (token.type === 'paragraph_open' || token.type === 'td_open') {
                         const children = state.tokens[index + 1]?.children ?? [];
                         if (!children.some((child) => child.type !== 'image' && !(child.type === 'text' && child.content.trim() === ''))) continue;
                         let isLeading = true; // Icons before the first word lead the paragraph, and stand a little apart from it.
@@ -79,10 +87,13 @@ export default defineConfig({
             md.renderer.rules.image = (tokens, index, options, env: { path: string }, self) => {
                 const token = tokens[index]!;
                 const source = token.attrGet('src') ?? '';
-                if (!/^\.{1,2}\/.+\.png$/i.test(source)) return renderImage(tokens, index, options, env, self);
-                token.attrSet('width', String(readPngWidth(path.resolve(path.dirname(env.path), source)) / 2));
-                if (token.attrGet('class') !== 'icon') token.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
-                const darkSource = source.replace(/\.png$/i, '-dark.png');
+                if (!/^\.{1,2}\/.+\.(png|svg)$/i.test(source)) return renderImage(tokens, index, options, env, self);
+                // A PNG is a screenshot, captured at twice its size on screen. An SVG is an icon and takes its size from 'custom.css'.
+                if (/\.png$/i.test(source)) {
+                    token.attrSet('width', String(readPngWidth(path.resolve(path.dirname(env.path), source)) / 2));
+                    if (token.attrGet('class') !== 'icon') token.attrJoin('class', 'screenshot'); // Framed by 'custom.css'.
+                }
+                const darkSource = source.replace(/\.(png|svg)$/i, '-dark.$1');
                 if (!fs.existsSync(path.resolve(path.dirname(env.path), darkSource))) return renderImage(tokens, index, options, env, self);
                 const sharedClass = token.attrGet('class') ?? '';
                 token.attrSet('class', `${sharedClass} light-only`.trim());
@@ -106,6 +117,8 @@ export default defineConfig({
         nav: SITE_NAV,
 
         outline: [2, 3], // Shows heading levels H2 and H3 in the right-side table of contents.
+
+        search: { provider: 'local' }, // Its search box is replaced; see 'vite.resolve.alias'.
 
         sidebar: SITE_SIDEBAR,
 

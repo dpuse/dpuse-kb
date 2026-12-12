@@ -9,8 +9,9 @@ body {
     border-radius: 8px;
 }
 
-/* An image with a copy for the dark appearance is on the page twice, and only the one for the appearance in use shows. */
-.dark .vp-doc img.light-only,
+/* An image with a copy for the dark appearance is on the page twice, and only the one for the appearance in use shows.
+   'html' is named in both selectors so they outweigh the rule that sets how an icon in running text is displayed. */
+html.dark .vp-doc img.light-only,
 html:not(.dark) .vp-doc img.dark-only {
     display: none;
 }

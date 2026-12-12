@@ -24,6 +24,16 @@ You can also open a data view by selecting it twice in quick succession, or by s
 
 The numbered arrows beside the connection, the item and the store take you to the step that changes each one: **1** to **Select Connection**, **2** to the item step and **3** to **Explore Data**.
 
+## See the whole Columns table
+
+Expand the **Columns** table when it's too wide for the detail. The table lists each column of the data view with its type, its values and its formats, and it scrolls sideways when it doesn't fit.
+
+To see the table at the full width of the screen, select the expand button on the right of the **Columns** heading. The table opens in a dialog. To close the dialog, select the ✕ or press Escape.
+
+The expand button is dimmed while the whole table is already in view. The dialog shows the same columns as the detail. A data view with more than ten columns shows its first ten, so to see every column in the dialog, first select the link under the table, such as **Show all 24 columns**.
+
+The **Details** tab of the item step and of **Explore Data** shows the same table, with the same button.
+
 ## Rename or describe a data view
 
 Give a data view a clear name and description, so you and others remember what it shows and what it's for.

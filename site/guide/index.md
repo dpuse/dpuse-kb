@@ -21,6 +21,7 @@
 - [Load and Explore Data](studio/establish-data-views/explore-data)
 - [Column Details](studio/establish-data-views/column-details)
 - [Supported File Formats](studio/establish-data-views/file-formats)
+- [File Reading Settings](studio/establish-data-views/reading-settings)
 - [Data Types](studio/establish-data-views/data-types)
 
 ## Manage Your Account and Settings
