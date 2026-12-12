@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
 import matter from 'gray-matter';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { readdir, readFile } from 'node:fs/promises';
 
 import type { DefaultTheme } from 'vitepress';
-import type { KnowledgeBaseSearchDocument } from '@dpuse/dpuse-shared';
 
 import { readBlogPosts } from '../site/.vitepress/blogPosts.ts';
 import { SITE_NAV, SITE_SIDEBAR } from '../site/.vitepress/siteNavigation.ts';
@@ -27,6 +27,7 @@ if (!ACCOUNT_ID || !KV_TOKEN) {
 
 const DOCS_DIRECTORY = path.join(import.meta.dirname, '..', 'docs');
 const SITE_DIRECTORY = path.join(import.meta.dirname, '..', 'site');
+const SITE_CHUNKS_DIRECTORY = path.join(SITE_DIRECTORY, '.vitepress', 'dist', 'assets', 'chunks');
 // Sections whose pages are written in 'site/' rather than 'docs/', because they are not built from the guide.
 const SITE_ONLY_SECTIONS = ['blog', 'contexts', 'cookbooks', 'presenters', 'tools'];
 const KV_NAMESPACE_ID = '374cdb590edf445da6bcb0db59694d64'; // The 'KB' namespace dpuse-api reads. An id, not a secret.
@@ -159,20 +160,15 @@ function buildSiteSections(): DefaultTheme.SidebarItem[] {
 
 // ── Search Index ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-// A page's words without its markup, so a search matches only what a reader sees: an image is dropped with its
-// description, which names an icon rather than the page's subject, and a link keeps its words but not its address. The
-// app's library and the website build their search index from these in the browser, so a search needs no request.
-function buildSearchDocument(slug: string, title: string, content: string): KnowledgeBaseSearchDocument {
-    const text = content
-        .replaceAll(/!\[[^\]]*\]\([^)\s]+\)/g, '')
-        .replaceAll(/\[([^\]]*)\]\([^)\s]+\)/g, '$1')
-        .replaceAll(/<[^>]+>/g, ' ')
-        .replaceAll(/[ \t]+/g, ' ');
-    const headings = text
-        .matchAll(/^#{2,6} (\S.*)$/gm)
-        .map((match) => match[1].trim())
-        .toArray();
-    return { slug, title, headings: headings.join('\n'), text };
+// The search index VitePress built for the website, as MiniSearch saves it. The app's library loads this same index, so
+// a search finds the same sections in the app as on the website. VitePress writes it into the built site as a module
+// named '@localSearchIndexroot.<hash>.js', whose default export is the saved index, so the site must be built first.
+async function readSiteSearchIndex(): Promise<string> {
+    const chunkFileNames = existsSync(SITE_CHUNKS_DIRECTORY) ? await readdir(SITE_CHUNKS_DIRECTORY) : [];
+    const fileNames = chunkFileNames.filter((name) => name.startsWith('@localSearchIndexroot.'));
+    if (fileNames.length !== 1) throw new Error(`expected one search index in the built site, found ${String(fileNames.length)}. Run 'npm run build' first.`);
+    const { default: searchIndex } = (await import(pathToFileURL(path.join(SITE_CHUNKS_DIRECTORY, ...fileNames)).href)) as { default: string };
+    return searchIndex;
 }
 
 // ── AI Search Upload ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -277,9 +273,8 @@ try {
     kvFailed++;
 }
 
-const searchDocuments = [...documentContents].map(([slug, content]) => buildSearchDocument(slug, documentTitles.get(slug) ?? slug, content));
 try {
-    await writeKV('search/index', JSON.stringify(searchDocuments));
+    await writeKV('search/index', await readSiteSearchIndex());
     console.log('written:  search/index');
 } catch (error) {
     console.error(`failed:   search/index — ${error instanceof Error ? error.message : String(error)}`);

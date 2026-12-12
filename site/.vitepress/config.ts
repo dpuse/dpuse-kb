@@ -2,8 +2,10 @@
 import { defineConfig } from 'vitepress';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import mkcert from 'vite-plugin-mkcert';
+
+// ── DPUse Framework
+import { KNOWLEDGE_BASE_SEARCH_INDEX_OPTIONS } from '@dpuse/dpuse-shared';
 
 // ── Local (KB Site) Framework
 import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
@@ -11,14 +13,7 @@ import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
 // ── VitePress Configuration ──────────────────────────────────────────────────────────────────────────────────────────
 
 export default defineConfig({
-    vite: {
-        plugins: [mkcert()],
-        resolve: {
-            // The local search box is replaced by a copy that searches the app's library index, so a search on the site
-            // gives the same pages as one in the app. VitePress's search button and shortcuts stay as they are.
-            alias: [{ find: /^.*\/VPLocalSearchBox\.vue$/, replacement: fileURLToPath(new URL('theme/components/LocalSearchBox.vue', import.meta.url)) }]
-        }
-    },
+    vite: { plugins: [mkcert()] },
     head: [['link', { rel: 'icon', href: '/images/favicon.ico' }]],
     title: 'DPUse',
     description: 'Data positioning for modern applications.',
@@ -118,7 +113,9 @@ export default defineConfig({
 
         outline: [2, 3], // Shows heading levels H2 and H3 in the right-side table of contents.
 
-        search: { provider: 'local' }, // Its search box is replaced; see 'vite.resolve.alias'.
+        // VitePress's own search, unchanged. The ingest script publishes the index it builds, and the app's library
+        // searches that same index with these same options, so a search finds the same sections in both.
+        search: { provider: 'local', options: { miniSearch: { searchOptions: KNOWLEDGE_BASE_SEARCH_INDEX_OPTIONS.searchOptions } } },
 
         sidebar: SITE_SIDEBAR,
 
