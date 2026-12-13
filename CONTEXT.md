@@ -4,7 +4,7 @@
 
 `dpuse-kb` is the documentation source for DPUse and its app, the Workbench. It contains markdown files that are:
 
-1. **Written to Cloudflare KV** (the `KB` namespace) so dpuse-api can serve them to the app
+1. **Published with the site as static files** under `www.dpuse.app/kb/`, which the app's library reads
 2. **Uploaded to Cloudflare AI Search** to support the Assistant's chat
 3. **Built into the public site** at [www.dpuse.app](https://www.dpuse.app), a VitePress site in `site/`
 
@@ -26,21 +26,26 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
 
 ```text
 .md files in docs/, and in site/ for blog, context, cookbooks, presenters and tools
+  → scripts/libraryWrite.ts, run by `npm run build` after the site is built
+  → writes each doc into the built site as kb/doc/<slug>.md, prepared for the app's library
+  → writes kb/nav.json, the library's contents, built from the site's navigation
+  → writes kb/search-index.json, each page's title, headings and words, which the library searches in the browser
+
   → scripts/cloudflareAISearchKVIngest.ts
-  → reads each file, parses frontmatter + content
   → uploads each file to Cloudflare AI Search (skipped with --kv-only)
-  → writes each doc to KV as docs/<slug>, prepared for the app's library
-  → writes nav/index, the library's contents, built from the site's navigation
-  → writes search/index, each page's title, headings and words, which the library searches in the browser
+  → writes the same docs, contents and search index to KV, for app versions that still read them from dpuse-api
 ```
 
-A doc in KV is the page as the app's library shows it: a Workbench diagram becomes the image captured of it, a tip
+The site serves the `kb/` files as static files, which cost nothing per request. `site/public/_headers` lets the app,
+which is on another domain, fetch them.
+
+A doc is the page as the app's library shows it: a Workbench diagram becomes the image captured of it, a tip
 or warning box becomes a quote headed by its title, the site's other components are taken out, and every link and image has its full address on `www.dpuse.app`. The diagram images are
-captured by `scripts/captureGuideDiagrams.ts` in dpuse-app, and are captured again when a diagram changes. `nav/index` is a tree of groups and pages: one group for each section of the site's top navigation
+captured by `scripts/captureGuideDiagrams.ts` in dpuse-app, and are captured again when a diagram changes. `kb/nav.json` is a tree of groups and pages: one group for each section of the site's top navigation
 (Guide, Connectors, Context and so on), holding that section's sidebar. Both come from `site/.vitepress/siteNavigation.ts`,
 which the site's own nav and sidebars also read, so the app's library always mirrors the site. A page left out of a sidebar
 is left out of the library. The Blog, Context, Cookbooks, Presenters and Tools pages are written in `site/`, not `docs/`,
-so the ingest reads them from there. Their leading `# Title` is dropped, because the library shows the title above the
+so they are read from there. Their leading `# Title` is dropped, because the library shows the title above the
 page, and the blog's post list becomes a plain list of links.
 
 `npm run cloudflareAISearchKVIngest` runs the full ingest locally, with secrets from 1Password. Releases run the KV-only ingest

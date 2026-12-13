@@ -76,6 +76,24 @@ export default defineConfig({
                     if (leadingIconCounts.length > 0 && leadingIconCounts.every((count) => count === 1)) token.attrJoin('class', 'is-icon-list');
                 }
             });
+            // A screenshot can pass for part of the app. Each is set in a figure, which 'custom.css' puts on a grey mat,
+            // and its description shows below it as a caption, as the app's library does. A screenshot sits alone in its
+            // paragraph. The caption is hidden from screen readers, which already read the description from the image.
+            md.core.ruler.push('screenshot_figures', (state) => {
+                for (const [index, token] of state.tokens.entries()) {
+                    if (token.type !== 'paragraph_open') continue;
+                    const inline = state.tokens[index + 1];
+                    const children = (inline?.children ?? []).filter((child) => !(child.type === 'text' && child.content.trim() === ''));
+                    const [screenshot] = children;
+                    if (screenshot === undefined || !children.every((child) => child.type === 'image' && /\.png$/i.test(child.attrGet('src') ?? ''))) continue;
+                    const caption = new state.Token('html_inline', '', 0);
+                    caption.content = `<figcaption aria-hidden="true">${md.utils.escapeHtml(screenshot.content)}</figcaption>`;
+                    inline!.children!.push(caption);
+                    token.tag = 'figure';
+                    token.attrJoin('class', 'screenshot-figure');
+                    state.tokens[index + 2]!.tag = 'figure'; // The paragraph's closing token.
+                }
+            });
             const renderImage = md.renderer.rules.image!;
             // An image with a copy for the dark appearance, named with '-dark' before its extension, is drawn twice, and
             // 'custom.css' shows only the one for the appearance in use.

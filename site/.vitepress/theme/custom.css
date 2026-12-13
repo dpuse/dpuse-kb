@@ -9,6 +9,33 @@ body {
     border-radius: 8px;
 }
 
+/* A screenshot sits on a grey mat with its caption, as a picture in a book does, so it never passes for part of the
+   app. The app's library sets its screenshots the same way. The mat stays as wide as the text, and a narrow screenshot
+   is centred on it. */
+.vp-doc figure.screenshot-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+    padding: 12px 12px 8px;
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+
+    > img.screenshot {
+        margin: 0;
+        border-radius: 6px;
+    }
+
+    > figcaption {
+        align-self: stretch;
+        margin-top: 8px;
+        color: var(--vp-c-text-2);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: center;
+    }
+}
+
 /* An image with a copy for the dark appearance is on the page twice, and only the one for the appearance in use shows.
    'html' is named in both selectors so they outweigh the rule that sets how an icon in running text is displayed. */
 html.dark .vp-doc img.light-only,
