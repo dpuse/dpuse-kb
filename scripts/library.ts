@@ -1,6 +1,6 @@
 // What the app's library shows, read from the pages and the built site: each page prepared for the library, the
 // library's contents and the search index. 'libraryWrite.ts' writes them into the built site, and
-// 'cloudflareAISearchKVIngest.ts' uploads the pages as written to AI Search.
+// 'cloudflareAISearchIngest.ts' uploads the pages as written to AI Search.
 
 import { existsSync } from 'node:fs';
 import matter from 'gray-matter';

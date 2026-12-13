@@ -31,7 +31,7 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
   → writes kb/nav.json, the library's contents, built from the site's navigation
   → writes kb/search-index.json, each page's title, headings and words, which the library searches in the browser
 
-  → scripts/cloudflareAISearchKVIngest.ts
+  → scripts/cloudflareAISearchIngest.ts
   → uploads each file to Cloudflare AI Search
 ```
 
@@ -47,7 +47,7 @@ is left out of the library. The Blog, Context, Cookbooks, Presenters and Tools p
 so they are read from there. Their leading `# Title` is dropped, because the library shows the title above the
 page, and the blog's post list becomes a plain list of links.
 
-`npm run cloudflareAISearchKVIngest` runs the AI Search upload locally, with secrets from 1Password. It is run by hand, not
+`npm run cloudflareAISearchIngest` runs the AI Search upload locally, with secrets from 1Password. It is run by hand, not
 by a release. Releases build the site, with the library's files, and deploy it from the `publish.yml` workflow, through the
 `deploy` script.
 

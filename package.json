@@ -1,6 +1,6 @@
 {
     "name": "dpuse-kb",
-    "version": "1.0.172",
+    "version": "1.0.173",
     "private": false,
     "description": "The DPUse knowledge base — documentation source and ingestion scripts.",
     "license": "MIT",
@@ -43,7 +43,7 @@
         "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
         "build": "npm run connectorsFetch && npm run build --workspace site && node scripts/libraryWrite.ts",
         "check": "node -e \"import('@dpuse/dpuse-development').then(m => m.checkProject())\"",
-        "cloudflareAISearchKVIngest": "npm run build && op run --env-file=.env -- node scripts/cloudflareAISearchKVIngest.ts",
+        "cloudflareAISearchIngest": "npm run build && op run --env-file=.env -- node scripts/cloudflareAISearchIngest.ts",
         "connectorsFetch": "node scripts/connectorsFetch.ts",
         "deploy": "npm run deploy --workspace site",
         "document": "node -e \"import('@dpuse/dpuse-development').then(m => m.documentProject('MIT'))\"",
@@ -53,7 +53,6 @@
         "site:dev": "npm run dev --workspace site",
         "sync": "node -e \"import('@dpuse/dpuse-development').then(m => m.syncProjectWithGitHub())\"",
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\"",
-        "testKV": "op run --env-file=.env -- node scripts/testKV.ts",
         "testSearch": "op run --env-file=.env -- node scripts/testSearch.ts",
         "type-check": "tsc --noEmit"
     },
