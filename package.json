@@ -1,6 +1,6 @@
 {
     "name": "dpuse-kb",
-    "version": "1.0.171",
+    "version": "1.0.172",
     "private": false,
     "description": "The DPUse knowledge base — documentation source and ingestion scripts.",
     "license": "MIT",
@@ -44,9 +44,8 @@
         "build": "npm run connectorsFetch && npm run build --workspace site && node scripts/libraryWrite.ts",
         "check": "node -e \"import('@dpuse/dpuse-development').then(m => m.checkProject())\"",
         "cloudflareAISearchKVIngest": "npm run build && op run --env-file=.env -- node scripts/cloudflareAISearchKVIngest.ts",
-        "cloudflareAISearchKVIngest:kvOnly": "npm run build && op run --env-file=.env -- node scripts/cloudflareAISearchKVIngest.ts --kv-only",
         "connectorsFetch": "node scripts/connectorsFetch.ts",
-        "deploy": "node scripts/cloudflareAISearchKVIngest.ts --kv-only && npm run deploy --workspace site",
+        "deploy": "npm run deploy --workspace site",
         "document": "node -e \"import('@dpuse/dpuse-development').then(m => m.documentProject('MIT'))\"",
         "format": "node -e \"import('@dpuse/dpuse-development').then(m => m.formatCode())\"",
         "lint": "node -e \"import('@dpuse/dpuse-development').then(m => m.lintCode())\"",

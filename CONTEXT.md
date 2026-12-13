@@ -32,8 +32,7 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
   → writes kb/search-index.json, each page's title, headings and words, which the library searches in the browser
 
   → scripts/cloudflareAISearchKVIngest.ts
-  → uploads each file to Cloudflare AI Search (skipped with --kv-only)
-  → writes the same docs, contents and search index to KV, for app versions that still read them from dpuse-api
+  → uploads each file to Cloudflare AI Search
 ```
 
 The site serves the `kb/` files as static files, which cost nothing per request. `site/public/_headers` lets the app,
@@ -48,8 +47,9 @@ is left out of the library. The Blog, Context, Cookbooks, Presenters and Tools p
 so they are read from there. Their leading `# Title` is dropped, because the library shows the title above the
 page, and the blog's post list becomes a plain list of links.
 
-`npm run cloudflareAISearchKVIngest` runs the full ingest locally, with secrets from 1Password. Releases run the KV-only ingest
-and deploy the site from the `publish.yml` workflow, through the `deploy` script.
+`npm run cloudflareAISearchKVIngest` runs the AI Search upload locally, with secrets from 1Password. It is run by hand, not
+by a release. Releases build the site, with the library's files, and deploy it from the `publish.yml` workflow, through the
+`deploy` script.
 
 ---
 
@@ -222,7 +222,7 @@ docs/
 | 2     | Studio user guides (one per stage) | In progress |
 | 3     | Account + Manage Plugins           | Not started |
 | 4     | API reference                      | Not started |
-| 5     | Ingest script (KV + AI Search)     | Done        |
+| 5     | Ingest script (AI Search)          | Done        |
 
 ---
 

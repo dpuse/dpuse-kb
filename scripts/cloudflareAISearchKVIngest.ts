@@ -1,26 +1,16 @@
 import matter from 'gray-matter';
 
-import { buildLibraryContents, readLibraryDocuments, readSiteSearchIndex } from './library.ts';
-
-const isKVOnly = process.argv.includes('--kv-only');
+import { readLibraryDocuments } from './library.ts';
 
 const ACCOUNT_ID = process.env['CLOUDFLARE_ACCOUNT_ID'];
 const AI_SEARCH_TOKEN = process.env['CLOUDFLARE_AI_SEARCH_TOKEN'];
 const INSTANCE_ID = process.env['CLOUDFLARE_AI_SEARCH_INSTANCE_ID'];
-if (!isKVOnly && (!ACCOUNT_ID || !AI_SEARCH_TOKEN || !INSTANCE_ID)) {
+if (!ACCOUNT_ID || !AI_SEARCH_TOKEN || !INSTANCE_ID) {
     console.error('Missing required environment variables: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_AI_SEARCH_TOKEN, CLOUDFLARE_AI_SEARCH_INSTANCE_ID');
     process.exit(1);
 }
 
-const KV_TOKEN = process.env['CLOUDFLARE_API_TOKEN'];
-if (!ACCOUNT_ID || !KV_TOKEN) {
-    console.error('Missing required environment variables: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN');
-    process.exit(1);
-}
-
-const KV_NAMESPACE_ID = '374cdb590edf445da6bcb0db59694d64'; // The 'KB' namespace dpuse-api reads. An id, not a secret.
-const ITEMS_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai-search/instances/${INSTANCE_ID ?? ''}/items`;
-const KV_BASE_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values`;
+const ITEMS_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai-search/instances/${INSTANCE_ID}/items`;
 
 // ── AI Search Upload ──────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -55,78 +45,24 @@ async function uploadToAISearch(slug: string, raw: string): Promise<void> {
     throw new Error(`${String(response.status)} — ${body}`);
 }
 
-// ── KV Writes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-async function writeKV(key: string, value: string): Promise<void> {
-    const response = await fetch(`${KV_BASE_URL}/${encodeURIComponent(key)}`, {
-        method: 'PUT',
-        headers: {
-            Authorization: `Bearer ${KV_TOKEN ?? ''}`,
-            'Content-Type': 'text/plain'
-        },
-        body: value
-    });
-
-    if (response.ok) return;
-    const body = await response.text();
-    throw new Error(`${String(response.status)} — ${body}`);
-}
-
 // ── Main ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const documents = await readLibraryDocuments();
 console.log(`Found ${String(documents.length)} markdown files\n`);
 
-// Phase 1: AI Search upload (skipped with --kv-only)
-console.log(isKVOnly ? '── AI Search upload skipped (--kv-only) ──\n' : '── AI Search upload ──');
+console.log('── AI Search upload ──');
 let aiSearchFailed = 0;
 
-if (!isKVOnly) {
-    for (const { slug, raw } of documents) {
-        try {
-            await uploadToAISearch(slug, raw);
-            console.log(`uploaded: ${slug}`);
-        } catch (error) {
-            console.error(`failed:   ${slug} — ${error instanceof Error ? error.message : String(error)}`);
-            aiSearchFailed++;
-        }
-    }
-}
-
-if (!isKVOnly) console.log(`\nAI Search: ${String(documents.length - aiSearchFailed)} uploaded, ${String(aiSearchFailed)} failed\n`);
-
-// Phase 2: write to KV
-console.log('── KV write ──');
-let kvFailed = 0;
-
-const navEntries = buildLibraryContents(documents);
-try {
-    await writeKV('nav/index', JSON.stringify(navEntries));
-    console.log('written:  nav/index');
-} catch (error) {
-    console.error(`failed:   nav/index — ${error instanceof Error ? error.message : String(error)}`);
-    kvFailed++;
-}
-
-try {
-    await writeKV('search/index', await readSiteSearchIndex());
-    console.log('written:  search/index');
-} catch (error) {
-    console.error(`failed:   search/index — ${error instanceof Error ? error.message : String(error)}`);
-    kvFailed++;
-}
-
-for (const { slug, content } of documents) {
+for (const { slug, raw } of documents) {
     try {
-        await writeKV(`docs/${slug}`, content);
-        console.log(`written:  docs/${slug}`);
+        await uploadToAISearch(slug, raw);
+        console.log(`uploaded: ${slug}`);
     } catch (error) {
-        console.error(`failed:   docs/${slug} — ${error instanceof Error ? error.message : String(error)}`);
-        kvFailed++;
+        console.error(`failed:   ${slug} — ${error instanceof Error ? error.message : String(error)}`);
+        aiSearchFailed++;
     }
 }
 
-const kvTotal = 2 + documents.length;
-console.log(`\nKV: ${String(kvTotal - kvFailed)} written, ${String(kvFailed)} failed`);
+console.log(`\nAI Search: ${String(documents.length - aiSearchFailed)} uploaded, ${String(aiSearchFailed)} failed`);
 
-if ((!isKVOnly && aiSearchFailed > 0) || kvFailed > 0) process.exit(1);
+if (aiSearchFailed > 0) process.exit(1);
