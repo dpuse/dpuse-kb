@@ -31,6 +31,7 @@ A connector that's still being developed shows a status tag beside its name:
 
 | Connector | Category |
 | --------- | -------- |
+| [Browser Files](/connectors/dpuse-connector-opfs) | File Store |
 | [Connector Template](/connectors/dpuse-connector-template) | File Store |
 | [DBnomics](/connectors/dpuse-connector-dbnomics) | Curated Dataset |
 | [DPUse Application Emulator](/connectors/dpuse-connector-application-emulator) | Application |

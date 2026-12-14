@@ -5,6 +5,7 @@ section: connectors
 
 # File Store Connectors
 
+- [Browser Files](/connectors/dpuse-connector-opfs) — Reads the files you add to DPUse, which are kept in this browser's private file system (OPFS). Files stay on this device and are never sent anywhere. Any tab can read them at the same time.
 - [Connector Template](/connectors/dpuse-connector-template) — Template scaffold for building new DPUse connectors. Replace this description with your connector's actual behaviour, and add its actions to src/index.ts.
 - [DPUse File Store Emulator](/connectors/dpuse-connector-file-store-emulator) — The File Store Emulator Connector is a read-only connector that provides access to a sample dataset simulating a hypothetical cloud-based file storage service such as Google Drive, Dropbox, or Microsoft OneDrive. It is intended for demonstration, evaluation, and testing, and is freely available to all users.
 - [Dropbox](/connectors/dpuse-connector-dropbox) — Provides access to Dropbox account(s) for file upload and download. Dropbox is a cloud-based file storage solution designed to store, share, and synchronise files across multiple devices.
