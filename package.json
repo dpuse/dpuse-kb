@@ -44,6 +44,7 @@
         "build": "npm run connectorsFetch && npm run build --workspace site && node scripts/libraryWrite.ts",
         "check": "node -e \"import('@dpuse/dpuse-development').then(m => m.checkProject())\"",
         "cloudflareAISearchIngest": "npm run build && op run --env-file=.env -- node scripts/cloudflareAISearchIngest.ts",
+        "cloudflareVectorizeIngest": "npm run build && op run --env-file=.env -- node scripts/cloudflareVectorizeIngest.ts",
         "connectorsFetch": "node scripts/connectorsFetch.ts",
         "deploy": "npm run deploy --workspace site",
         "document": "node -e \"import('@dpuse/dpuse-development').then(m => m.documentProject('MIT'))\"",
@@ -54,6 +55,7 @@
         "sync": "node -e \"import('@dpuse/dpuse-development').then(m => m.syncProjectWithGitHub())\"",
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\"",
         "testSearch": "op run --env-file=.env -- node scripts/testSearch.ts",
+        "testVectorSearch": "op run --env-file=.env -- node scripts/testVectorSearch.ts",
         "type-check": "tsc --noEmit"
     },
     "devDependencies": {

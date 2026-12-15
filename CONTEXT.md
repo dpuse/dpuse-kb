@@ -5,7 +5,7 @@
 `dpuse-kb` is the documentation source for DPUse and its app, the Workbench. It contains markdown files that are:
 
 1. **Published with the site as static files** under `www.dpuse.app/kb/`, which the app's library reads
-2. **Uploaded to Cloudflare AI Search** to support the Assistant's chat
+2. **Written to a Cloudflare Vectorize index** as passages, which the Assistant's chat searches
 3. **Built into the public site** at [www.dpuse.app](https://www.dpuse.app), a VitePress site in `site/`
 
 The markdown files in `docs/` are the source of truth. Connector pages in `docs/connectors/` are generated from the live connector list by `scripts/connectorsFetch.ts`.
@@ -31,8 +31,10 @@ The markdown files in `docs/` are the source of truth. Connector pages in `docs/
   → writes kb/nav.json, the library's contents, built from the site's navigation
   → writes kb/search-index.json, each page's title, headings and words, which the library searches in the browser
 
-  → scripts/cloudflareAISearchIngest.ts
-  → uploads each file to Cloudflare AI Search
+  → scripts/cloudflareVectorizeIngest.ts
+  → splits each doc into passages at its sections (scripts/libraryPassages.ts)
+  → embeds each passage with Workers AI and writes it to the Vectorize index 'dpuse-kb', which dpuse-api searches
+  → deletes passages the library no longer has
 ```
 
 The site serves the `kb/` files as static files, which cost nothing per request. `site/public/_headers` lets the app,
@@ -47,8 +49,11 @@ is left out of the library. The Blog, Context, Cookbooks, Presenters and Tools p
 so they are read from there. Their leading `# Title` is dropped, because the library shows the title above the
 page, and the blog's post list becomes a plain list of links.
 
-`npm run cloudflareAISearchIngest` runs the AI Search upload locally, with secrets from 1Password. It is run by hand, not
-by a release. Releases build the site, with the library's files, and deploy it from the `publish.yml` workflow, through the
+`npm run cloudflareVectorizeIngest` fills the index locally, with secrets from 1Password, and creates the index on its
+first run. It needs `CLOUDFLARE_VECTORIZE_TOKEN` in `.env`: an API token with the Vectorize Edit and Workers AI Read
+permissions. It is run by hand, not by a release. `npm run testVectorSearch -- "a question"` prints the passages a
+question finds. dpuse-api embeds each question with the same model, named in `scripts/cloudflareVectorize.ts` and in
+dpuse-api's `src/ai/aiSearch.ts`, so the two change together. Releases build the site, with the library's files, and deploy it from the `publish.yml` workflow, through the
 `deploy` script.
 
 ---
@@ -222,7 +227,7 @@ docs/
 | 2     | Studio user guides (one per stage) | In progress |
 | 3     | Account + Manage Plugins           | Not started |
 | 4     | API reference                      | Not started |
-| 5     | Ingest script (AI Search)          | Done        |
+| 5     | Ingest script (Vectorize)          | Done        |
 
 ---
 
