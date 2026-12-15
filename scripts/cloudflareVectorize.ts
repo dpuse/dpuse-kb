@@ -11,7 +11,7 @@ interface CloudflareResponse<Result> {
 
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-// dpuse-api turns each question into a vector with the same model ('src/ai/aiSearch.ts') and searches the same index
+// dpuse-api turns each question into a vector with the same model ('src/ai/knowledgeBase.ts') and searches the same index
 // ('wrangler.jsonc'). A question only lands near its passages when both use one model. Changing the model means a new
 // index, because an index holds vectors of one size.
 export const EMBEDDING_MODEL_ID = '@cf/baai/bge-m3';

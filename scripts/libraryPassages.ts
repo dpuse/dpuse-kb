@@ -20,6 +20,7 @@ export interface LibraryPassage {
 // A passage holds one subject, so a question lands near it, and stays well inside the 10 KiB of metadata Vectorize
 // keeps with a vector. About 2,000 characters is 300 to 400 words.
 const PASSAGE_MAX_LENGTH = 2000;
+const IMAGE_PATTERN = /!\[[^\]]*\]\([^)\s]*\)/g;
 
 // ── Actions ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -74,18 +75,27 @@ function splitIntoSections(content: string): { heading: string; blocks: string[]
             blockLines.push(line);
             continue;
         }
-        const heading = /^## (.*)$/.exec(line)?.[1]?.trim();
+        const text = removeImages(line);
+        const heading = /^## (.*)$/.exec(text)?.[1]?.trim();
         if (heading !== undefined && heading !== '') {
             endBlock();
             sections.push({ heading, blocks: [] });
-        } else if (line.trim() === '') {
+        } else if (text.trim() === '') {
             endBlock();
         } else {
-            blockLines.push(line);
+            blockLines.push(text);
         }
     }
     endBlock();
     return sections.filter((section) => section.blocks.length > 0);
+}
+
+// The Assistant reads text only, so an image adds nothing to a passage, and each one appears twice, once for the dark
+// appearance. A line with no image is kept as written, so a table's columns stay lined up.
+function removeImages(line: string): string {
+    if (!line.includes('![')) return line;
+    const indentation = /^\s*/.exec(line)?.[0] ?? '';
+    return `${indentation}${line.replaceAll(IMAGE_PATTERN, '').trim().replaceAll(/ {2,}/g, ' ')}`.trimEnd();
 }
 
 // Blocks are joined into passages of up to the maximum length. A single block longer than that, such as a large table,

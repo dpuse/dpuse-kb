@@ -53,7 +53,7 @@ page, and the blog's post list becomes a plain list of links.
 first run. It needs `CLOUDFLARE_VECTORIZE_TOKEN` in `.env`: an API token with the Vectorize Edit and Workers AI Read
 permissions. It is run by hand, not by a release. `npm run testVectorSearch -- "a question"` prints the passages a
 question finds. dpuse-api embeds each question with the same model, named in `scripts/cloudflareVectorize.ts` and in
-dpuse-api's `src/ai/aiSearch.ts`, so the two change together. Releases build the site, with the library's files, and deploy it from the `publish.yml` workflow, through the
+dpuse-api's `src/ai/knowledgeBase.ts`, so the two change together. Releases build the site, with the library's files, and deploy it from the `publish.yml` workflow, through the
 `deploy` script.
 
 ---
