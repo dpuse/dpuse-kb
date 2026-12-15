@@ -10,10 +10,20 @@ import { KNOWLEDGE_BASE_SEARCH_INDEX_OPTIONS } from '@dpuse/dpuse-shared';
 // ── Local (KB Site) Framework
 import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
 
+// ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// The site's look: 'dpuse' for the workbench's look, 'default' for VitePress's own. 'SITE_THEME=default' in the
+// environment shows the default for one run without changing this file.
+const SITE_THEME: 'default' | 'dpuse' = process.env.SITE_THEME === 'default' ? 'default' : 'dpuse';
+
 // ── VitePress Configuration ──────────────────────────────────────────────────────────────────────────────────────────
 
 export default defineConfig({
-    vite: { plugins: [mkcert()] },
+    vite: {
+        plugins: [mkcert()],
+        // The theme imports '@site-theme.css', which is the stylesheet of the chosen look, so the other is never built.
+        resolve: { alias: { '@site-theme.css': path.resolve(import.meta.dirname, 'theme', `${SITE_THEME}.css`) } }
+    },
     head: [
         ['link', { rel: 'icon', href: '/images/favicon.ico' }],
         // Cloudflare Web Analytics, added here by hand. Cloudflare's automatic injection covers every site on 'dpuse.app',
@@ -126,7 +136,7 @@ export default defineConfig({
     themeConfig: {
         externalLinkIcon: true, // Adds an arrow icon next to external links automatically.
         footer: {
-            message: 'Released under the MIT License.',
+            message: 'Open source projects released under the MIT License.',
             copyright: 'Copyright © 2026-present Jonathan Terrell'
         },
         logo: '/images/favicon.svg',

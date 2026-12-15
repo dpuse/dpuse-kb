@@ -1,0 +1,551 @@
+/* The DPUse look: the workbench's greys, lines, buttons and selection on VitePress's default theme. A page's text,
+   headings, tables and code keep VitePress's colours, because the app's library copies them ('--document-*' in the
+   app's 'theme.css') so a page reads the same in both. 'config.ts' chooses between this and 'default.css'. */
+
+/* Colours, from the app's 'theme.css'. Grey where the app has no studio option on screen, as on every page here. */
+:root {
+    --dpuse-emphasis: #18181b; /* Headings and selected text, and the focus ring. */
+    --dpuse-hover: rgb(0 0 0 / 5%);
+    --dpuse-press: rgb(0 0 0 / 10%);
+    --dpuse-hover-row: rgb(0 0 0 / 3%); /* Lighter than a selection, so a hovered row never looks selected. */
+    --dpuse-selected: rgb(0 0 0 / 6%);
+    --dpuse-selected-hover: rgb(0 0 0 / 9%);
+    /* The lines that divide the page into panes and sections, as the app's separators do. Lines inside a page's text
+       keep VitePress's colour, as the app's documents do. */
+    --dpuse-frame-line: var(--vp-c-divider);
+    --dpuse-home-width: 72rem; /* VitePress's home page column. */
+    --dpuse-home-padding: 2rem; /* Keeps the home page's words clear of its side lines. */
+    /* VitePress's side padding on the home page, wider on larger screens. From 60rem it's where the side lines sit. */
+    --dpuse-home-gutter: 1.5rem;
+
+    --vp-c-bg-alt: #fafafa; /* The app's backdrop, for VitePress's set-apart surfaces such as the search button. */
+    --vp-nav-divider-color: var(--dpuse-frame-line); /* VitePress's own is black in the dark, which hides it. */
+    --vp-code-block-bg: var(--vp-c-bg-soft); /* Code blocks keep their document grey, not the sidebar's. */
+
+    /* The app's primary button: a pale tint of the link colour, with the link colour for its text and a border. */
+    --vp-button-brand-bg: color-mix(in srgb, var(--vp-c-brand-1) 8%, var(--vp-c-bg));
+    --vp-button-brand-border: color-mix(in srgb, var(--vp-c-brand-1) 28%, var(--vp-c-bg));
+    --vp-button-brand-text: var(--vp-c-brand-1);
+    --vp-button-brand-hover-bg: color-mix(in srgb, var(--vp-c-brand-1) 13%, var(--vp-c-bg));
+    --vp-button-brand-hover-border: var(--vp-button-brand-border);
+    --vp-button-brand-hover-text: var(--vp-c-brand-1);
+    --vp-button-brand-active-bg: color-mix(in srgb, var(--vp-c-brand-1) 18%, var(--vp-c-bg));
+    --vp-button-brand-active-border: var(--vp-button-brand-border);
+    --vp-button-brand-active-text: var(--vp-c-brand-1);
+
+    /* The app's outline button: no fill, a grey border, and the app's grey layers on hover and press. */
+    --vp-button-alt-bg: transparent;
+    --vp-button-alt-border: var(--vp-c-divider);
+    --vp-button-alt-text: var(--dpuse-emphasis);
+    --vp-button-alt-hover-bg: var(--dpuse-hover);
+    --vp-button-alt-hover-border: var(--vp-c-divider);
+    --vp-button-alt-hover-text: var(--dpuse-emphasis);
+    --vp-button-alt-active-bg: var(--dpuse-press);
+    --vp-button-alt-active-border: var(--vp-c-divider);
+    --vp-button-alt-active-text: var(--dpuse-emphasis);
+
+    --vp-home-hero-name-color: var(--dpuse-emphasis);
+
+    /* Notes and warnings take the app's alert colours, with a border as the app's alerts have. */
+    --vp-custom-block-tip-bg: #eff6ff;
+    --vp-custom-block-tip-border: #bfdbfe;
+    --vp-custom-block-tip-code-bg: rgb(29 78 216 / 8%);
+    --vp-custom-block-warning-bg: #fffbeb;
+    --vp-custom-block-warning-border: #fde68a;
+    --vp-custom-block-warning-code-bg: rgb(146 64 14 / 8%);
+    --vp-custom-block-danger-bg: #fef2f2;
+    --vp-custom-block-danger-border: #fecaca;
+    --vp-custom-block-danger-code-bg: rgb(185 28 28 / 8%);
+}
+
+.dark {
+    --dpuse-emphasis: #f4f4f5;
+    --dpuse-hover: rgb(255 255 255 / 8%);
+    --dpuse-press: rgb(255 255 255 / 14%);
+    --dpuse-hover-row: rgb(255 255 255 / 8%);
+    --dpuse-selected: rgb(255 255 255 / 12%);
+    --dpuse-selected-hover: rgb(255 255 255 / 16%);
+    --dpuse-frame-line: #3f3f46; /* zinc-700, as the app's separators. */
+
+    --vp-c-bg: #09090b; /* The app's near-black surface, and its backdrop for set-apart surfaces. */
+    --vp-c-bg-alt: #18181b;
+    --vp-c-bg-elv: #18181b;
+
+    /* In the dark the app's primary button is a neutral grey, because a dark tint of the link colour looks muddy. */
+    --vp-button-brand-bg: #3f3f46;
+    --vp-button-brand-border: #52525b;
+    --vp-button-brand-text: #c9cfff;
+    --vp-button-brand-hover-bg: #52525b;
+    --vp-button-brand-hover-text: #c9cfff;
+    --vp-button-brand-active-bg: #52525b;
+    --vp-button-brand-active-text: #c9cfff;
+
+    --vp-custom-block-tip-bg: rgb(96 165 250 / 10%);
+    --vp-custom-block-tip-border: rgb(96 165 250 / 25%);
+    --vp-custom-block-warning-bg: rgb(251 191 36 / 10%);
+    --vp-custom-block-warning-border: rgb(251 191 36 / 25%);
+    --vp-custom-block-danger-bg: rgb(248 113 113 / 10%);
+    --vp-custom-block-danger-border: rgb(248 113 113 / 25%);
+}
+
+/* One ring for every focusable thing, in the darkest text colour, as in the app. ':root' outweighs VitePress's own
+   ring on buttons. */
+:root :focus-visible {
+    outline: 2px solid var(--dpuse-emphasis);
+    outline-offset: 2px;
+}
+
+/* Buttons have the app's small radius, not VitePress's round ends. The selector outweighs VitePress's own for a button's
+   size, which sets the radius. */
+.VPHome .VPHero .actions .VPButton {
+    border-radius: 0.375rem;
+}
+
+/* The navigation links are the app's underline tabs: muted text, a grey bar on hover, and the current section in the
+   darkest text with a dark bar, sitting on the line under the navigation bar. VitePress colours them with its link
+   colour, so the bar replaces that. */
+.VPNavBarMenu {
+    --vp-c-brand-1: var(--dpuse-emphasis);
+}
+
+.VPNavBar .VPNavBarMenuLink {
+    position: relative;
+
+    &:not(.active) {
+        color: var(--vp-c-text-2);
+    }
+
+    &:not(.active):hover {
+        color: var(--vp-c-text-1);
+    }
+
+    &::after {
+        position: absolute;
+        bottom: 0;
+        inset-inline: 0.75rem; /* The link's own padding, so the bar is as wide as its word. */
+        height: 2px;
+        content: '';
+    }
+
+    &:hover::after {
+        background-color: var(--vp-c-text-3);
+    }
+
+    &.active::after {
+        background-color: var(--dpuse-emphasis);
+    }
+}
+
+/* Sidebar links are the app's list rows: a light grey on hover, and the current page in a grey fill with the darkest
+   text, never in the link colour and with no bar beside it. Each row's fill reaches a little past its words, with a
+   small radius, so it never touches the sidebar's edge. */
+.VPSidebar {
+    --vp-c-brand-1: var(--dpuse-emphasis);
+
+    .VPSidebarItem .indicator {
+        display: none;
+    }
+
+    .VPSidebarItem.is-link > .item {
+        width: calc(100% + 1rem);
+        margin-inline: -0.5rem;
+        padding-inline: 0.5rem;
+        border-radius: 0.25rem;
+
+        &:hover {
+            background-color: var(--dpuse-hover-row);
+        }
+    }
+
+    .VPSidebarItem.is-active > .item {
+        background-color: var(--dpuse-selected);
+
+        &:hover {
+            background-color: var(--dpuse-selected-hover);
+        }
+    }
+}
+
+/* The navigation bar reads as one header across the page. The logo and the links run together on the left, and the
+   search, appearance switch and GitHub link sit together on the right, as on the Vite sites. VitePress puts the search
+   first, beside the logo, so the order here moves it without changing the page. Below 48rem only the search and menu
+   buttons show, and they keep their order. */
+.VPNavBar .content-body > .search {
+    order: 1;
+}
+
+.VPNavBar .content-body > :where(.appearance, .social-links, .extra, .hamburger) {
+    order: 2;
+}
+
+@media (min-width: 48rem) {
+    .VPNav .VPNavBar .title {
+        margin-inline-end: 1rem; /* A gap between the logo and the first link. */
+    }
+
+    .VPNav .VPNavBar .VPNavBarMenu,
+    .VPNav .VPNavBar .VPNavBarMenu .list {
+        justify-content: flex-start;
+    }
+
+    .VPNavBar .container .content-body > .search {
+        padding-inline-start: 0;
+    }
+
+    /* VitePress's line between the links and the appearance switch, which no longer sit side by side. */
+    .VPNavBar .container .content-body > .appearance {
+        margin-inline-start: 1rem;
+
+        &::before {
+            display: none;
+        }
+    }
+}
+
+/* VitePress keeps the logo as wide as the sidebar on doc pages. Here it takes only its own width, so the links follow
+   it. The bar's background covers the sidebar's column too, so the line beside the sidebar starts under the bar. */
+@media (min-width: 60rem) {
+    .Layout .VPNav .VPNavBar.has-sidebar {
+        --vp-nav-col-offset: 0px;
+
+        .title {
+            min-width: 0;
+            max-width: none;
+        }
+
+        .VPNavBarTitle.has-sidebar {
+            max-width: none;
+        }
+    }
+}
+
+/* Doc pages are divided into panes by lines, as the workbench is. The line under the navigation bar runs across the
+   sidebar, where VitePress leaves a gap, and full-height lines separate the sidebar, the page and the page's outline.
+   The sidebar has the page's own background, so only the lines divide the panes. */
+:root {
+    --vp-sidebar-bg-color: var(--vp-c-bg);
+}
+
+.Layout .VPNav .VPNavBar.has-sidebar .divider {
+    padding-inline-start: 0;
+
+    &::before {
+        display: none; /* VitePress's short line over the sidebar, which the full line replaces. */
+    }
+}
+
+/* The line beside the sidebar starts under the navigation bar. The sidebar runs up behind the bar, and between 60rem
+   and 80rem VitePress makes the bar see-through, so a border would cross the bar's links. The line is drawn as a
+   background, which stays put while the sidebar scrolls. */
+@media (min-width: 60rem) {
+    .VPSidebar {
+        background-image: linear-gradient(var(--dpuse-frame-line), var(--dpuse-frame-line));
+        background-position: right bottom;
+        background-repeat: no-repeat;
+        background-size: 1px calc(100% - var(--vp-nav-height));
+    }
+}
+
+/* The sidebar doesn't slide while the window is resized across 60rem, where it changes between a drawer and a fixed
+   column, or it slides across the page's lines. 'index.ts' sets the class for that moment. */
+:root.dpuse-sidebar-still body .Layout .VPSidebar {
+    transition: none;
+}
+
+/* The outline's line runs the whole height of the window, on the line VitePress draws beside the outline's links, so
+   the marker for the section in view still sits on it. The fade at the foot of the outline draws it too, or the line
+   would fade out there. */
+.VPDoc .aside-container,
+.VPDoc .aside-curtain {
+    box-shadow: inset 1px 0 0 var(--dpuse-frame-line);
+}
+
+.VPDoc .VPDocAsideOutline .content {
+    border-inline-start-color: var(--dpuse-frame-line); /* VitePress's line, drawn over the full-height one. */
+}
+
+/* The marker for the section in view is dark, as the bar under the current navigation link is, not the link colour. */
+.VPDoc .VPDocAsideOutline .outline-marker {
+    background-color: var(--dpuse-emphasis);
+}
+
+/* From 60rem, where the sidebar comes into view, a line runs down each side of the layout, as on the home page and the
+   Vite sites, and the lines across the page stop at them. Up to 90rem the side lines sit 1rem in from the edges of the
+   window, and the layout fits between them. On a wider screen they sit at the edges of VitePress's layout. On a
+   narrower screen there are no side lines, and the lines across the page run to the edges of the screen. The side
+   lines are drawn above the navigation bar, so they run from the top of the window. */
+@media (min-width: 60rem) {
+    :root {
+        --dpuse-doc-frame: 1rem; /* From each side line to the edge of the window. */
+    }
+
+    .Layout:has(.VPSidebar)::before {
+        position: fixed;
+        z-index: calc(var(--vp-z-index-nav) + 1);
+        inset-block: 0;
+        inset-inline: calc(var(--dpuse-doc-frame) - 1px);
+        border-inline: 1px solid var(--dpuse-frame-line);
+        pointer-events: none;
+        content: '';
+    }
+}
+
+/* The navigation bar and the sidebar are fixed to the window, so the layout's padding doesn't move them. */
+@media (60rem <= width < 90rem) {
+    .Layout:has(.VPSidebar) {
+        padding-inline: var(--dpuse-doc-frame);
+    }
+
+    .Layout:has(.VPSidebar) .VPNav {
+        inset-inline: var(--dpuse-doc-frame);
+        width: auto;
+    }
+
+    body .Layout .VPSidebar {
+        inset-inline-start: var(--dpuse-doc-frame);
+    }
+}
+
+@media (min-width: 90rem) {
+    :root {
+        --dpuse-doc-frame: calc((100% - var(--vp-layout-max-width)) / 2);
+    }
+
+    .Layout .VPNav .VPNavBar.has-sidebar .divider {
+        padding-inline: var(--dpuse-doc-frame); /* The line under the bar stops at the side lines. */
+    }
+
+    body .Layout .VPSidebar {
+        inset-inline-start: var(--dpuse-doc-frame);
+        width: var(--vp-sidebar-width);
+        padding-inline-start: 2rem;
+    }
+}
+
+/* The previous and next page links are cells that share their lines, as the home page's features do, and take the
+   app's light grey on hover rather than a coloured border. Side by side from 40rem, the second cell moves 1px over
+   the first, so the line between them is single. Stacked, it moves 1px up. */
+.Layout .VPDocFooter .prev-next {
+    gap: 0;
+
+    .pager-link {
+        border-radius: 0;
+
+        &:hover {
+            border-color: var(--vp-c-divider);
+            background-color: var(--dpuse-hover-row);
+        }
+    }
+
+    .pager + .pager .pager-link {
+        margin-block-start: -1px;
+    }
+}
+
+@media (min-width: 40rem) {
+    .Layout .VPDocFooter .prev-next .pager + .pager .pager-link {
+        width: calc(100% + 1px);
+        margin-block-start: 0;
+        margin-inline-start: -1px;
+    }
+}
+
+/* The home page is framed by lines, as the workbench's panes are. Two lines run down each side of the page's column,
+   and a line runs between them under the introduction and under the features, which share lines between them. The
+   side lines show from 60rem, as on the doc pages, and sit 1rem in from the edges of the window until the column fits
+   between them. On a narrower screen they're left out and the lines across the page run to the edges of the screen.
+   The space under the features is padding, not VitePress's margin, so the side lines run on to the footer's line. */
+.VPContent.is-home .VPHome {
+    position: relative;
+    margin-bottom: 0;
+    padding-bottom: 6rem;
+}
+
+@media (min-width: 48rem) {
+    .VPContent.is-home .VPHome {
+        padding-bottom: 8rem;
+    }
+}
+
+@media (min-width: 40rem) {
+    :root {
+        --dpuse-home-gutter: 3rem; /* VitePress's side padding at this width. */
+    }
+}
+
+@media (min-width: 60rem) {
+    :root {
+        --dpuse-home-gutter: 1rem; /* From each side line to the edge of the window, as on the doc pages. */
+    }
+
+    /* The introduction and the features reach the side lines, and their own padding keeps their words clear. */
+    .VPContent .VPHome :where(.VPHero, .VPFeatures) {
+        padding-inline: var(--dpuse-home-gutter);
+    }
+
+    .VPHome::before {
+        position: absolute;
+        top: calc(var(--vp-nav-height) * -1); /* Up under the transparent navigation bar, to the top of the page. */
+        bottom: 0;
+        inset-inline: calc(max(var(--dpuse-home-gutter), (100% - var(--dpuse-home-width)) / 2) - 1px);
+        border-inline: 1px solid var(--dpuse-frame-line);
+        pointer-events: none;
+        content: '';
+    }
+
+    .VPHome .VPHero .container {
+        padding-inline: var(--dpuse-home-padding);
+    }
+
+    /* The navigation bar's contents start and end in line with the introduction's text, inside the side lines. */
+    .VPNavBar.home .wrapper {
+        padding-inline: calc(var(--dpuse-home-gutter) + var(--dpuse-home-padding));
+    }
+
+    .VPNavBar.home .container {
+        max-width: calc(var(--dpuse-home-width) - 2 * var(--dpuse-home-padding));
+    }
+
+    /* The line under the bar, shown once the page scrolls, stops at the side lines. */
+    .VPNavBar.home .divider {
+        padding-inline: max(var(--dpuse-home-gutter), (100% - var(--dpuse-home-width)) / 2);
+    }
+
+    /* The bar draws the side lines itself, because once the page scrolls its background covers the page's own. */
+    .VPNavBar.home::after {
+        position: absolute;
+        inset-block: 0;
+        inset-inline: calc(max(var(--dpuse-home-gutter), (100% - var(--dpuse-home-width)) / 2) - 1px);
+        border-inline: 1px solid var(--dpuse-frame-line);
+        pointer-events: none;
+        content: '';
+    }
+}
+
+.VPHome .VPHero {
+    position: relative;
+
+    /* The line under the introduction, from side line to side line, or across the screen below 60rem. */
+    &::after {
+        position: absolute;
+        bottom: 0;
+        inset-inline: 0;
+        height: 1px;
+        background-color: var(--dpuse-frame-line);
+        content: '';
+    }
+
+    .name,
+    .text {
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    .text {
+        color: var(--vp-c-text-2);
+    }
+}
+
+@media (min-width: 60rem) {
+    .VPHome .VPHero::after {
+        inset-inline: max(var(--dpuse-home-gutter), (100% - var(--dpuse-home-width)) / 2);
+    }
+}
+
+/* The features are cells of one grid rather than separate cards. Each cell draws the line below it, and beside a
+   neighbour the line on its right, into the 1px gap, so two cells share one line. The lines of the outer cells fall on
+   the frame's own lines, and the last row's lines below it are the line under the features. Below 60rem there are no
+   side lines, so the cells reach the edges of the screen, with their words in line with the introduction's. On a
+   phone the cells are stacked and draw only the line below them. */
+.VPHome .VPFeatures {
+    .items {
+        display: grid;
+        gap: 1px;
+        margin: 0;
+    }
+
+    .items .item {
+        width: auto;
+        padding: 0;
+        box-shadow: 0 1px 0 var(--dpuse-frame-line);
+    }
+
+    .VPFeature {
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+    }
+
+    /* A cell that opens a page takes the app's light grey on hover, as a list row does. Its focus ring is drawn inside
+       its edge, where the shared lines would otherwise cover it. */
+    .VPFeature.link:hover {
+        background-color: var(--dpuse-hover-row);
+    }
+
+    .VPFeature.link:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .VPFeature .box {
+        padding: var(--dpuse-home-padding);
+    }
+
+    .VPFeature .title {
+        color: var(--dpuse-emphasis);
+    }
+}
+
+@media (width < 60rem) {
+    .VPHome .VPFeatures {
+        .items {
+            margin-inline: calc(var(--dpuse-home-gutter) * -1);
+        }
+
+        .VPFeature .box {
+            padding-inline: var(--dpuse-home-gutter);
+        }
+    }
+}
+
+@media (min-width: 40rem) {
+    .VPHome .VPFeatures .items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .VPHome .VPFeatures .items .item {
+        box-shadow:
+            1px 0 0 var(--dpuse-frame-line),
+            0 1px 0 var(--dpuse-frame-line);
+    }
+}
+
+@media (min-width: 60rem) {
+    .VPHome .VPFeatures .items {
+        grid-auto-columns: 1fr;
+        grid-auto-flow: column;
+        grid-template-columns: none; /* One row, as many columns as there are features. */
+    }
+}
+
+/* The footer is the home page's last section, boxed between the side lines like the others. VitePress's own line
+   across the top runs the full width of the window, so the box draws its own. Below 60rem there are no side lines, so
+   only the line across the top shows, running to the edges of the screen. */
+.Layout:has(.VPHome) .VPFooter {
+    padding-block: 1rem; /* Half VitePress's, because the footer holds only two short lines. */
+    border-top: 0;
+
+    &::before {
+        position: absolute;
+        inset: 0;
+        border-top: 1px solid var(--dpuse-frame-line);
+        pointer-events: none;
+        content: '';
+    }
+}
+
+@media (min-width: 60rem) {
+    .Layout:has(.VPHome) .VPFooter::before {
+        inset-inline: calc(max(var(--dpuse-home-gutter), (100% - var(--dpuse-home-width)) / 2) - 1px);
+        border: 1px solid var(--dpuse-frame-line);
+    }
+}

@@ -27,7 +27,7 @@ const CONNECTOR_CATEGORY_SLUGS: Record<string, string> = {
 // contents of the app's library from them, so the site and the app list the same sections in one order.
 export const SITE_NAV: (DefaultTheme.NavItemWithLink & { link: string })[] = [
     // A link is always a path, which the ingest script matches to a sidebar.
-    { text: 'Guide', link: '/guide/' },
+    { text: 'Guide', link: '/guide/', activeMatch: '/guide/' },
     { text: 'Connectors', link: '/connectors/', activeMatch: '/connectors/' },
     { text: 'Contexts', link: '/contexts/' },
     { text: 'Presenters', link: '/presenters/' },

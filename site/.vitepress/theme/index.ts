@@ -9,6 +9,7 @@ import BlogPostList from './components/BlogPostList.vue';
 import ConnectorHeader from './components/ConnectorHeader.vue';
 import WorkbenchDiagram from './components/WorkbenchDiagram.vue';
 import './custom.css';
+import '@site-theme.css'; // 'dpuse.css' or 'default.css', as 'SITE_THEME' in 'config.ts' chooses.
 
 export default {
     extends: DefaultTheme,
@@ -31,6 +32,12 @@ export default {
         onMounted(() => {
             zoom = mediumZoom({ background: 'var(--vp-c-bg)' });
             attachZoom();
+            // The sidebar is a drawer that slides in and out below 60rem, and a fixed column from 60rem. When the window
+            // is resized across 60rem it would slide across the page's lines, so 'dpuse.css' stills it for that moment.
+            globalThis.matchMedia('(min-width: 60rem)').addEventListener('change', () => {
+                document.documentElement.classList.add('dpuse-sidebar-still');
+                requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('dpuse-sidebar-still')));
+            });
         });
         watch(
             () => route.path,
