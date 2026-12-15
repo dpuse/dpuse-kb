@@ -14,7 +14,12 @@ import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
 
 export default defineConfig({
     vite: { plugins: [mkcert()] },
-    head: [['link', { rel: 'icon', href: '/images/favicon.ico' }]],
+    head: [
+        ['link', { rel: 'icon', href: '/images/favicon.ico' }],
+        // Cloudflare Web Analytics, added here by hand. Cloudflare's automatic injection covers every site on 'dpuse.app',
+        // and the app's content security policy blocks the script. The token names the site and is not a secret.
+        ['script', { type: 'module', src: 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': '{"token": "3faa92197ba04ea5bce3f11a6c0fb872"}' }]
+    ],
     title: 'DPUse',
     description: 'Data positioning for modern applications.',
     srcDir: '.',

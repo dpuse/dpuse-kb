@@ -40,6 +40,7 @@ A connector that's still being developed shows a status tag beside its name:
 | [DuckDB](/connectors/dpuse-connector-duckdb-wasm) | Database |
 | [Google Drive](/connectors/dpuse-connector-google-drive) | File Store |
 | [IndexedDB (Dexie)](/connectors/dpuse-connector-dexie-js) | Database |
+| [Local Files](/connectors/dpuse-connector-local-files) | File Store |
 | [Microsoft OneDrive](/connectors/dpuse-connector-microsoft-onedrive) | File Store |
 | [Salesforce](/connectors/dpuse-connector-salesforce) | Application |
 | [SAP SuccessFactors](/connectors/dpuse-connector-sap-successfactors) | Application |
