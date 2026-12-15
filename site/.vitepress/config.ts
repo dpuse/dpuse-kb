@@ -21,8 +21,22 @@ const SITE_THEME: 'default' | 'dpuse' = process.env.SITE_THEME === 'default' ? '
 export default defineConfig({
     vite: {
         plugins: [mkcert()],
-        // The theme imports '@site-theme.css', which is the stylesheet of the chosen look, so the other is never built.
-        resolve: { alias: { '@site-theme.css': path.resolve(import.meta.dirname, 'theme', `${SITE_THEME}.css`) } }
+        resolve: {
+            alias: [
+                // The theme imports '@site-theme.css', which is the stylesheet of the chosen look, so the other is never
+                // built.
+                { find: '@site-theme.css', replacement: path.resolve(import.meta.dirname, 'theme', `${SITE_THEME}.css`) },
+                // The DPUse look swaps VitePress's light and dark switch for one that can also follow the system.
+                ...(SITE_THEME === 'dpuse'
+                    ? [
+                          {
+                              find: /^.*\/VPSwitchAppearance\.vue$/,
+                              replacement: path.resolve(import.meta.dirname, 'theme/components/AppearanceSwitch.vue')
+                          }
+                      ]
+                    : [])
+            ]
+        }
     },
     head: [
         ['link', { rel: 'icon', href: '/images/favicon.ico' }],

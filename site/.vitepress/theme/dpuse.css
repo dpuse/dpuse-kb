@@ -104,8 +104,9 @@
 /* The navigation links are the app's underline tabs: muted text, a grey bar on hover, and the current section in the
    darkest text with a dark bar, sitting on the line under the navigation bar. VitePress colours them with its link
    colour, so the bar replaces that. */
-.VPNavBarMenu {
-    --vp-c-brand-1: var(--dpuse-emphasis);
+.VPNavBarMenu,
+.VPNavScreenMenu {
+    --vp-c-brand-1: var(--dpuse-emphasis); /* The phone menu's links too, so the current section is dark in both. */
 }
 
 .VPNavBar .VPNavBarMenuLink {
@@ -190,6 +191,13 @@
 
     .VPNavBar .container .content-body > .search {
         padding-inline-start: 0;
+    }
+
+    /* The search button matches the appearance switch beside it: the same height, border and fill. */
+    .VPNav .VPNavBar .VPNavBarSearchButton {
+        height: 2.25rem;
+        padding-block: 0;
+        border: 1px solid var(--vp-c-divider);
     }
 
     /* VitePress's line between the links and the appearance switch, which no longer sit side by side. */
