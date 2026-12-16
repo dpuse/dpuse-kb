@@ -29,6 +29,11 @@ interface PublicConnectorDocument {
     vendorAccountURL: string | null;
 }
 
+interface ConnectorStateConfig {
+    id: string;
+    data: PublicConnectorDocument;
+}
+
 // ── Label Maps ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -133,13 +138,13 @@ function generateHeader(connector: PublicConnectorDocument, title: string, categ
 
 // ── Main ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const response = await fetch(`${BASE_URL}/public/connectors`);
+const response = await fetch(`${BASE_URL}/configs?typeId=connector`);
 if (!response.ok) {
     console.error(`Failed to fetch connectors: ${String(response.status)} ${await response.text()}`);
     process.exit(1);
 }
 
-const connectors = (await response.json()) as PublicConnectorDocument[];
+const connectors = ((await response.json()) as ConnectorStateConfig[]).map((stateConfig) => stateConfig.data);
 console.log(`Fetched ${String(connectors.length)} connectors\n`);
 
 await mkdir(CONNECTORS_DIRECTORY, { recursive: true });
