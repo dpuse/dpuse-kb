@@ -54,7 +54,7 @@ To see an item's details, such as its size, select it in the list. **Cookies**, 
 To see what DPUse has recorded about your use of the app, select **Activity** under **Sent to DPUse**. It has two tabs, both covering the last 30 days:
 
 - **Events** lists each event, newest first. Each one shows its type, such as **Performance** or **Error**, and when it happened. Select an event to see everything recorded for it, including the browser you used and your approximate location. Select **Show more** to see older events.
-- **Web vitals** shows the average and 75th percentile of each web vital, which measures how quickly pages load, respond and settle. Google judges each one at its 75th percentile. A vital with no measurements shows **Unknown**.
+- **Web vitals** shows the median, 75th percentile and maximum of each web vital, which measures how quickly pages load, respond and settle. Beside each one is the range Google counts as good. Google judges a vital by its 75th percentile. A vital with no measurements shows **Unknown**.
 
 - **Signed in**, you see your account's activity. You also see what was recorded without signing in on any browser where you've signed in too.
 - **Not signed in**, you see only what was recorded on this browser while no one was signed in.
