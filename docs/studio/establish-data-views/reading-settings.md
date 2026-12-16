@@ -81,7 +81,7 @@ The list holds every parser, grouped by the format it reads. A parser that doesn
 - ![Adaltas CSV Parser icon](./images/parser-adaltas-csv-parser.svg) **Adaltas CSV Parser**: also reads delimited text. Try it when the first parser reads a file badly.
 - ![Streamparser JSON Parser icon](./images/parser-streamparser-json-parser.svg) **Streamparser JSON Parser**: reads JSON and JSON Lines, however large the file.
 
-Changing the parser reads the file again. Parsers are plugins, so the list grows as plugins are added. See [Manage Plugins](../../settings/manage-plugins.md).
+Changing the parser reads the file again. Parsers are plugins, so the list grows as plugins are added. See [Manage Your Plugins](../../settings/manage-plugins.md).
 
 ## Check the record delimiter
 

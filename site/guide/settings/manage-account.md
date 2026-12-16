@@ -7,13 +7,13 @@ audience: user
 
 # Manage Your Account
 
-Use **Manage Account** to see the options for your DPUse account, such as your preferences. It's available once you've signed in.
+Use **Manage Your Account** to see the options for your DPUse account, such as your preferences. It's available once you've signed in.
 
-## Open Manage Account
+## Open Manage Your Account
 
-To open **Manage Account**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage account** in the **Settings** menu. **Manage account** appears in the menu only while you're signed in. To sign in, see [Set Up Your Optional Account](../getting-started/account-setup.md).
+To open **Manage Your Account**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your account** under **Workspace** in the menu. **Manage your account** appears in the menu only while you're signed in. To sign in, see [Set Up Your Optional Account](../getting-started/account-setup.md).
 
-**Manage Account** opens over the Workbench, with a list of options on the left and the option you select beside it. On a narrow screen, such as a phone, the list appears first, and the option you select replaces it.
+**Manage Your Account** opens over the Workbench, with a list of options on the left and the option you select beside it. On a narrow screen, such as a phone, the list appears first, and the option you select replaces it.
 
 ## Find an account option
 
@@ -22,7 +22,7 @@ The options are grouped under five headings:
 | Heading              | Options                                                           |
 | -------------------- | ----------------------------------------------------------------- |
 | **Profile**          | **Personal details**, **Subscription & billing**, **Preferences** |
-| **Security**         | **Access**, **Active sessions**, **Recent activity**              |
+| **Security**         | **Access**, **Active sessions**                                   |
 | **Integrations**     | **Data service tokens**                                           |
 | **Development**      | **API token**                                                     |
 | **Critical Actions** | **Delete account**                                                |
@@ -32,5 +32,5 @@ Today, only **Preferences** works, and it lets you choose **English** or **Espa√
 ## Related
 
 - [Set Up Your Optional Account](../getting-started/account-setup.md)
-- [Manage Your Data](./manage-data.md)
+- [Manage Your Data](./manage-data.md), which shows the activity DPUse records
 - [Data Privacy and Security](../concepts/data-privacy-security.md)

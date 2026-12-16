@@ -15,7 +15,7 @@ Each type of plugin follows a defined interface. DPUse loads the plugin and call
 
 ## Know the plugin types
 
-DPUse has five types of plugin. Each has its own list in **Manage Plugins**, where you can see the ones available to you.
+DPUse has five types of plugin. Each has its own list in **Manage Your Plugins**, where you can see the ones available to you.
 
 | Plugin type   | Purpose                                                   |
 | ------------- | --------------------------------------------------------- |
@@ -49,7 +49,7 @@ Tool plugins do specialist jobs for the rest of DPUse. For example, tools read C
 
 ## Know what isn't available yet
 
-You can't add plugins of your own yet. DPUse provides every plugin you see in **Manage Plugins**.
+You can't add plugins of your own yet. DPUse provides every plugin you see in **Manage Your Plugins**.
 
 ## Related
 

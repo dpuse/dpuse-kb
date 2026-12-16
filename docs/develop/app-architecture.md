@@ -47,7 +47,7 @@ The Library is a search and browse panel over the pages published on the DPUse w
 
 ## Session
 
-The session underlies both the Studio and the Assistant. It covers signing in, signing out, account management and session lifecycle handling, all reached from the **Settings** menu that the round button in the bottom-left corner opens. The same menu opens **Manage Plugins**, a dialog for browsing the context, connector, presenter, cookbook and tool plugins available, and **Manage data**, for what DPUse keeps in the browser. Registering, the social and passkey sign-in buttons, session refresh and every **Manage account** panel except **Preferences** aren't built yet. When a session expires, the user is signed out without a notice.
+The session underlies both the Studio and the Assistant. It covers signing in, signing out, account management and session lifecycle handling, all reached from the settings menu that the round button in the bottom-left corner opens. Under **Workspace**, the same menu opens **Manage Your Plugins**, a dialog for browsing the context, connector, presenter, cookbook and tool plugins available, and **Manage Your Data**, for what DPUse keeps in the browser, the activity it records and the other services it uses. Registering, the social and passkey sign-in buttons, session refresh and every **Manage Your Account** panel except **Preferences** aren't built yet. When a session expires, the user is signed out without a notice.
 
 Signing in is optional. A guest can establish and save data views, which are kept in the browser. After signing in, the app offers to move them into the account. Connections that need the user's own sign-in, such as Dropbox, are only available to a signed-in user.
 

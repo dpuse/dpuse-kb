@@ -9,13 +9,13 @@ Use the settings button to sign in, choose how DPUse looks and manage the data i
 
 ## Open the settings menu
 
-Select the round settings button in the bottom-left corner of the Workbench. The **Settings** menu opens, with your settings and the options to sign in or out.
+Select the round settings button in the bottom-left corner of the Workbench. The settings menu opens, with your settings and the options to sign in or out. Its heading shows your email address, or **Not signed in** until you sign in.
 
 ## Sign in
 
 Sign in with the email address and password for your DPUse account.
 
-1. In the **Settings** menu, select **Sign in / Register**.
+1. In the settings menu, select **Sign in / Register**.
 2. Enter your email address, and then select **Continue**.
 3. Enter your password, and then select **Continue**.
 
@@ -32,7 +32,7 @@ When you sign in, DPUse checks for data views you saved in this browser without 
 
 ## Choose how DPUse looks
 
-Use the **Settings** menu to set the look and language of the app:
+Use the settings menu to set the look and language of the app:
 
 - **Appearance**: Choose **System** to follow your device, or **Light** or **Dark**.
 - **Screen**: Select **Expand** to fill the whole screen, and **Collapse** to return. This option appears only when your browser supports it.
@@ -40,7 +40,7 @@ Use the **Settings** menu to set the look and language of the app:
 
 ## Sign out
 
-Choose how to sign out in the **Settings** menu:
+Choose how to sign out in the settings menu:
 
 - **Sign out**: Ends your session. Any changes you haven't saved are lost.
 - **Sign out and remove my data**: Ends your session and removes your data views from this browser. You can't bring them back, because they aren't saved anywhere else.
@@ -49,7 +49,7 @@ To remove more of what DPUse keeps in your browser, see [Manage Your Data](../se
 
 ## Manage your account
 
-**Manage account** appears in the **Settings** menu once you've signed in. See [Manage Your Account](../settings/manage-account.md) for its options.
+**Manage your account** appears under **Workspace** in the settings menu once you've signed in. See [Manage Your Account](../settings/manage-account.md) for its options.
 
 ## Related
 

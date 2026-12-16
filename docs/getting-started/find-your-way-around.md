@@ -89,16 +89,16 @@ On a narrow screen, such as a phone, you see the Studio, the Assistant or the Li
 
 ## ![Settings button](./images/session-button.svg) Manage your account and settings
 
-To open the **Settings** menu, select the settings button in the bottom-left corner. The button shows a grey outline of a person until you sign in.
+To open the settings menu, select the settings button in the bottom-left corner. The button shows a grey outline of a person until you sign in, and the menu's heading shows your email address once you have.
 
 <WorkbenchDiagram scene="session-button" description="The settings button, outlined, in the bottom-left corner of the Workbench" />
 
-From the **Settings** menu, you can:
+From the settings menu, you can:
 
 - change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
 - **Sign in / Register** to keep your work in your account, and **Sign out**. See [Set Up Your Optional Account](./account-setup.md).
-- **Manage account**, once you've signed in. See [Manage Your Account](../settings/manage-account.md).
-- **Manage data** that DPUse keeps in your browser. See [Manage Your Data](../settings/manage-data.md).
-- **Manage plugins**, which the Studio's options rely on. See [Manage Your Plugins](../settings/manage-plugins.md).
+- **Manage your account**, once you've signed in. See [Manage Your Account](../settings/manage-account.md).
+- **Manage your data**, wherever DPUse or another service keeps it. See [Manage Your Data](../settings/manage-data.md).
+- **Manage your plugins**, which the Studio's options rely on. See [Manage Your Plugins](../settings/manage-plugins.md).
 
 You don't need to sign in to get started.

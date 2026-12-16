@@ -36,7 +36,7 @@ See [Connectors and Connections](./connectors-vs-connections.md).
 A plugin that holds context models, grouped into areas such as finance or human resources. See [Plugins](./plugins.md).
 
 **Context Model**
-A description of entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of its events, so data from different systems can be combined and compared. See them in **Manage Plugins > Contexts**. See [Entities and Events](./entities-and-events.md).
+A description of entities, such as contacts, employees, orders or products, and the events in their lifecycle. You map each data view to one of its events, so data from different systems can be combined and compared. See them in **Manage Your Plugins > Contexts**. See [Entities and Events](./entities-and-events.md).
 
 **Contextualise Data**
 The Studio option where you contextualise your data by mapping it to the events in a context model. Today, you can browse context models and create event queries there.

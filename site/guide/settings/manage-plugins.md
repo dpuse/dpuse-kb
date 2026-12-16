@@ -7,19 +7,19 @@ audience: user
 
 # Manage Your Plugins
 
-Use **Manage Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations. You don't need to sign in to use it.
+Use **Manage Your Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations. You don't need to sign in to use it.
 
-## Open Manage Plugins
+## Open Manage Your Plugins
 
-To open **Manage Plugins**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage plugins** in the **Settings** menu.
+To open **Manage Your Plugins**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your plugins** under **Workspace** in the menu.
 
-**Manage Plugins** opens over the Workbench. It has a tab for each kind of plugin, and its home tab lists them too.
+**Manage Your Plugins** opens over the Workbench. It has a tab for each kind of plugin, and its home tab lists them too.
 
-![The Manage Plugins dialog, with its row of tabs outlined above the Contexts, Connectors, Presenters, Cookbooks and Tools cards](./images/manage-plugins.png)
+![The Manage Your Plugins dialog, with its row of tabs outlined above the Contexts, Connectors, Presenters, Cookbooks and Tools cards](./images/manage-plugins.png)
 
 ## Browse the kinds of plugin
 
-Each tab in **Manage Plugins** lists one kind of plugin:
+Each tab in **Manage Your Plugins** lists one kind of plugin:
 
 - **Contexts**: Plugins that describe your business as areas, models, entities and events. Select a context to browse its areas and models.
 - **Connectors**: Plugins that reach your data sources, such as file stores, databases and applications.
