@@ -1,5 +1,5 @@
 // ── External Dependencies & Registrations
-import { defineConfig } from 'vitepress';
+import { type DefaultTheme, defineConfig } from 'vitepress';
 import fs from 'node:fs';
 import path from 'node:path';
 import mkcert from 'vite-plugin-mkcert';
@@ -15,6 +15,9 @@ import { SITE_NAV, SITE_SIDEBAR } from './siteNavigation';
 // The site's look: 'dpuse' for the workbench's look, 'default' for VitePress's own. 'SITE_THEME=default' in the
 // environment shows the default for one run without changing this file.
 const SITE_THEME: 'default' | 'dpuse' = process.env.SITE_THEME === 'default' ? 'default' : 'dpuse';
+
+// The sections that share the top bar's 'Plugins' menu, in the menu's order.
+const PLUGIN_SECTION_LINKS = ['/connectors/', '/contexts/', '/presenters/', '/cookbooks/', '/tools/'];
 
 // ── VitePress Configuration ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -150,13 +153,16 @@ export default defineConfig({
     themeConfig: {
         externalLinkIcon: true, // Adds an arrow icon next to external links automatically.
         footer: {
-            message: 'Open source projects released under the MIT License.',
+            // VitePress renders the message as HTML, so it can start with the link to the status page. 'custom.css' gives
+            // the link a line of its own and its icon.
+            message:
+                '<a class="status-link" href="https://dpuse.cronitorstatus.com" target="_blank" rel="noopener">Status</a>' + 'Open source projects released under the MIT License.',
             copyright: 'Copyright © 2026-present Jonathan Terrell'
         },
         logo: '/images/favicon.svg',
         // siteTitle: 'DPUse',
 
-        nav: SITE_NAV,
+        nav: buildTopBarNav(),
 
         outline: [2, 3], // Shows heading levels H2 and H3 in the right-side table of contents.
 
@@ -171,6 +177,17 @@ export default defineConfig({
 });
 
 // ── Helpers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// The top bar lists the plugin sections in one 'Plugins' menu, where the first of them stands in 'SITE_NAV'. 'SITE_NAV'
+// stays a flat list, because the app's library is built from it and shows each plugin section as a section of its own.
+function buildTopBarNav(): DefaultTheme.NavItem[] {
+    const pluginItems = PLUGIN_SECTION_LINKS.flatMap((link) => SITE_NAV.filter((navItem) => navItem.link === link));
+    const pluginsMenu: DefaultTheme.NavItem = { text: 'Plugins', items: pluginItems, activeMatch: `^(${PLUGIN_SECTION_LINKS.join('|')})` };
+    return SITE_NAV.flatMap((navItem): DefaultTheme.NavItem[] => {
+        if (!PLUGIN_SECTION_LINKS.includes(navItem.link)) return [navItem];
+        return navItem.link === pluginItems[0]?.link ? [pluginsMenu] : [];
+    });
+}
 
 // A PNG's width sits in its header, as four bytes from byte 16.
 function readPngWidth(filePath: string): number {

@@ -146,3 +146,23 @@ html:not(.dark) .vp-doc img.dark-only {
 .vpi-delete {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E");
 }
+
+/* The footer's status link has a line of its own above the licence and copyright, with a gap under it, so it reads as
+   a link and not as part of their text. Its icon, a dot in a circle, is a mask filled with the link's colour, as
+   VitePress draws its own icons, so it follows the link in both appearances and on hover. */
+.VPFooter .status-link {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto 0.75rem;
+
+    &::before {
+        width: 1rem;
+        height: 1rem;
+        background-color: currentcolor;
+        content: '';
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='1.75'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E")
+            center / contain no-repeat;
+    }
+}

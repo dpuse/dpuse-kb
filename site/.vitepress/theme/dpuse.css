@@ -539,7 +539,7 @@
    across the top runs the full width of the window, so the box draws its own. Below 60rem there are no side lines, so
    only the line across the top shows, running to the edges of the screen. */
 .Layout:has(.VPHome) .VPFooter {
-    padding-block: 1rem; /* Half VitePress's, because the footer holds only two short lines. */
+    padding-block: 1rem; /* Half VitePress's, because the footer holds only a link and two short lines. */
     border-top: 0;
 
     &::before {
