@@ -1,6 +1,6 @@
 {
     "name": "dpuse-kb",
-    "version": "1.0.187",
+    "version": "1.0.188",
     "private": false,
     "description": "The DPUse knowledge base — documentation source and ingestion scripts.",
     "license": "MIT",
@@ -37,7 +37,7 @@
     "allowScripts": {
         "fsevents@2.3.3": true,
         "esbuild@0.28.2": true,
-        "workerd@1.20261210.1": true
+        "workerd@1.20261216.1": true
     },
     "scripts": {
         "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
@@ -57,14 +57,14 @@
         "type-check": "tsc --noEmit"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.117",
-        "@dpuse/dpuse-shared": "^1.0.278",
+        "@dpuse/dpuse-development": "^1.1.121",
+        "@dpuse/dpuse-shared": "^1.0.280",
         "@dpuse/eslint-config-dpuse": "^1.1.111",
         "@types/node": "^26.6.12",
         "eslint": "^10.17.0",
         "gray-matter": "^4.0.3",
         "prettier": "^3.10.3",
         "typescript": "^6.0.3",
-        "wrangler": "^4.174.0"
+        "wrangler": "^4.176.0"
     }
 }

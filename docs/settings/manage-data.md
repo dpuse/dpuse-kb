@@ -26,8 +26,8 @@ The list has three sections:
 To see how much space DPUse uses in your browser, select **Overview** under **In this browser**. It shows:
 
 - how much of the space the browser allows is in use, as a bar
+- **Space allowed**, **Space used** and **Free space**
 - **What uses the space**, as a second bar divided by kind of storage
-- **Space used**, **Free space** and **Space allowed**
 
 The sizes are the browser's estimates. The browser sets the space allowed from your disk, so it may be different next time.
 

@@ -1,16 +1,16 @@
 ---
-title: Local Files
+title: DPUse Local Files
 section: connectors
 category: fileStore
 tags: [connector, fileStore, dpuse-connector-local-files]
 audience: user
 ---
 
-<ConnectorHeader title="Local Files" category="File Store">
+<ConnectorHeader title="DPUse Local Files" category="File Store">
 <template #icon><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-open-icon lucide-folder-open"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></template>
 </ConnectorHeader>
 
-<Badge type="info" text="v1.0.3" /> <Badge type="danger" text="Alpha" />
+<Badge type="info" text="v1.0.5" /> <Badge type="danger" text="Alpha" />
 
 Reads files straight from folders you choose on your computer. Nothing is copied, so DPUse always reads the files as they are now. Works in Chrome and Edge, which may ask you to allow access again after you close the tab.
 

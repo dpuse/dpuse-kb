@@ -9,5 +9,6 @@
     "observability": {
         "enabled": true
     },
-    "workers_dev": true
+    "preview_urls": false, // Preview URLs are on workers.dev, which would bypass the dpuse.app zone's security rules.
+    "workers_dev": false // The workers.dev address would bypass the dpuse.app zone's security rules.
 }

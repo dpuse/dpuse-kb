@@ -31,17 +31,17 @@ A connector that's still being developed shows a status tag beside its name:
 
 | Connector | Category |
 | --------- | -------- |
-| [Browser Files](/connectors/dpuse-connector-opfs) | File Store |
 | [Connector Template](/connectors/dpuse-connector-template) | File Store |
 | [DBnomics](/connectors/dpuse-connector-dbnomics) | Curated Dataset |
 | [DPUse Application Emulator](/connectors/dpuse-connector-application-emulator) | Application |
+| [DPUse Browser Files (OPFS)](/connectors/dpuse-connector-opfs) | File Store |
 | [DPUse File Store Emulator](/connectors/dpuse-connector-file-store-emulator) | File Store |
+| [DPUse Local Files](/connectors/dpuse-connector-local-files) | File Store |
 | [Dropbox](/connectors/dpuse-connector-dropbox) | File Store |
-| [DuckDB](/connectors/dpuse-connector-duckdb-wasm) | Database |
+| [DuckDB (OPFS)](/connectors/dpuse-connector-duckdb-wasm) | Database |
 | [Google Drive](/connectors/dpuse-connector-google-drive) | File Store |
 | [IndexedDB (Dexie)](/connectors/dpuse-connector-dexie-js) | Database |
-| [Local Files](/connectors/dpuse-connector-local-files) | File Store |
 | [Microsoft OneDrive](/connectors/dpuse-connector-microsoft-onedrive) | File Store |
 | [Salesforce](/connectors/dpuse-connector-salesforce) | Application |
 | [SAP SuccessFactors](/connectors/dpuse-connector-sap-successfactors) | Application |
-| [SQLite](/connectors/dpuse-connector-sqlite-wasm) | Database |
+| [SQLite (OPFS)](/connectors/dpuse-connector-sqlite-wasm) | Database |

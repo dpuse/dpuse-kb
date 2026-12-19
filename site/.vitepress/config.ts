@@ -53,6 +53,13 @@ export default defineConfig({
     outDir: '.vitepress/dist',
     ignoreDeadLinks: true, // KB docs contain internal app links; transform script will rewrite these.
 
+    // Cloudflare serves each page at its address without '.html' and redirects the '.html' address there, so the
+    // sitemap lists the address that is served. 'public/robots.txt' points crawlers to the sitemap.
+    sitemap: {
+        hostname: 'https://www.dpuse.app',
+        transformItems: (items) => items.map((item) => ({ ...item, url: item.url.replace(/\.html$/, '') }))
+    },
+
     // Screenshots are captured at twice their size on screen, so they stay sharp on high-resolution displays. Each is
     // shown at half its width in pixels, the size it has in the app, rather than enlarged to fill the column.
     markdown: {
