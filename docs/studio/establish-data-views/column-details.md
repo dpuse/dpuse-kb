@@ -1,7 +1,7 @@
 ---
 title: Column Details
 section: Establish Data Views
-tags: [data view, column, values, valid, invalid, null, blank, empty, key, unique, mandatory, formats]
+tags: [data view, column, values, valid, invalid, null, blank, empty, key, unique, mandatory, categories, formats]
 audience: user
 ---
 
@@ -23,18 +23,29 @@ The counts come from the audit, so the more of the item you audit, the more valu
 
 ## Read the column facts
 
-The **Overview** tab answers four questions about the column, each with **Yes**, **No** or **Unknown**.
+The **Overview** tab makes four statements about the column. Each one covers a fact about its values:
 
-| Fact                    | Yes means                                             |
-| ----------------------- | ----------------------------------------------------- |
-| Appears to be a key     | Every value is unique, and none is missing or invalid |
-| Appears to be unique    | No value repeats, leaving out missing ones            |
-| Appears to be mandatory | Every record has a value                              |
-| Appears to hold codes   | A few values repeat often, or all share one shape     |
+| Fact       | What it means                                         |
+| ---------- | ----------------------------------------------------- |
+| Key        | Every value is unique, and none is missing or invalid |
+| Unique     | No value repeats, leaving out missing ones            |
+| Mandatory  | Every record has a value                              |
+| Categories | A few values repeat across many records               |
+
+The first words of a statement tell you how sure DPUse is:
+
+| Statement begins        | How sure DPUse is                          |
+| ----------------------- | ------------------------------------------ |
+| **Is**                  | Settled, because every record was audited  |
+| **Is not**              | Settled, because a value already breaks it |
+| **Appears to**          | True in the records audited so far         |
+| **Could not determine** | DPUse couldn't work it out                 |
+
+A single repeated or missing value is enough to show that a column isn't unique or mandatory, so **Is not** can appear before the whole item is audited.
+
+The statement about categories is always a guess from the values, so it only ever reads **Appears to hold categories** or **Does not appear to hold categories**. It reads **Too few values to identify categories** when the column has too few values to judge, or when you haven't audited the whole item yet.
 
 A number column also shows its **Unit**, such as a currency.
-
-The answers stay **Unknown** until DPUse has audited the whole item, because a value later in the item could change them.
 
 ## Read the marks on column names
 
