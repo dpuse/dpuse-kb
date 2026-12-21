@@ -116,48 +116,51 @@ function syncSelectedAppearance(): void {
 </template>
 
 <style scoped>
-/* The app's segmented control: a set-apart track, with the chosen segment raised in the page's own colour. Its height,
-   border and fill match the search button beside it in the navigation bar ('dpuse.css'). */
+/* The app's segmented control: a bordered group with a line between its segments, so the icons read as one choice. The
+   group has no fill of its own. The chosen segment takes a tint of the brand colour and its icon the brand colour
+   itself. Its height and border match the search button beside it in the navigation bar ('dpuse.css'). */
 .appearance-switch {
     display: inline-flex;
     flex-shrink: 0;
-    gap: 2px;
     height: 2.25rem;
-    padding: 2px;
+    overflow: hidden;
     border: 1px solid var(--vp-c-divider);
     border-radius: 0.5rem;
-    background-color: var(--vp-c-bg-alt);
 }
 
 .appearance-option {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.875rem;
+    width: 2.125rem;
     height: 100%;
-    border-radius: 0.375rem;
     color: var(--vp-c-text-2);
-    transition: color 0.25s;
+    transition:
+        color 0.25s,
+        background-color 0.25s;
 
+    & + & {
+        border-left: 1px solid var(--vp-c-divider);
+    }
+
+    /* Grey, as every other control's hover is, so it is never taken for the chosen segment. */
     &:hover {
         color: var(--vp-c-text-1);
         background-color: var(--dpuse-hover);
     }
 
     &[aria-checked='true'] {
-        color: var(--vp-c-text-1);
-        background-color: var(--vp-c-bg);
-        box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+        color: var(--vp-c-brand-1);
+        background-color: color-mix(in srgb, var(--vp-c-brand-1) 16%, transparent);
+    }
+
+    &[aria-checked='true']:hover {
+        background-color: color-mix(in srgb, var(--vp-c-brand-1) 22%, transparent);
     }
 
     &:focus-visible {
-        outline-offset: -2px; /* Inside the segment, clear of its neighbours. */
+        outline-offset: -2px; /* Inside the segment, because the group clips an outside ring. */
     }
-}
-
-/* The page's own colour is darker than the track in the dark, so the chosen segment takes a lighter grey to stand up. */
-:global(.dark .appearance-option[aria-checked='true']) {
-    background-color: #3f3f46;
 }
 
 .appearance-icon {

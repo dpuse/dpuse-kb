@@ -60,9 +60,10 @@ Changing the format reads the file again.
 
 The list holds these options, after **Auto**:
 
-- ![Compare encodings icon](./images/setting-compare-encodings.svg) **Compare encodings…**: opens a window that shows the text read with each likely encoding, side by side.
 - **Detected**: the encodings DPUse thinks are likely, each with how confident it is, such as "windows-1252 (87%)".
 - **Every other encoding**, grouped by language or region, such as Western, Cyrillic or Japanese.
+
+To see the text read with each likely encoding, side by side, select the ![Compare encodings icon](./images/setting-compare-encodings.svg) **Compare encodings…** button beside the list.
 
 Some encodings are marked:
 

@@ -59,10 +59,9 @@ DPUse reads the whole file when you audit or load it, using the same encoding as
 
 Choose the encoding yourself when the preview or the audit shows letters that look wrong.
 
-1. Open the **Encoding** list.
-2. Select **Compare encodings…**. A window shows the preview read with each encoding DPUse thinks is likely, along with how many characters each one couldn't read.
-3. Choose the encoding whose text looks right and has the fewest unreadable characters. Check a few names or words with accents.
-4. Select **Use encoding**.
+1. To compare the likely encodings, select **Compare encodings…**, the button with two arrows beside the **Encoding** list. A window shows the preview read with each encoding DPUse thinks is likely, along with how many characters each one couldn't read.
+2. Choose the encoding whose text looks right and has the fewest unreadable characters. Check a few names or words with accents.
+3. Select **Use encoding**.
 
 ![The Compare Encodings window for windows-1252_names.csv, with the likely encodings on the left and the file read with windows-1252 on the right](./images/compare-encodings.png)
 
@@ -74,6 +73,8 @@ Some encodings in the list are marked:
 
 - **Extended** ─ DPUse needs a moment to load extra support the first time you use one of these.
 - **can't be decoded** ─ DPUse can't read this encoding yet, so you can't choose it.
+
+In the Compare Encodings window, a mark before **Extended** shows whether that extra support is loaded. It's an arrow before the support loads, a turning circle while it loads and a tick once it's loaded.
 
 ## Avoid encoding problems
 

@@ -39,7 +39,7 @@ A tab that doesn't apply to your item is dimmed.
 Review how DPUse reads a file, and change any choice that isn't right. DPUse works out how to read the file and shows what it found above the preview. Each choice shows **(auto)** and, where possible, how DPUse found it, such as "(auto, file extension)". You can change any of these:
 
 - **Format**: the kind of file, such as delimited text or JSON. See [Supported File Formats](./file-formats.md).
-- **Encoding**: how the file stores its letters. Select **Compare encodings…** to see the text read several ways side by side. See [How File Encoding Works](./file-encoding.md).
+- **Encoding**: how the file stores its letters. To see the text read several ways side by side, select **Compare encodings…**, the button beside it. See [How File Encoding Works](./file-encoding.md).
 - **Parser**: the tool that reads the format. Most files only need the parser DPUse picks.
 - **Value delimiter**: the character between values in delimited text, such as a comma or a tab.
 - **Headers**: whether the first line of delimited text holds column names.
