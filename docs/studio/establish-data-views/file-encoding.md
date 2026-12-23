@@ -71,10 +71,10 @@ DPUse saves your choice with the data view and uses it whenever it reads the fil
 
 Some encodings in the list are marked:
 
-- **Extended** ─ DPUse needs a moment to load extra support the first time you use one of these.
+- **Iconv** ─ DPUse needs a moment to load extra support the first time you use one of these.
 - **can't be decoded** ─ DPUse can't read this encoding yet, so you can't choose it.
 
-In the Compare Encodings window, a mark before **Extended** shows whether that extra support is loaded. It's an arrow before the support loads, a turning circle while it loads and a tick once it's loaded.
+In the **Encoding** list and the Compare Encodings window, a mark before **Iconv** shows whether that extra support is loaded. It's an arrow before the support loads, a turning circle while it loads and a tick once it's loaded.
 
 ## Avoid encoding problems
 

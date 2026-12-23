@@ -6,10 +6,10 @@
 :root {
     --dpuse-emphasis: #18181b; /* Headings and selected text, and the focus ring. */
     --dpuse-hover: rgb(0 0 0 / 8%);
-    --dpuse-press: rgb(0 0 0 / 10%);
+    --dpuse-press: rgb(0 0 0 / 14%);
     --dpuse-hover-row: rgb(0 0 0 / 3%); /* Lighter than a selection, so a hovered row never looks selected. */
-    --dpuse-selected: rgb(0 0 0 / 6%);
-    --dpuse-selected-hover: rgb(0 0 0 / 9%);
+    --dpuse-selected: rgb(0 0 0 / 10%);
+    --dpuse-selected-hover: rgb(0 0 0 / 13%);
     /* The lines that divide the page into panes and sections, as the app's separators do. Lines inside a page's text
        keep VitePress's colour, as the app's documents do. */
     --dpuse-frame-line: var(--vp-c-divider);

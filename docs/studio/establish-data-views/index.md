@@ -18,7 +18,7 @@ Once you've established a data view, you don't need to repeat that work. When yo
 Establish a data view in three steps. They appear along the top of the screen, and you usually work through them in order.
 
 1. **Select Connection**: Choose where the data comes from. See [Select a Connection](./select-connection.md).
-2. **Select File**: Choose the file, table or API endpoint, and check that DPUse reads it correctly. For a connection that holds tables or API endpoints, the step is named **Select Table** or **Select API Endpoint** instead. See [Select and Preview an Item](./select-item.md).
+2. **Select Item**: Choose the file, table or API endpoint, and check that DPUse reads it correctly. See [Select and Preview an Item](./select-item.md).
 3. **Explore Data**: Load the records and look through them. See [Load and Explore Data](./explore-data.md).
 
 A step you've finished shows a tick, and a step you can't open yet is dimmed. For example, **Explore Data** stays dimmed until DPUse has previewed an item.
@@ -39,7 +39,7 @@ Select **List** or **Diagram** at the top of the screen to change how your data 
 - **List** shows a card for each data view.
 - **Diagram** shows how your data views connect to their sources. It starts from the blue **Data Views** node. Select a node to open the level below it: connectors, then connections, then folders, then data views. A connector or folder gets its own node only when it helps tell your data views apart.
 
-An open connection also has a **+** node. Select it to start a new data view on that connection, at the item step.
+An open connection also has a **+** node. Select it to start a new data view on that connection, at the **Select Item** step.
 
 Select a data view in either view to see its detail beside the list or diagram.
 

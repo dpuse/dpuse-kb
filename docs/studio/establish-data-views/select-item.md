@@ -5,7 +5,7 @@ tags: [data view, select item, select file, preview, format, encoding, delimiter
 audience: user
 ---
 
-**Select File** is the second step of a data view. Use it to choose the file, table or API endpoint you want, and to check that DPUse reads it correctly. For a connection that holds tables or API endpoints, the step is named **Select Table** or **Select API Endpoint** instead.
+**Select Item** is the second step of a data view. Use it to choose the file, table or API endpoint you want, and to check that DPUse reads it correctly.
 
 ## Find your item
 
@@ -23,7 +23,7 @@ Check the preview to make sure DPUse reads your item correctly. DPUse starts a p
 
 The status at the bottom tells you how many records the preview shows, such as "Showing the first 120 records" or "Showing all 20 records".
 
-![The Select File step showing engagements.csv from Application, HR, Workforce, with its records in the Table tab](./images/select-item.png)
+![The Select Item step showing engagements.csv from Application, HR, Workforce, with its records in the Table tab](./images/select-item.png)
 
 The preview has up to four tabs:
 

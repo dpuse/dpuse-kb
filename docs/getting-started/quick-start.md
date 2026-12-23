@@ -23,11 +23,11 @@ Choose a connection to tell DPUse which data source to reach, such as a Dropbox 
 1. In the list of connections, select **DPUse File Store Emulator**.
 2. Select **Select**.
 
-DPUse moves to the next step, **Select File**, and lists the connection's folders.
+DPUse moves to the next step, **Select Item**, and lists the connection's folders.
 
 ## Pick a file and check the preview
 
-In the **Select File** step, choose the file you want and check that DPUse reads it correctly.
+In the **Select Item** step, choose the file you want and check that DPUse reads it correctly.
 
 1. Open **Application**, then **HR**, then **Workforce**.
 2. Select **engagements.csv**. DPUse shows its first records as a table.

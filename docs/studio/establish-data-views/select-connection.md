@@ -14,7 +14,7 @@ Choose the connection that reaches the data you want to work with.
 1. In the list of connections, select the one you want. Its detail opens beside the list.
 2. Select **Select**, or select the arrow on the connection's card.
 
-DPUse moves to the next step, **Select File**. **Select** stays dimmed until you've chosen a connection.
+DPUse moves to the next step, **Select Item**. **Select** stays dimmed until you've chosen a connection.
 
 Some connections are ready to use without signing in. **DPUse File Store Emulator** is one of them, and it holds sample files you can try.
 

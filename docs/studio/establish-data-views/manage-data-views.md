@@ -14,13 +14,13 @@ Open a data view to carry on working with it.
 1. In **Establish Data Views**, select a data view in the list or the diagram. Its detail opens beside it.
 2. Select **Open** at the bottom of the screen.
 
-DPUse opens the data view at **Explore Data**. If its records haven't been loaded yet, it opens at the item step instead, so you can check the item first.
+DPUse opens the data view at **Explore Data**. If its records haven't been loaded yet, it opens at the **Select Item** step instead, so you can check the item first.
 
 You can also open a data view by selecting it twice in quick succession, or by selecting the arrow on its card.
 
 ![The detail of a data view, with its connection, folder, item and store, and its columns](./images/data-view-detail.png)
 
-The numbered arrows beside the connection, the item and the store take you to the step that changes each one: **1** to **Select Connection**, **2** to the item step and **3** to **Explore Data**.
+The numbered arrows beside the connection, the item and the store take you to the step that changes each one: **1** to **Select Connection**, **2** to **Select Item** and **3** to **Explore Data**.
 
 ## See the whole Columns table
 
@@ -30,7 +30,7 @@ To see the table at the full width of the screen, select the expand button on th
 
 The expand button is dimmed while the whole table is already in view. The dialog shows the same columns as the detail. A data view with more than ten columns shows its first ten, so to see every column in the dialog, first select the link under the table, such as **Show all 24 columns**.
 
-The **Details** tab of the item step and of **Explore Data** shows the same table, with the same button.
+The **Details** tab of **Select Item** and of **Explore Data** shows the same table, with the same button.
 
 ## Rename or describe a data view
 
@@ -60,7 +60,7 @@ Signing in or out drops any unsaved changes, so save before you do either.
 
 ## Refresh a data view when its item changes
 
-Refresh a saved data view when the item behind it changes at its source. DPUse tells you with a notice on the item step and on **Explore Data**: "This item was changed on… This data view shows the earlier version."
+Refresh a saved data view when the item behind it changes at its source. DPUse tells you with a notice on **Select Item** and on **Explore Data**: "This item was changed on… This data view shows the earlier version."
 
 - Select **Refresh** to read the item again. DPUse keeps your reading choices and audits the same amount as before. When you refresh from **Explore Data**, DPUse then loads the records again.
 - Select **Ignore** to hide the notice. It returns when you reload the page or when the item changes again.

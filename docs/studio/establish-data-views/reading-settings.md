@@ -9,13 +9,18 @@ The reading settings tell DPUse how to turn a file into records. Use this page t
 
 ## Find the settings
 
-Look in the toolbar above the preview, on the item step of a data view. Each setting is a list with an icon, in this order: **Format**, **Encoding**, **Parser**, **Value delimiter** and **Headers**.
+Look in the toolbar above the preview, on the **Select Item** step of a data view. Each setting is a list with an icon. The toolbar shows **Format**, **Encoding**, **Value delimiter** and **Headers**, in that order.
 
 ![The Format and Encoding lists in the toolbar, outlined, showing Delimited text and utf-8 in grey italics](./images/read-settings.png)
 
-When the toolbar is short of room, it shows the icons without their values, and then one button in their place:
+To find the other settings, select ![More options icon](./images/setting-more-options.svg) **More options**, the button after the lists. It opens a panel with:
 
-- ![How to read icon](./images/setting-read-choices.svg) **How to read**, followed by the file's name: opens the same settings in a menu.
+- **Compare encodings…**
+- **Parser**
+- **Record delimiter**, which you can see but not change
+- the store that the records load into
+
+When the toolbar is short of room, it shows the icons without their values. With even less room, its lists move into the **More options** panel too, above the other settings.
 
 To see every setting together, with the **Record delimiter**, open the **Details** tab and find the **Format** section. Each value there is tagged **Auto** when DPUse found it, or **Chosen** when you picked it.
 
@@ -29,7 +34,7 @@ Leave a setting on **Auto** to use what DPUse found. **Auto** is the first optio
 - **utf-8-sig (auto, byte order mark)**: the words after the comma say what DPUse went by.
 - **utf-8 (auto, assumed, as the text is all ASCII)**: "assumed" means DPUse couldn't tell for certain, so check the preview.
 
-A value in grey italics in the toolbar is on **Auto**. Once you choose another option, DPUse keeps your choice with the data view and uses it every time it reads the file.
+A value in grey italics, in the toolbar or the **More options** panel, is on **Auto**. Once you choose another option, DPUse keeps your choice with the data view and uses it every time it reads the file.
 
 ## ![Format icon](./images/setting-format.svg) Choose the format
 
@@ -63,18 +68,18 @@ The list holds these options, after **Auto**:
 - **Detected**: the encodings DPUse thinks are likely, each with how confident it is, such as "windows-1252 (87%)".
 - **Every other encoding**, grouped by language or region, such as Western, Cyrillic or Japanese.
 
-To see the text read with each likely encoding, side by side, select the ![Compare encodings icon](./images/setting-compare-encodings.svg) **Compare encodings…** button beside the list.
+To see the text read with each likely encoding, side by side, select **More options**, and then select ![Compare encodings icon](./images/setting-compare-encodings.svg) **Compare encodings…**.
 
 Some encodings are marked:
 
-- **Extended**: DPUse needs a moment to load extra support the first time you use one.
+- **Iconv**: DPUse needs a moment to load extra support the first time you use one.
 - **can't be decoded**: DPUse can't read this encoding yet, so you can't choose it.
 
 Changing the encoding reads the file again. To understand encodings and choose the right one, see [How File Encoding Works](./file-encoding.md).
 
 ## Choose the parser
 
-**Parser** is the tool that reads the format. Most files only need the parser DPUse picks, so change it only when a file won't read as it should. Each parser has its own icon, and the toolbar shows the icon of the parser in use.
+**Parser** is the tool that reads the format. Most files only need the parser DPUse picks, so change it only when a file won't read as it should. You'll find it in the **More options** panel. Each parser has its own icon, and the panel shows the icon of the parser in use.
 
 The list holds every parser, grouped by the format it reads. A parser that doesn't read your file's format is dimmed.
 
@@ -86,7 +91,7 @@ Changing the parser reads the file again. Parsers are plugins, so the list grows
 
 ## Check the record delimiter
 
-**Record delimiter** is the character that ends each record, which is usually the end of a line. Only delimited text has one. DPUse finds it for you and you can't change it, so it isn't in the toolbar. It appears in the **Format** section of the **Details** tab, as one of these:
+**Record delimiter** is the character that ends each record, which is usually the end of a line. Only delimited text has one. DPUse finds it for you, and today you can't change it. It appears in the **More options** panel and in the **Format** section of the **Details** tab, as one of these:
 
 - ![Newline icon](./images/record-delimiter-lf.svg) **Newline (LF)**: the line ending that macOS and Linux use.
 - ![Carriage return and newline icon](./images/record-delimiter-crlf.svg) **Carriage return and newline (CRLF)**: the line ending that Windows uses.
@@ -109,8 +114,20 @@ In the toolbar, the setting's icon is the mark of the delimiter in use. The list
 - ![Underscore mark](./images/value-delimiter-underscore.svg) **Underscore**: the `_` character.
 - ![Exclamation mark](./images/value-delimiter-exclamation-mark.svg) **Exclamation mark**: the `!` character.
 - ![Unit separator mark](./images/value-delimiter-unit-separator.svg) **Unit separator (0x1F)**: a character you can't see, made for separating values.
+- **Other…**: a delimiter you type, such as `~` or `||`.
 
-Changing the value delimiter reads the file again. Today, you can't type a delimiter of your own.
+Changing the value delimiter reads the file again.
+
+## Type a value delimiter of your own
+
+To read a file whose delimiter isn't in the list, select **Other…** in the **Value delimiter** list. A field appears beside the list. Type the delimiter, and then press Enter or move to another setting. DPUse reads the file again, and the list then shows what you typed, such as "Other (||)".
+
+How long the delimiter can be depends on the parser:
+
+- **Rust CSV Core Parser** reads a delimiter of one character, and only a plain English letter, digit or symbol.
+- **Adaltas CSV Parser** reads a delimiter of any length.
+
+When the delimiter is too long for the parser in use, DPUse doesn't read the file, and the **Value delimiter** list is marked with a warning. To read the file, shorten the delimiter or choose **Adaltas CSV Parser** in the **More options** panel.
 
 ## Choose whether the file has headers
 

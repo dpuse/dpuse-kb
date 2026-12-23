@@ -144,7 +144,7 @@ function isHighlighted(highlight: Highlight): boolean {
 /* ── Frame ─ Each corner fades out on the sides that open onto the rest of the screen. */
 .diagram {
     --highlight: #bc4c00; /* The outline the guide's screenshots used. */
-    --selected-fill: rgb(0 0 0 / 6%);
+    --selected-fill: rgb(0 0 0 / 10%);
     --session-border: #e4e4e7;
     --scrim: color-mix(in srgb, #e4e4e7 75%, transparent);
 

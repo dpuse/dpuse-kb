@@ -5,7 +5,7 @@ tags: [data view, json, json lines, structure, nested, read as table]
 audience: user
 ---
 
-A JSON or JSON Lines file can hold data inside other data, such as a list of orders inside a customer. DPUse needs to know which part to read as the table. Use the **Structure** tab of the item step to choose it.
+A JSON or JSON Lines file can hold data inside other data, such as a list of orders inside a customer. DPUse needs to know which part to read as the table. Use the **Structure** tab of the **Select Item** step to choose it.
 
 ## Open the Structure tab
 
