@@ -24,7 +24,7 @@ If DPUse finds that the item's columns have changed since its preview, it loads 
 
 DPUse keeps your records in a store inside your browser and doesn't send them anywhere else.
 
-If more than one store is available, choose one from the list in the toolbar. The first choice, marked **(auto)**, is the store DPUse uses by default. Choosing another store loads the records into it.
+If more than one store is available, choose one from the list in the toolbar. The store DPUse uses unless you choose another is tagged **Default** in the list. Choosing another store loads the records into it.
 
 Only one tab or window can use the store at a time. If another tab or window has it open, select **Use it here** to move the store to this tab. The other tab will then need to load its records again.
 

@@ -21,19 +21,21 @@ To find the other settings, select ![More options icon](./images/setting-more-op
 
 When the toolbar is short of room, it shows the icons without their values. With even less room, its lists move into the **More options** panel one at a time, starting with the last, and appear there above the other settings.
 
-To see every setting together, with the **Record delimiter**, open the **Details** tab and find the **Format** section. Each value there is tagged **Auto** when DPUse found it, or **Chosen** when you picked it.
+To see every setting together, with the **Record delimiter**, open the **Details** tab and find the **Format** section. Each value there is tagged **Auto** when DPUse found it, or **Chosen** when you picked it. The parser is tagged **Default** until you choose one.
 
 A table or an API endpoint has no reading settings, because its source already says how to read it. A setting the source fixes for a file appears as plain text that you can't change.
 
 ## Know what Auto means
 
-Leave a setting on **Auto** to use what DPUse found. **Auto** is the first option in every list, and it names the value in use and how DPUse found it:
+Leave a setting on **Auto** to use what DPUse found. **Auto** is the first option in the **Format**, **Encoding**, **Value delimiter** and **Headers** lists, and it names the value in use and how DPUse found it:
 
 - **Comma (auto)**: DPUse worked the value out from the file.
 - **utf-8-sig (auto, byte order mark)**: the words after the comma say what DPUse went by.
 - **utf-8 (auto, assumed, as the text is all ASCII)**: "assumed" means DPUse couldn't tell for certain, so check the preview.
 
 A value in grey italics, in the toolbar or the **More options** panel, is on **Auto**. Once you choose another option, DPUse keeps your choice with the data view and uses it every time it reads the file.
+
+The **Parser** list and the store list have no **Auto**, because DPUse doesn't work these out from the file. Each has a default instead, which is tagged **Default** in the list and is used until you choose another.
 
 ## ![Format icon](./images/setting-format.svg) Choose the format
 
@@ -82,7 +84,7 @@ Changing the encoding reads the file again. To understand encodings and choose t
 
 The list holds every parser, grouped by the format it reads. A parser that doesn't read your file's format is dimmed.
 
-- ![Rust Core CSV Parser icon](./images/parser-rust-csv-core-parser.svg) **Rust Core CSV Parser**: reads delimited text. **Auto** picks this one.
+- ![Rust Core CSV Parser icon](./images/parser-rust-csv-core-parser.svg) **Rust Core CSV Parser**: reads delimited text. This is the default.
 - ![Adaltas CSV Parser icon](./images/parser-adaltas-csv-parser.svg) **Adaltas CSV Parser**: also reads delimited text. Try it when the first parser reads a file badly.
 - ![Streamparser JSON Parser icon](./images/parser-streamparser-json-parser.svg) **Streamparser JSON Parser**: reads JSON and JSON Lines, however large the file.
 

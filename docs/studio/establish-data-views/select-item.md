@@ -60,7 +60,7 @@ An error stops DPUse reading the item as a table, so the **Table** tab is dimmed
 
 ## Choose where the records will be stored
 
-Choose the store that holds your records when you load the data view. DPUse puts the records in a store in your browser. If more than one store is available, the **Store** list appears with the other choices. **Auto** picks the store DPUse uses by default.
+Choose the store that holds your records when you load the data view. DPUse puts the records in a store in your browser. If more than one store is available, the **Store** list appears with the other choices. The store DPUse uses unless you choose another is tagged **Default** in the list.
 
 You can change the store later, on **Explore Data**. See [Load and Explore Data](./explore-data.md).
 
