@@ -31,6 +31,7 @@ A connector that's still being developed shows a status tag beside its name:
 
 | Connector | Category |
 | --------- | -------- |
+| [BigML](/connectors/dpuse-connector-bigml) | Application |
 | [Connector Template](/connectors/dpuse-connector-template) | File Store |
 | [DBnomics](/connectors/dpuse-connector-dbnomics) | Curated Dataset |
 | [DPUse Application Emulator](/connectors/dpuse-connector-application-emulator) | Application |
@@ -42,6 +43,9 @@ A connector that's still being developed shows a status tag beside its name:
 | [Google Drive](/connectors/dpuse-connector-google-drive) | File Store |
 | [IndexedDB (Dexie)](/connectors/dpuse-connector-dexie-js) | Database |
 | [Microsoft OneDrive](/connectors/dpuse-connector-microsoft-onedrive) | File Store |
+| [MongoDB](/connectors/dpuse-connector-mongodb) | Database |
+| [MotherDuck](/connectors/dpuse-connector-motherduck) | Database |
 | [Salesforce](/connectors/dpuse-connector-salesforce) | Application |
 | [SAP SuccessFactors](/connectors/dpuse-connector-sap-successfactors) | Application |
+| [SQL Database (Kysely)](/connectors/dpuse-connector-kysely) | Database |
 | [SQLite (OPFS)](/connectors/dpuse-connector-sqlite-wasm) | Database |

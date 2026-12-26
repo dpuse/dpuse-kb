@@ -24,7 +24,7 @@ DPUse doesn't audit for you, so you decide when to audit and how much to read.
 
 ## Choose how much to audit
 
-1. In the item step, select **Audit**.
+1. In the **Select Item** step, select **Audit**.
 2. Choose a size, or choose **All** to audit the whole item.
 
 Any size larger than the item is dimmed. A larger audit takes longer, but it tells you more.
@@ -41,9 +41,9 @@ While an audit runs, the status at the bottom shows how many records it has read
 
 When the audit finishes, the status shows how many records it read and how many issues it found.
 
-## Audit the whole item again
+## Audit an item again
 
-After DPUse has audited the whole item, **Audit** changes to **Audit again**. Select **Audit again** to read the whole item once more.
+To audit an item again, select **Audit** and choose a size. The same sizes stay in the list after an audit, even one of the whole item, so you can audit less of it next time.
 
 ## Read the results
 

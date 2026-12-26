@@ -11,7 +11,7 @@ audience: user
 
 ## Load the data
 
-When you select **Explore** in the item step, DPUse opens **Explore Data** and starts loading straight away.
+When you select **Explore** in the **Select Item** step, DPUse opens **Explore Data** and starts loading straight away.
 
 If you arrive another way, such as from the steps along the top, DPUse doesn't load the data by itself. Instead, it shows one of these messages:
 
@@ -20,13 +20,13 @@ If you arrive another way, such as from the steps along the top, DPUse doesn't l
 
 While records load, the status at the bottom shows how many have loaded and how long it has taken. Select **Stop** to end the load early. DPUse keeps any records it loaded before. Select **Try again** to start again.
 
-If DPUse finds that the item's columns have changed since its preview, it loads nothing and asks you to check the item. Go back to the item step, check the preview, and then load the data again.
+If DPUse finds that the item's columns have changed since its preview, it loads nothing and asks you to check the item. Go back to the **Select Item** step, check the preview, and then load the data again.
 
 ## Choose where the records are stored
 
 DPUse keeps your records in a store inside your browser and doesn't send them anywhere else.
 
-If more than one store is available, choose one from the list in the toolbar. The first choice, marked **(auto)**, is the store DPUse uses by default. Choosing another store loads the records into it.
+If more than one store is available, choose one from the list in the toolbar. The store DPUse uses unless you choose another is tagged **Default** in the list. Choosing another store loads the records into it.
 
 Only one tab or window can use the store at a time. If another tab or window has it open, select **Use it here** to move the store to this tab. The other tab will then need to load its records again.
 
@@ -45,7 +45,7 @@ Use the two tabs at the right of the toolbar to browse your records:
 
 Select a column's name, or use **Find a column**, to open the column's details. The details show its values and formats. See [Column Details](./column-details.md).
 
-You can't change a column's type here. Select **Change how this column is read** to return to the item step with that column open. See [Check Column Types](./check-column-types.md).
+You can't change a column's type here. Select **Change how this column is read** to return to the **Select Item** step with that column open. See [Check Column Types](./check-column-types.md).
 
 ## Fix records that didn't load
 
@@ -53,7 +53,7 @@ When something goes wrong, DPUse lists the problem above the table:
 
 - **Records that couldn't be read**, such as "3 records could not be read, so they were not loaded." The first few are listed with their location.
 - **Characters that couldn't be read** with the chosen encoding. These load as `�`. See [How File Encoding Works](./file-encoding.md).
-- **Values that didn't fit their column's type**, which loaded blank. Select **Check this column** to fix the column in the item step.
+- **Values that didn't fit their column's type**, which loaded blank. Select **Check this column** to fix the column in the **Select Item** step.
 
 After you make a fix, load the data again.
 

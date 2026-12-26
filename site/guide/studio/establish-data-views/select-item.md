@@ -7,7 +7,7 @@ audience: user
 
 # Select and Preview an Item
 
-**Select File** is the second step of a data view. Use it to choose the file, table or API endpoint you want, and to check that DPUse reads it correctly. For a connection that holds tables or API endpoints, the step is named **Select Table** or **Select API Endpoint** instead.
+**Select Item** is the second step of a data view. Use it to choose the file, table or API endpoint you want, and to check that DPUse reads it correctly.
 
 ## Find your item
 
@@ -25,7 +25,7 @@ Check the preview to make sure DPUse reads your item correctly. DPUse starts a p
 
 The status at the bottom tells you how many records the preview shows, such as "Showing the first 120 records" or "Showing all 20 records".
 
-![The Select File step showing engagements.csv from Application, HR, Workforce, with its records in the Table tab](./images/select-item.png)
+![The Select Item step showing engagements.csv from Application, HR, Workforce, with its records in the Table tab](./images/select-item.png)
 
 The preview has up to four tabs:
 
@@ -62,7 +62,7 @@ An error stops DPUse reading the item as a table, so the **Table** tab is dimmed
 
 ## Choose where the records will be stored
 
-Choose the store that holds your records when you load the data view. DPUse puts the records in a store in your browser. If more than one store is available, the **Store** list appears with the other choices. **Auto** picks the store DPUse uses by default.
+Choose the store that holds your records when you load the data view. DPUse puts the records in a store in your browser. If more than one store is available, the **Store** list appears with the other choices. The store DPUse uses unless you choose another is tagged **Default** in the list.
 
 You can change the store later, on **Explore Data**. See [Load and Explore Data](./explore-data.md).
 

@@ -75,7 +75,7 @@ On a wide screen, the Studio and the Assistant can appear side by side, and the 
 
 On a very wide screen, all three appear at once. When the screen has room for only two, the Library appears beside whichever of the Studio and the Assistant you used last. To bring the other one beside the Library, select its button.
 
-On a narrow screen, such as a phone, you see the Studio, the Assistant or the Library, one at a time, and all three buttons stay at the top of the screen.
+On a narrow screen, such as a phone, you see the Studio, the Assistant or the Library, one at a time, and all three buttons stay at the top of the screen. DPUse works on screens as narrow as 320 pixels, about the width of a small phone held upright.
 
 - To switch to the Studio, select **Studio** in the top-left corner. When the Studio is already showing, **Studio** shows or hides the option bar instead.
 

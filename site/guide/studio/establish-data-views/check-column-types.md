@@ -7,11 +7,11 @@ audience: user
 
 # Check Column Types
 
-DPUse works out what kind of data each column holds, such as text, numbers or dates. When it gets a type wrong, dates load in the wrong order or numbers load as text. Check and change column types in the item step, before you load the data.
+DPUse works out what kind of data each column holds, such as text, numbers or dates. When it gets a type wrong, dates load in the wrong order or numbers load as text. Check and change column types in the **Select Item** step, before you load the data.
 
 ## Open a column's details
 
-1. In the item step, select the **Table** tab.
+1. In the **Select Item** step, select the **Table** tab.
 2. Select a column's name. Its details open over the table.
 
 To jump to a column by name, select the search icon (**Find a column**) and type part of its name. Use the arrows in the details to move to the previous or next column.

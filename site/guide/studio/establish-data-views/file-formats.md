@@ -7,7 +7,7 @@ audience: user
 
 # Supported File Formats
 
-DPUse can read some file formats as data today, and it recognises others that it can't read yet. Use this page to check whether DPUse can read your file. The **Format** list in the item step marks each format in the same way. Each format has its own icon, which the list and the toolbar show.
+DPUse can read some file formats as data today, and it recognises others that it can't read yet. Use this page to check whether DPUse can read your file. The **Format** list in the **Select Item** step marks each format in the same way. Each format has its own icon, which the list and the toolbar show.
 
 ## Check a format
 
