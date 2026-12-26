@@ -15,12 +15,11 @@ Look in the toolbar above the preview, on the **Select Item** step of a data vie
 
 To find the other settings, select ![More options icon](./images/setting-more-options.svg) **More options**, the button after the lists. It opens a panel with:
 
-- **Compare encodings…**
-- **Parser**
 - **Record delimiter**, which you can see but not change
+- **Parser**
 - the store that the records load into
 
-When the toolbar is short of room, it shows the icons without their values. With even less room, its lists move into the **More options** panel too, above the other settings.
+When the toolbar is short of room, it shows the icons without their values. With even less room, its lists move into the **More options** panel one at a time, starting with the last, and appear there above the other settings.
 
 To see every setting together, with the **Record delimiter**, open the **Details** tab and find the **Format** section. Each value there is tagged **Auto** when DPUse found it, or **Chosen** when you picked it.
 
@@ -68,7 +67,7 @@ The list holds these options, after **Auto**:
 - **Detected**: the encodings DPUse thinks are likely, each with how confident it is, such as "windows-1252 (87%)".
 - **Every other encoding**, grouped by language or region, such as Western, Cyrillic or Japanese.
 
-To see the text read with each likely encoding, side by side, select **More options**, and then select ![Compare encodings icon](./images/setting-compare-encodings.svg) **Compare encodings…**.
+To see the text read with each likely encoding, side by side, select ![Compare encodings icon](./images/setting-compare-encodings.svg) **Compare encodings…**, the button after the **Encoding** list. When the **Encoding** list moves into the **More options** panel, the button moves with it.
 
 Some encodings are marked:
 
