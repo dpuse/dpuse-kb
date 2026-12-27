@@ -89,7 +89,7 @@ The list holds every parser, grouped by the format it reads. A parser that doesn
 - ![Rust Core CSV Parser icon](./images/parser-rust-csv-core-parser.svg) **Rust Core CSV Parser**: reads delimited text. This is the default.
 - ![Adaltas CSV Parser icon](./images/parser-adaltas-csv-parser.svg) **Adaltas CSV Parser**: also reads delimited text. Try it when the default parser reads a file badly.
 - ![Papa Parse CSV Parser icon](./images/parser-papaparse-csv-parser.svg) **Papa Parse CSV Parser**: also reads delimited text.
-- ![Rust SIMD CSV Parser icon](./images/parser-rust-csv-core-parser.svg) **Rust SIMD CSV Parser**: also reads delimited text. It doesn't check a file as it reads, so it reports no issues. Use it for a file you know is well formed.
+- ![Rust SIMD CSV Parser icon](./images/parser-rust-simd-csv-parser.svg) **Rust SIMD CSV Parser**: also reads delimited text. It doesn't check a file as it reads, so it reports no issues. Use it for a file you know is well formed.
 - ![Supacsv CSV Parser icon](./images/parser-supacsv-parser.svg) **Supacsv CSV Parser**: also reads delimited text.
 - ![Streamparser JSON Parser icon](./images/parser-streamparser-json-parser.svg) **Streamparser JSON Parser**: reads JSON and JSON Lines, however large the file.
 
