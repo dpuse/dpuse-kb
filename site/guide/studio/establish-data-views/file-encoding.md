@@ -63,7 +63,7 @@ Choose the encoding yourself when the preview or the audit shows letters that lo
 
 1. To compare the likely encodings, select **Compare encodings…**, the button with two arrows beside the **Encoding** list. A window shows the preview read with each encoding DPUse thinks is likely, along with how many characters each one couldn't read.
 2. Choose the encoding whose text looks right and has the fewest unreadable characters. Check a few names or words with accents.
-3. Select **Use encoding**.
+3. Select **Apply**.
 
 ![The Compare Encodings window for windows-1252_names.csv, with the likely encodings on the left and the file read with windows-1252 on the right](./images/compare-encodings.png)
 
