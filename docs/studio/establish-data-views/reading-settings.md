@@ -87,6 +87,7 @@ The list holds every parser, grouped by the format it reads. A parser that doesn
 - ![Rust Core CSV Parser icon](./images/parser-rust-csv-core-parser.svg) **Rust Core CSV Parser**: reads delimited text. This is the default.
 - ![Adaltas CSV Parser icon](./images/parser-adaltas-csv-parser.svg) **Adaltas CSV Parser**: also reads delimited text. Try it when the default parser reads a file badly.
 - ![Papa Parse CSV Parser icon](./images/parser-papaparse-csv-parser.svg) **Papa Parse CSV Parser**: also reads delimited text.
+- ![Rust SIMD CSV Parser icon](./images/parser-rust-csv-core-parser.svg) **Rust SIMD CSV Parser**: also reads delimited text. It doesn't check a file as it reads, so it reports no issues. Use it for a file you know is well formed.
 - ![Supacsv CSV Parser icon](./images/parser-supacsv-parser.svg) **Supacsv CSV Parser**: also reads delimited text.
 - ![Streamparser JSON Parser icon](./images/parser-streamparser-json-parser.svg) **Streamparser JSON Parser**: reads JSON and JSON Lines, however large the file.
 
@@ -127,7 +128,7 @@ To read a file whose delimiter isn't in the list, select **Other…** in the **V
 
 How long the delimiter can be depends on the parser:
 
-- **Rust Core CSV Parser** reads a delimiter of one character, and only a plain English letter, digit or symbol.
+- **Rust Core CSV Parser** and **Rust SIMD CSV Parser** read a delimiter of one character, and only a plain English letter, digit or symbol.
 - **Adaltas CSV Parser**, **Papa Parse CSV Parser** and **Supacsv CSV Parser** read a delimiter of any length.
 
 When the delimiter is too long for the parser in use, DPUse doesn't read the file, and the **Value delimiter** list is marked with a warning. To read the file, shorten the delimiter or choose another delimited text parser in the **More options** panel.
