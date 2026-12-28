@@ -19,11 +19,11 @@ On a narrow screen, the preview replaces the list. To return to the list, select
 
 ## Check the preview
 
-Check the preview to make sure DPUse reads your item correctly. DPUse starts a preview as soon as you select an item. A preview reads only the start of the item, so it's quick even for a large file. For a file, that's about the first 64 KB, and for a table, it's the first 50 records.
+Check the preview to make sure DPUse reads your item correctly. DPUse starts a preview as soon as you select an item. A preview reads only the start of the item, so it's quick even for a large file. For a file, that's about the first 64 kB, and for a table, it's the first 50 records.
 
 The status at the bottom tells you how many records the preview shows, such as "Showing the first 120 records" or "Showing all 20 records".
 
-![The Select Item step showing engagements.csv from Application, HR, Workforce, with its records in the Table tab](./images/select-item.png)
+![The preview of engagements.csv in the Select Item step, with its records in the Table tab](./images/select-item.png)
 
 The preview has up to four tabs:
 
@@ -40,9 +40,10 @@ Review how DPUse reads a file, and change any choice that isn't right. DPUse wor
 
 - **Format**: the kind of file, such as delimited text or JSON. See [Supported File Formats](./file-formats.md).
 - **Encoding**: how the file stores its letters. To see the text read several ways side by side, select **Compare encodings…**, the button beside it. See [How File Encoding Works](./file-encoding.md).
-- **Parser**: the tool that reads the format. Most files only need the parser DPUse picks.
 - **Value delimiter**: the character between values in delimited text, such as a comma or a tab.
 - **Headers**: whether the first line of delimited text holds column names.
+
+To change the **Parser**, the tool that reads the format, select **More options**, the button after these choices. Most files only need the parser DPUse uses by default.
 
 Changing **Format**, **Encoding**, **Parser** or **Value delimiter** reads the file again, but changing **Headers** doesn't.
 

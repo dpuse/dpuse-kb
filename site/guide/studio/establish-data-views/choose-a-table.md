@@ -18,7 +18,7 @@ Open the **Structure** tab to see the parts of your file.
 
 The tab shows the file as a tree, starting from **Whole file**. Each list shows how many items it holds, and each object shows how many keys it has. Select a line to open the parts inside it.
 
-![The Structure tab for people.json, with Whole file read as the table and its 20 items listed below it](./images/structure-tab.png)
+![The Structure tab for people.json, with Whole file read as the table and the first of its 20 items listed below it](./images/structure-tab.png)
 
 If the file has more than one part that could be a table, the status tells you, such as "3 tables found. Choose one to preview its records."
 

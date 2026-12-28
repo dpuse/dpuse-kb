@@ -20,7 +20,7 @@ Most files today use **UTF-8**, which covers every language. Older files, and fi
 
 ## Follow how DPUse picks an encoding
 
-DPUse looks at the start of the file, about the first 64 KB, and uses the first answer it finds:
+DPUse looks at the start of the file, about the first 64 kB, and uses the first answer it finds:
 
 1. **The file names its encoding.** Some programs write a short marker at the start of a file, called a byte order mark, to say which encoding they used. DPUse trusts this marker.
 2. **The text is plain English characters only.** These characters read the same in almost every encoding, so DPUse assumes UTF-8.
@@ -51,7 +51,7 @@ The **Encoding** option shows a warning when the preview has characters DPUse co
 
 ## Allow for large files
 
-Keep in mind that DPUse picks the encoding from the start of the file only, about the first 64 KB. If the start holds only plain English characters, DPUse can't tell the encoding yet, so it assumes UTF-8 and shows a warning. An accented name further down may then come out wrong.
+Keep in mind that DPUse picks the encoding from the start of the file only, about the first 64 kB. If the start holds only plain English characters, DPUse can't tell the encoding yet, so it assumes UTF-8 and shows a warning. An accented name further down may then come out wrong.
 
 DPUse reads the whole file when you audit or load it, using the same encoding as the preview. If the audit shows odd characters, choose the encoding yourself.
 
@@ -60,10 +60,10 @@ DPUse reads the whole file when you audit or load it, using the same encoding as
 Choose the encoding yourself when the preview or the audit shows letters that look wrong.
 
 1. To compare the likely encodings, select **Compare encodings…**, the button with two arrows beside the **Encoding** list. A window shows the preview read with each encoding DPUse thinks is likely, along with how many characters each one couldn't read.
-2. Choose the encoding whose text looks right and has the fewest unreadable characters. Check a few names or words with accents.
+2. Choose the encoding whose text looks right and has the fewest unreadable characters. Check a few names or words with accents. To see the records instead of the text, select **Table** above the preview.
 3. Select **Apply**.
 
-![The Compare Encodings window for windows-1252_names.csv, with the likely encodings on the left and the file read with windows-1252 on the right](./images/compare-encodings.png)
+![The Compare Encodings window for windows-1252_names.csv, with the likely encodings on the left and the file's text read with windows-1252 on the right](./images/compare-encodings.png)
 
 If none of the likely encodings looks right, choose one from the full **Encoding** list, which is grouped by language or region, such as Western, Cyrillic or Japanese.
 

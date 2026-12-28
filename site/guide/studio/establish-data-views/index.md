@@ -45,7 +45,7 @@ An open connection also has a **+** node. Select it to start a new data view on 
 
 Select a data view in either view to see its detail beside the list or diagram.
 
-![The Diagram view, with the DPUse File Store Emulator connection linked to engagements.csv and its store](./images/data-view-diagram.png)
+![The Diagram view, with the blue Data Views node linked to the DPUse File Store Emulator connection, which has a + node and the engagements.csv data view](./images/data-view-diagram.png)
 
 ## Read a data view card
 

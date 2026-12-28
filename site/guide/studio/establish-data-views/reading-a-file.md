@@ -20,7 +20,7 @@ You can change either one, because what DPUse finds is a starting point, not a f
 
 ## Allow for large files
 
-Keep in mind that the preview covers only the start of a file. To show you a preview quickly, DPUse reads only about the first 64 KB, which is enough for most files.
+Keep in mind that the preview covers only the start of a file. To show you a preview quickly, DPUse reads only about the first 64 kB, which is enough for most files.
 
 This matters for a large file, because the preview doesn't include anything further down, such as an accented name on line 50,000. DPUse reads the whole file later, when you audit or load it.
 
