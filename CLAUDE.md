@@ -79,10 +79,9 @@ simple and human.
   **Compare encodings…**. Leave out internals: library names, thresholds, ids, the order of checks in the code. Keep
   one only when it changes what the reader should do, and then say what it means for them.
 - **One term per idea**, the same term the app uses. Do not switch between "file", "item" and "object" on one page.
-- **One verb per action**, across every page. A data view is established, as the **Establish Data Views** option says,
-  because it is set up to last and kept up to date: never "create", "add", "build" or "set up" for it. Its button is
-  **New data view**: "To establish a data view, select **New data view**." "Add" puts something that already exists
-  into a list or a group.
+- **One verb per action**, across every page. A data view is added, as the app's own messages say ("Add a data view"):
+  never "create", "establish", "build" or "set up" for it. "Establish" appears only in the name of the **Establish Data
+  Views** option. Its button is **New data view**: "To add a data view, select **New data view**."
 - **British English**, as in the app: "organisation", "recognise".
 
 ### Review before handing over

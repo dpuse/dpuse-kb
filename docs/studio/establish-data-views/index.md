@@ -5,17 +5,17 @@ tags: [data view, establish data views, studio, steps, list, diagram]
 audience: user
 ---
 
-Use a data view to bring data into DPUse. A data view takes one item from one of your sources, such as a file or a table, and reads it as records you can check and use. You establish and keep your data views in **Establish Data Views**, the first option in the Studio.
+Use a data view to bring data into DPUse. A data view takes one item from one of your sources, such as a file or a table, and reads it as records you can check and use. You add and keep your data views in **Establish Data Views**, the first option in the Studio.
 
 ## See what a data view gives you
 
 A data view lets you set up an item once and use it again. For example, your HR team might keep a file of staff engagements in a file store. A data view of that file records where it lives, how to read it and what each column holds. It then loads every record into a store in your browser, so you can explore them.
 
-Once you've established a data view, you don't need to repeat that work. When you open the data view, DPUse reads the item the same way each time.
+Once you've added a data view, you don't need to repeat that work. When you open the data view, DPUse reads the item the same way each time.
 
 ## Follow the three steps
 
-Establish a data view in three steps. They appear along the top of the screen, and you usually work through them in order.
+Add a data view in three steps. They appear along the top of the screen, and you usually work through them in order.
 
 1. **Select Connection**: Choose where the data comes from. See [Select a Connection](./select-connection.md).
 2. **Select Item**: Choose the file, table or API endpoint, and check that DPUse reads it correctly. See [Select and Preview an Item](./select-item.md).
@@ -23,7 +23,7 @@ Establish a data view in three steps. They appear along the top of the screen, a
 
 A step you've finished shows a tick, and a step you can't open yet is dimmed. For example, **Explore Data** stays dimmed until DPUse has previewed an item.
 
-## Establish a data view
+## Add a data view
 
 Start a new data view from either the list or the diagram.
 

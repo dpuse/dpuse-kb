@@ -36,7 +36,7 @@ The options are:
 
 The Studio's home screen lists the same options. The first three are numbered as steps 1 to 3, because you usually work through them in that order.
 
-To establish your first data view, follow the [Quick Start Tutorial](./quick-start.md).
+To add your first data view, follow the [Quick Start Tutorial](./quick-start.md).
 
 ## ![Assistant button](./images/assistant-button.svg) Use the Assistant
 
@@ -46,7 +46,7 @@ To show the Assistant, select **Assistant** in the top-right corner, to the left
 
 <WorkbenchDiagram scene="assistant-button" description="The Assistant button, outlined, in the top-right corner of the Workbench, to the left of the Library button" />
 
-Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet establish or save a data view for you.
+Ask the AI, in plain language, to work with your data or to explain DPUse. It does the work with the same tools the Studio uses, in your browser. Today it can list your connections and connectors, list a connection's items and preview an item. It can't yet add or save a data view for you.
 
 ## ![Library button](./images/library-button.svg) Use the Library
 

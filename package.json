@@ -1,6 +1,6 @@
 {
     "name": "dpuse-kb",
-    "version": "1.0.201",
+    "version": "1.0.202",
     "private": false,
     "description": "The DPUse knowledge base — documentation source and ingestion scripts.",
     "license": "MIT",
@@ -58,7 +58,7 @@
     },
     "devDependencies": {
         "@dpuse/dpuse-development": "^1.1.134",
-        "@dpuse/dpuse-shared": "^1.0.302",
+        "@dpuse/dpuse-shared": "^1.0.303",
         "@dpuse/eslint-config-dpuse": "^1.1.112",
         "@types/node": "^26.6.12",
         "eslint": "^10.17.0",
