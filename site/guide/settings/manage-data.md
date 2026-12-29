@@ -7,13 +7,13 @@ audience: user
 
 # Manage Your Data
 
-Use **Manage Your Data** to see your data wherever it's kept: in your browser, in your account and in the record of your activity. You can also check how much space DPUse uses in your browser and remove what you no longer want. You don't need to sign in to use it.
+Use **Manage your data** to see your data wherever it's kept: in your browser, in your account and in the record of your activity. You can also check how much space DPUse uses in your browser and remove what you no longer want. You don't need to sign in to use it.
 
-## Open Manage Your Data
+## Open Manage your data
 
-To open **Manage Your Data**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your data** under **Workspace** in the menu.
+To open **Manage your data**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your data** under **Workspace** in the menu.
 
-**Manage Your Data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something.
+**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the house icon at the start of the row under the header.
 
 The list starts with **Overview**, and then has a group for each place your data is kept:
 
@@ -38,7 +38,7 @@ A part you can't open is dimmed.
 
 To see how much space DPUse uses in your browser, select **Overview**. Under **This browser**, it shows:
 
-- how much of the space the browser allows is in use, as a bar
+- **How much space is used**, as a bar that shows how much of the space the browser allows is in use
 - **Space allowed**, **Space used** and **Free space**
 - **What uses the space**, as a second bar divided by kind of storage, with the size and share of each kind
 
@@ -48,7 +48,7 @@ The sizes are the browser's estimates. The browser sets the space allowed from y
 
 ## See what DPUse keeps in your browser
 
-Under **This browser**, the list has an item for each kind of storage your browser offers, with its size beside it. These are the browser's own names for its storage:
+Under **This browser**, the list has an item for each kind of storage your browser offers, with its size beside it. An item shows **Unknown** where the browser doesn't report its size. These are the browser's own names for its storage:
 
 | Item                   | What it holds                                                 |
 | ---------------------- | ------------------------------------------------------------- |
@@ -73,8 +73,8 @@ Three of the items need a little more explanation:
 
 The items under **Your account** are available once you've signed in. Until then they're dimmed.
 
-- **Account** shows your account ID. To change your account, select **Manage your account**.
-- **Connections** lists the services you've connected to your account, such as Dropbox. DPUse keeps the access each one gave, so it can read from it for you. It doesn't keep the data held there.
+- **Account** shows your account ID and the number of services you've connected, which is all DPUse keeps for the account itself. To change your account, select **Manage your account**.
+- **Connections** lists the services you've connected to your account, such as Dropbox. For each one it shows the connection's ID and your account ID at that service. DPUse also keeps the access each one gave, so it can read from it for you. That access stays on DPUse's servers and is never shown. DPUse doesn't keep the data held at the service.
 - **Sessions** shows the email address you sign in with.
 
 Each item also names the service that keeps it, beside **Kept by**.
@@ -110,9 +110,9 @@ Under the tiles, each metric has a chart with the detail behind its rating:
 - Each metric has two bars, **All users** and **You**, so you can tell whether a slow result is specific to your browser.
 - The marker on each bar is the 75th percentile, which is the value Google assesses. It means 75% of visits performed at least this well.
 - The colours of each bar show Google's ranges: green for good, yellow for needs improvement and red for poor. The darker green section is the range DPUse counts as very good, which is stricter than Google's good range.
-- The metric's rating appears again beside its name.
+- The metric's rating appears again beside its name, or **Unknown** when the metric has no measurements yet.
 - The median and the 95th percentile appear under each bar. The median represents a typical visit and the 95th percentile represents the slowest visits. The thin line across the bar spans the two.
-- **Breakdown** shows where your time was spent, which helps you find the cause of a slow result. Each part is measured separately, so the parts don't add up to the total. Cumulative Layout Shift is a score, not a time, so it has no breakdown.
+- **Your breakdown** shows where your time was spent, which helps you find the cause of a slow result. Each part is measured separately, so the parts don't add up to the total. Cumulative Layout Shift is a score, not a time, so it has no breakdown.
 - Results are for one browser at a time, because performance varies between browsers. To see another browser's results, select it in **Browser**, which starts with this one.
 
 ## Review your stored events
@@ -131,7 +131,7 @@ Each event has one of four types, and each type has its own colour:
 - **Filter by type.** Each type has a checkbox and a count of its events. To hide a type, clear its checkbox.
 - **Filter by date.** The chart shows the number of events recorded each day, coloured by type. To see one day's events, select that day. To choose a longer period, drag across the chart. To return to the full 30 days, select **Show every day**.
 - **Browse the events.** Events are listed newest first, each with its time, type and a summary. Older events load as you scroll.
-- **Inspect an event.** To see everything recorded for an event, including the browser you used and your approximate location, select it.
+- **Inspect an event.** To see everything recorded for an event, including the browser you used and your approximate location, select it. The event's type then appears after **Axiom** in the row under the header. To close the event, select **Axiom** in that row.
 
 What you see depends on whether you've signed in:
 

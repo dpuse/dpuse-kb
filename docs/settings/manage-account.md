@@ -5,13 +5,13 @@ tags: [account, manage account, preferences, language, personal details, delete 
 audience: user
 ---
 
-Use **Manage Your Account** to see the options for your DPUse account, such as your preferences. It's available once you've signed in.
+Use **Manage your account** to see the options for your DPUse account, such as your preferences. It's available once you've signed in.
 
-## Open Manage Your Account
+## Open Manage your account
 
-To open **Manage Your Account**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your account** under **Workspace** in the menu. **Manage your account** appears in the menu only while you're signed in. To sign in, see [Set Up Your Optional Account](../getting-started/account-setup.md).
+To open **Manage your account**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your account** under **Workspace** in the menu. **Manage your account** appears in the menu only while you're signed in. To sign in, see [Set Up Your Optional Account](../getting-started/account-setup.md).
 
-**Manage Your Account** opens over the Workbench, with a list of options on the left and the option you select beside it. On a narrow screen, such as a phone, the list appears first, and the option you select replaces it.
+**Manage your account** opens over the Workbench, with a list of options on the left and the option you select beside it. On a narrow screen, such as a phone, the list appears first, and the option you select replaces it. To return to the list, select the house icon at the start of the row under the header.
 
 ## Find an account option
 

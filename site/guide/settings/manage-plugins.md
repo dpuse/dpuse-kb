@@ -7,15 +7,15 @@ audience: user
 
 # Manage Your Plugins
 
-Use **Manage Your Plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations. You don't need to sign in to use it.
+Use **Manage your plugins** to see the plugins that the Studio's options rely on. A plugin adds something to DPUse, such as a way to reach a data source or a set of ready-made presentations. You don't need to sign in to use it.
 
-## Open Manage Your Plugins
+## Open Manage your plugins
 
-To open **Manage Your Plugins**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your plugins** under **Workspace** in the menu.
+To open **Manage your plugins**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your plugins** under **Workspace** in the menu.
 
-**Manage Your Plugins** opens over the Workbench, with a list on the left and the details of what you select beside it. The list starts with **Overview**, which shows every kind of plugin, and then names each kind.
+**Manage your plugins** opens over the Workbench, with a list on the left and the details of what you select beside it. The list starts with **Overview**, which shows every kind of plugin, and then names each kind.
 
-![The Manage Your Plugins list, outlined, with Overview selected and the Contexts, Connectors, Presenters, Cookbooks and Tools cards beside it](./images/manage-plugins.png)
+![The Manage your plugins list, outlined, with Overview selected and the Contexts, Connectors, Presenters, Cookbooks and Tools cards beside it](./images/manage-plugins.png)
 
 ## Browse the kinds of plugin
 
@@ -32,6 +32,12 @@ To see the plugins of one kind, select its name in the list, or its card in **Ov
 To see a plugin's details, such as its version and links to its website and documentation, select the plugin. A connector also shows whether it needs a DPUse account, how it signs in, what it can do and which of your connections use it.
 
 Today, you can see the plugins available to you, but you can't add or hide them.
+
+## Go back a level
+
+The row under the header shows where you are in **Manage your plugins**, such as **Contexts**, then the context and the model you've opened. To go back to a level, select its name in the row.
+
+On a narrow screen, such as a phone, the list appears first, and what you select replaces it. To return to the list, select the house icon at the start of the row.
 
 ## Related
 
