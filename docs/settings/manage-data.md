@@ -15,21 +15,22 @@ To open **Manage Your Data**, select the settings button in the bottom-left corn
 
 The list starts with **Overview**, and then has a group for each place your data is kept:
 
-| Group             | What it lists                                                                |
-| ----------------- | ---------------------------------------------------------------------------- |
-| **This browser**  | Each kind of browser storage, with its size                                  |
-| **Your account**  | **Account**, **Connections** and **Sign-in**                                 |
-| **Your activity** | **Actions and page views**, **Errors**, **Performance**, **Sign-in history** |
+| Group                    | What it lists                                                             |
+| ------------------------ | ------------------------------------------------------------------------- |
+| **This browser**         | Each kind of browser storage, with its size                               |
+| **Your account**         | **Account**, **Connections** and **Sessions**                             |
+| **Your activity**        | **Actions and page views**, **Errors** and **Interface performance**      |
+| **Third-party services** | **Axiom**, **Cloudflare** and **Hanko**, the services that keep your data |
 
 ## See all your data at a glance
 
-To see everything in one place, select **Overview** at the top of the list. It has the same three groups as the list, followed by **Other services**:
+To see everything in one place, select **Overview** at the top of the list. It has the same four groups as the list:
 
 - **This browser** shows how much space DPUse uses in your browser and what uses it.
 - **Your account** and **Your activity** name each part of your data and the service that keeps it, such as **Kept by Cloudflare**. To see a part's details, select its name.
-- **Other services** names each service DPUse uses to keep your data, with what it's used for and what it receives.
+- **Third-party services** names each service DPUse uses to keep your data. To see what a service is used for and what it receives, select its name.
 
-A part you can't open yet is dimmed.
+A part you can't open is dimmed.
 
 ## Check how much space DPUse uses
 
@@ -72,7 +73,7 @@ The items under **Your account** are available once you've signed in. Until then
 
 - **Account** shows your account ID. To change your account, select **Manage your account**.
 - **Connections** lists the services you've connected to your account, such as Dropbox. DPUse keeps the access each one gave, so it can read from it for you. It doesn't keep the data held there.
-- **Sign-in** shows the email address you sign in with.
+- **Sessions** shows the email address you sign in with.
 
 Each item also names the service that keeps it, beside **Kept by**.
 
@@ -80,39 +81,72 @@ Today, you can't remove a connection here.
 
 ## Review your activity
 
-To see what DPUse has recorded about your use of the app, select an item under **Your activity**. Each one covers the last 30 days:
+To review how DPUse has performed for you, select **Interface performance** under **Your activity**. The individual events behind your activity are listed separately, under **Axiom** in **Third-party services**.
 
-- **Actions and page views** lists what you did in the app and the pages you opened.
-- **Errors** lists the errors the app met while you used it.
-- **Performance** shows how quickly the app loaded and responded for you.
+Today, **Actions and page views** and **Errors** open an empty page.
 
-Events are listed newest first, each with its type and when it happened. To see everything recorded for an event, including the browser you used and your approximate location, select it. To see older events, select **Show more**.
+**Interface performance** shows your Web Vitals, which are Google's metrics for measuring how a web app performs for real users. They're widely adopted across the industry.
 
-**Performance** starts with the web vitals, which measure how quickly pages load, respond and settle. It then lists each measurement under **Measurements**.
+| Metric                          | What it measures                                |
+| ------------------------------- | ----------------------------------------------- |
+| Largest Contentful Paint (LCP)  | Time until the main content is visible          |
+| Interaction to Next Paint (INP) | Delay before the app responds to an interaction |
+| Cumulative Layout Shift (CLS)   | How much visible content shifts unexpectedly    |
+| First Contentful Paint (FCP)    | Time until the first content is visible         |
+| Time to First Byte (TTFB)       | Time until the server starts to respond         |
 
-- Each vital shows its median, 75th percentile and maximum, beside the range Google counts as good. Google judges a vital by its 75th percentile.
-- Each vital also shows the figures for all users, so you can tell whether a slow vital is particular to your browser.
-- Under each vital are the parts its time went on, and the element or script behind its worst measurement. They show where to look when a vital is slow.
-- Each browser performs differently, so the figures are for one browser at a time. To see another browser's figures, choose it in **Browser**, which starts with this one.
+The first three are the Core Web Vitals, which Google uses to assess a page. The other two help to diagnose them.
+
+To see how the app is performing at a glance, check the tiles under **Your ratings**. Each tile gives one metric's rating: **Very good**, **Good**, **Needs improvement** or **Poor**. A metric with no measurements yet shows **Unknown**.
+
+For a short guide to the charts without leaving the page, select the help button beside the introduction. The guide opens in place, and its **Read the full guide** button opens this page.
+
+To ask about your own results, select **Ask the Assistant** in the guide. The dialog closes and the Assistant opens with a question that already includes your results, so you can change the question before you send it. To return to your results, select **Back to Interface performance** at the top of the Assistant.
+
+Under the tiles, each metric has a chart with the detail behind its rating:
+
+- Each metric has two bars, **All users** and **You**, so you can tell whether a slow result is specific to your browser.
+- The marker on each bar is the 75th percentile, which is the value Google assesses. It means 75% of visits performed at least this well.
+- The colours of each bar show Google's ranges: green for good, yellow for needs improvement and red for poor. The darker green section is the range DPUse counts as very good, which is stricter than Google's good range.
+- The metric's rating appears again beside its name.
+- The median and the 95th percentile appear under each bar. The median represents a typical visit and the 95th percentile represents the slowest visits. The thin line across the bar spans the two.
+- **Breakdown** shows where your time was spent, which helps you find the cause of a slow result. Each part is measured separately, so the parts don't add up to the total. Cumulative Layout Shift is a score, not a time, so it has no breakdown.
+- Results are for one browser at a time, because performance varies between browsers. To see another browser's results, select it in **Browser**, which starts with this one.
+
+## Review your stored events
+
+To see every event DPUse has recorded about your use of the app, select **Axiom** under **Third-party services**. Axiom is the service that stores these events, and it keeps them for 30 days.
+
+Each event has one of four types, and each type has its own colour:
+
+| Type            | What it records              |
+| --------------- | ---------------------------- |
+| **Error**       | An error the app encountered |
+| **Action**      | Something you did in the app |
+| **Page view**   | A page you opened            |
+| **Performance** | A Web Vitals measurement     |
+
+- **Filter by type.** Each type has a checkbox and a count of its events. To hide a type, clear its checkbox.
+- **Filter by date.** The chart shows the number of events recorded each day, coloured by type. To see one day's events, select that day. To choose a longer period, drag across the chart. To return to the full 30 days, select **Show every day**.
+- **Browse the events.** Events are listed newest first, each with its time, type and a summary. Older events load as you scroll.
+- **Inspect an event.** To see everything recorded for an event, including the browser you used and your approximate location, select it.
 
 What you see depends on whether you've signed in:
 
-- **Signed in**, you see your account's activity. You also see what was recorded without signing in on any browser where you've signed in too.
+- **Signed in**, you see your account's events. You also see what was recorded without signing in on any browser where you've signed in too.
 - **Not signed in**, you see only what was recorded on this browser while no one was signed in.
 
-DPUse keeps activity for 30 days, so older events no longer appear.
+## See what third-party services receive
 
-Today, **Sign-in history** isn't available, so it's dimmed.
-
-## See what other services receive
-
-DPUse uses other services to run the app and keep your data. To see what each one is used for and what it receives, select **Overview**, and then find **Other services**.
+DPUse uses third-party services to run the app and keep your data. To see what a service is used for and what it receives, select its name under **Third-party services**. The details appear beside **Used for** and **Receives**.
 
 | Service        | Used for                                |
 | -------------- | --------------------------------------- |
 | **Axiom**      | Recording your activity for 30 days     |
 | **Cloudflare** | Hosting DPUse, and storing your account |
 | **Hanko**      | Signing you in                          |
+
+**Axiom** also lists the events it stores. Today, **Cloudflare** and **Hanko** show only what they're used for and what they receive.
 
 ## Remove one item from your browser
 

@@ -72,6 +72,9 @@ simple and human.
   side", not "sit side by side". Prefer "read" to "decode", "start" to "initiate", "show" to "display", "open" to
   "access" and "use" to "utilise". Use a technical term only when the reader will meet it on screen or elsewhere, and
   explain it in plain words the first time.
+- **Write as a fluent professional would.** Use the subject's standard terms ("metric", "75th percentile",
+  "responsive") and never replace one with a paraphrase. Plain means clear, not simplified. Before handing text over,
+  read it aloud as a native English speaker: if a sentence sounds translated or childlike, rewrite it.
 - **Second person, active voice, present tense.** "You choose an encoding", "DPUse reads the first 64 KB". Never
   "the encoding is chosen" or "we".
 - **Contractions**, as people speak: "don't", "can't", "it's". Never "do not" or "cannot", except for emphasis.
