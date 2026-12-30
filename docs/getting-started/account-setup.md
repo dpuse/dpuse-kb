@@ -30,7 +30,7 @@ Use the Workspace menu to set the look, language and region of the app. DPUse re
 - **Appearance**: Choose **System** to follow your device, or **Light** or **Dark**.
 - **Screen**: Select **Expand** to fill the whole screen, and **Collapse** to return. This option appears only when your browser supports it.
 - **Language**: Choose **Automatic** to follow your browser, or choose **Español (España)** or one of the English versions, such as **English (Canada)** or **English (UK)**. Each version uses the spelling of its country.
-- **Region**: Choose how dates, times and numbers are written, such as 31/12/2026 or 12/31/2026. **Automatic** follows your browser. You can combine any region with any language.
+- **Region**: Choose how dates, times and numbers are written, such as 31/12/2026 or 12/31/2026. **Automatic** follows the language you choose, or your browser if **Language** is also set to **Automatic**. You can combine any region with any language.
 
 ## Sign out
 
