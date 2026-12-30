@@ -7,30 +7,32 @@ audience: user
 
 # Manage Your Data
 
-Use **Manage your data** to see your data wherever it's kept: in your browser, in your account and in the record of your activity. You can also check how much space DPUse uses in your browser and remove what you no longer want. You don't need to sign in to use it.
+Use **Manage your data** to see your data wherever it's kept: in your browser, in the services you've connected and in the record of your activity. You can also check how much space DPUse uses in your browser and remove what you no longer want. You don't need to sign in to use it.
 
 ## Open Manage your data
 
 To open **Manage your data**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your data** under **Workspace** in the menu.
 
-**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the house icon at the start of the row under the header.
+**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the Workspace icon at the start of the row under the header.
 
-The list starts with **Overview**, and then has a group for each place your data is kept:
+The list starts with **Overview**, and then has four groups:
 
-| Group                    | What it lists                                                             |
-| ------------------------ | ------------------------------------------------------------------------- |
-| **This browser**         | Each kind of browser storage, with its size                               |
-| **Your account**         | **Account**, **Connections** and **Sessions**                             |
-| **Your activity**        | **Actions and page views**, **Errors** and **Interface performance**      |
-| **Third-party services** | **Axiom**, **Cloudflare** and **Hanko**, the services that keep your data |
+| Group                 | What it lists                                                          |
+| --------------------- | ---------------------------------------------------------------------- |
+| **This browser**      | Each kind of browser storage, with its size                            |
+| **Your connections**  | **Connections**, the services you've connected                         |
+| **Your activity**     | **Session history** and **Usage history**                              |
+| **Activity analysis** | **Interface performance**, which is worked out from your usage history |
+
+Your personal details and the ways you sign in are in [Manage Your Account](./manage-account.md).
 
 ## See all your data at a glance
 
-To see everything in one place, select **Overview** at the top of the list. It has the same four groups as the list:
+To see everything in one place, select **Overview** at the top of the list. It has the same four groups as the list, followed by the services DPUse uses:
 
 - **This browser** shows how much space DPUse uses in your browser and what uses it.
-- **Your account** and **Your activity** name each part of your data and the service that keeps it, such as **Kept by Cloudflare**. To see a part's details, select its name.
-- **Third-party services** names each service DPUse uses to keep your data. To see what a service is used for and what it receives, select its name.
+- **Your connections**, **Your activity** and **Activity analysis** name each part of your data and the service that keeps it, such as **Kept by Cloudflare**. To see a part's details, select its name.
+- **Services DPUse uses** says what each service is used for and what it receives.
 
 A part you can't open is dimmed.
 
@@ -69,23 +71,17 @@ Three of the items need a little more explanation:
 - **Local storage** holds settings such as the appearance and the sizes of the panes. It also holds a random ID for this browser, which lets DPUse show you the activity recorded here.
 - **Session storage** belongs to the current tab only, and the browser clears it when you close the tab.
 
-## Review your account
+## Review your connections
 
-The items under **Your account** are available once you've signed in. Until then they're dimmed.
+To see the services you've connected to your account, such as Dropbox, select **Connections** under **Your connections**. It's available once you've signed in. Until then it's dimmed.
 
-- **Account** shows your account ID and the number of services you've connected, which is all DPUse keeps for the account itself. To change your account, select **Manage your account**.
-- **Connections** lists the services you've connected to your account, such as Dropbox. For each one it shows the connection's ID and your account ID at that service. DPUse also keeps the access each one gave, so it can read from it for you. That access stays on DPUse's servers and is never shown. DPUse doesn't keep the data held at the service.
-- **Sessions** shows the email address you sign in with.
-
-Each item also names the service that keeps it, beside **Kept by**.
+For each connection, you see its ID and your account ID at that service. DPUse also keeps the access each one gave, so it can read from it for you. That access stays on DPUse's servers and is never shown. DPUse doesn't keep the data held at the service.
 
 Today, you can't remove a connection here.
 
-## Review your activity
+## Analyse your activity
 
-To review how DPUse has performed for you, select **Interface performance** under **Your activity**. The individual events behind your activity are listed separately, under **Axiom** in **Third-party services**.
-
-Today, **Actions and page views** and **Errors** open an empty page.
+To review how DPUse has performed for you, select **Interface performance** under **Activity analysis**. It's worked out from the events in your **Usage history**.
 
 **Interface performance** shows your Web Vitals, which are Google's metrics for measuring how a web app performs for real users. They're widely adopted across the industry.
 
@@ -112,12 +108,13 @@ Under the tiles, each metric has a chart with the detail behind its rating:
 - The colours of each bar show Google's ranges: green for good, yellow for needs improvement and red for poor. The darker green section is the range DPUse counts as very good, which is stricter than Google's good range.
 - The metric's rating appears again beside its name, or **Unknown** when the metric has no measurements yet.
 - The median and the 95th percentile appear under each bar. The median represents a typical visit and the 95th percentile represents the slowest visits. The thin line across the bar spans the two.
+- The small block beside each figure has the colour of the range the figure falls in, so you can see how each one rates without finding it on the bar. To see the range's name, point to the figure.
 - **Your breakdown** shows where your time was spent, which helps you find the cause of a slow result. Each part is measured separately, so the parts don't add up to the total. Cumulative Layout Shift is a score, not a time, so it has no breakdown.
 - Results are for one browser at a time, because performance varies between browsers. To see another browser's results, select it in **Browser**, which starts with this one.
 
-## Review your stored events
+## Review your usage history
 
-To see every event DPUse has recorded about your use of the app, select **Axiom** under **Third-party services**. Axiom is the service that stores these events, and it keeps them for 30 days.
+To see every event DPUse has recorded about your use of the app, select **Usage history** under **Your activity**. Axiom is the service that stores these events, and it keeps them for 30 days.
 
 Each event has one of four types, and each type has its own colour:
 
@@ -128,27 +125,41 @@ Each event has one of four types, and each type has its own colour:
 | **Page view**   | A page you opened            |
 | **Performance** | A Web Vitals measurement     |
 
-- **Filter by type.** Each type has a checkbox and a count of its events. To hide a type, clear its checkbox.
+- **Filter by type.** Under the chart, each type is listed with a count of its events. To hide a type, select it, and a line appears through its name. To show it again, select it once more.
 - **Filter by date.** The chart shows the number of events recorded each day, coloured by type. To see one day's events, select that day. To choose a longer period, drag across the chart. To return to the full 30 days, select **Show every day**.
 - **Browse the events.** Events are listed newest first, each with its time, type and a summary. Older events load as you scroll.
-- **Inspect an event.** To see everything recorded for an event, including the browser you used and your approximate location, select it. The event's type then appears after **Axiom** in the row under the header. To close the event, select **Axiom** in that row.
+- **Inspect an event.** To see everything recorded for an event, including the browser you used and your approximate location, select it. The event's type then appears after **Usage history** in the row under the header. To close the event, select **Usage history** in that row.
 
 What you see depends on whether you've signed in:
 
 - **Signed in**, you see your account's events. You also see what was recorded without signing in on any browser where you've signed in too.
 - **Not signed in**, you see only what was recorded on this browser while no one was signed in.
 
+## Preview your session history
+
+To see the kind of session history Hanko keeps, select **Session history** under **Your activity**. Hanko is the service that signs you in. Today, the page shows example events, not your own, because DPUse can't read your events from Hanko yet.
+
+Each event belongs to one of four groups, and each group has its own colour:
+
+| Group              | What it records                                    |
+| ------------------ | -------------------------------------------------- |
+| **Sign-in**        | A sign-in, or a step in one                        |
+| **Sign-out**       | A sign-out                                         |
+| **Account change** | A change to your account, such as an added passkey |
+| **Failure**        | An attempt that failed                             |
+
+- **Filter the events.** To hide a group, select it under the chart, and a line appears through its name. To show it again, select it once more. To see one day's events, select that day in the chart. To choose a longer period, drag across the chart. To return to the full 30 days, select **Show every day**.
+- **Inspect an event.** Each event shows its name, its time and the IP address it came from, which is the network address of the device's connection. To see everything recorded for an event, including the browser used, select it.
+
 ## See what third-party services receive
 
-DPUse uses third-party services to run the app and keep your data. To see what a service is used for and what it receives, select its name under **Third-party services**. The details appear beside **Used for** and **Receives**.
+DPUse uses third-party services to run the app and keep your data. To see what each one is used for and what it receives, select **Overview** and go to **Services DPUse uses**.
 
 | Service        | Used for                                |
 | -------------- | --------------------------------------- |
 | **Axiom**      | Recording your activity for 30 days     |
 | **Cloudflare** | Hosting DPUse, and storing your account |
 | **Hanko**      | Signing you in                          |
-
-**Axiom** also lists the events it stores. Today, **Cloudflare** and **Hanko** show only what they're used for and what they receive.
 
 ## Remove one item from your browser
 
@@ -163,9 +174,9 @@ To empty **Cookies**, **Local storage** or **Session storage**, select it in the
 
 To remove everything DPUse keeps in this browser, select **Overview**, select **Clear browser data**, and then confirm with **Clear and reload**.
 
-This removes your data views too, and they aren't saved anywhere else, so you can't bring them back. You may be signed out, and DPUse then reloads. It doesn't remove what's kept in your account or your activity.
+This removes your data views too, and they aren't saved anywhere else, so you can't bring them back. You may be signed out, and DPUse then reloads. It doesn't remove your account, your connections or your activity.
 
-To remove only your data views as you sign out of a shared computer, see [Data Privacy and Security](../concepts/data-privacy-security.md).
+For what to remove on a shared computer, see [Data Privacy and Security](../concepts/data-privacy-security.md).
 
 ## Related
 

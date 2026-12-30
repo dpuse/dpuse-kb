@@ -73,7 +73,8 @@ export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [
             { text: 'Manage Your Account', link: '/guide/settings/manage-account' },
             { text: 'Manage Your Data', link: '/guide/settings/manage-data' },
             { text: 'Data Privacy and Security', link: '/guide/concepts/data-privacy-security' },
-            { text: '<span class="sidebar-option-icon is-manage-plugins"></span>Manage Your Plugins', link: '/guide/settings/manage-plugins' }
+            { text: '<span class="sidebar-option-icon is-manage-plugins"></span>Manage Your Plugins', link: '/guide/settings/manage-plugins' },
+            { text: 'About DPUse', link: '/guide/settings/about-dpuse' }
         ]
     },
     {

@@ -93,8 +93,8 @@ can also do through the chat. User pages describe only the tools the chat has to
 
 The round button in the bottom-left corner opens the **Settings** menu. It holds sign-in, registration, sign-out,
 appearance and language, and opens three dialogs: **Manage account**, **Manage data** and **Manage Plugins** (contexts,
-connectors, presenters, cookbooks and tools). Not part of the Studio or the Assistant. Signing in is optional: guests
-can save data views in the browser and move them into an account later.
+connectors, presenters, cookbooks and tools). Not part of the Studio or the Assistant. Signing in is optional: data
+views are kept in the browser, in one store shared by signed-in and signed-out use.
 
 ### Open questions (document with placeholders, do not resolve prematurely)
 

@@ -96,9 +96,12 @@ To open the settings menu, select the settings button in the bottom-left corner.
 From the settings menu, you can:
 
 - change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
-- **Sign in / Register** to keep your work in your account, and **Sign out**. See [Set Up Your Optional Account](./account-setup.md).
+- **Sign in / Register** to use connections that need an account, and **Sign out**. See [Set Up Your Optional Account](./account-setup.md).
 - **Manage your account**, once you've signed in. See [Manage Your Account](../settings/manage-account.md).
 - **Manage your data**, wherever DPUse or another service keeps it. See [Manage Your Data](../settings/manage-data.md).
 - **Manage your plugins**, which the Studio's options rely on. See [Manage Your Plugins](../settings/manage-plugins.md).
+- read **About DPUse**, which shows the versions you're running. See [About DPUse](../settings/about-dpuse.md).
+
+The last four options appear under **Workspace**. The Workbench is the app, and your workspace is everything of yours in it: your account, your data, your activity and your plugins.
 
 You don't need to sign in to get started.

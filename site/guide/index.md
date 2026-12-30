@@ -30,6 +30,7 @@
 - [Manage Your Data](settings/manage-data)
 - [Data Privacy and Security](concepts/data-privacy-security)
 - [Manage Your Plugins](settings/manage-plugins)
+- [About DPUse](settings/about-dpuse)
 
 ## Concepts
 

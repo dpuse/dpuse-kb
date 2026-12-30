@@ -35,7 +35,7 @@ DPUse is for people who work with data, such as analysts, data engineers and pro
 
 People come to data in two ways, much as people come to cars. Drivers want to get from A to B quickly, with little fuss and little risk. Mechanics want to look under the bonnet. DPUse suits both. When you open an item, DPUse works out how to read it, so you can move straight on. When you want more control, you can change how it's read, check each column and audit every value.
 
-You can try DPUse with nothing set up. It runs in your browser, so there's nothing to install, and you don't need an account. Sample files come with it, so you can start right away. Data views you save without signing in stay in this browser. The [Quick Start Tutorial](./quick-start.md) guides you through your first data view with sample files.
+You can try DPUse with nothing set up. It runs in your browser, so there's nothing to install, and you don't need an account. Sample files come with it, so you can start right away. Data views you save stay in this browser. The [Quick Start Tutorial](./quick-start.md) guides you through your first data view with sample files.
 
 ## Related
 

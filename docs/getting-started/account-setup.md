@@ -5,7 +5,7 @@ tags: [account, sign in, sign out, session, settings, appearance, language]
 audience: user
 ---
 
-Use the settings button to sign in, choose how DPUse looks and manage the data it keeps in your browser. You don't need an account to start. Data views you save without signing in stay in this browser.
+Use the settings button to sign in, choose how DPUse looks and manage the data it keeps in your browser. You don't need an account to start. Your data views stay in this browser, whether or not you're signed in.
 
 ## Open the settings menu
 
@@ -23,13 +23,6 @@ The sign-in screen also shows buttons for a passkey, Apple, Google, GitHub and M
 
 Your session lasts for a set time. When it ends, DPUse signs you out without a notice, so sign in again to carry on.
 
-## Move your saved work into your account
-
-When you sign in, DPUse checks for data views you saved in this browser without signing in. If it finds any, it asks whether to move them into your account:
-
-- **Move to account**: The data views become part of your account.
-- **Keep separate**: The data views stay in this browser, where anyone who uses it without signing in can see them.
-
 ## Choose how DPUse looks
 
 Use the settings menu to set the look and language of the app:
@@ -40,12 +33,9 @@ Use the settings menu to set the look and language of the app:
 
 ## Sign out
 
-Choose how to sign out in the settings menu:
+To end your session, select **Sign out** in the settings menu. Your saved data views stay in this browser. If you're changing a data view that uses a connection from your account, such as Dropbox, save it first, because signing out discards its unsaved changes.
 
-- **Sign out**: Ends your session. Any changes you haven't saved are lost.
-- **Sign out and remove my data**: Ends your session and removes your data views from this browser. You can't bring them back, because they aren't saved anywhere else.
-
-To remove more of what DPUse keeps in your browser, see [Manage Your Data](../settings/manage-data.md).
+To remove what DPUse keeps in your browser, see [Manage Your Data](../settings/manage-data.md).
 
 ## Manage your account
 

@@ -58,7 +58,7 @@ Both buttons are dimmed while records are loading, so wait for the load to finis
 
 Moving between the steps of one data view keeps your changes. If you leave the data view with unsaved changes, DPUse asks **Discard Changes?**. Select **Stay** to go back, or **Discard** to drop your changes. If you reload the page or close the tab, your browser warns you first.
 
-Signing in or out drops any unsaved changes, so save before you do either.
+Signing out discards unsaved changes to a data view that uses a connection from your account, such as Dropbox, so save before you sign out.
 
 ## Refresh a data view when its item changes
 
@@ -83,7 +83,7 @@ You can't undo a deletion.
 
 ## Know where your data views are kept
 
-DPUse keeps your data views in this browser. If you aren't signed in, anyone who uses this browser while signed out can see them. When you sign in, DPUse offers to move them into your account. See [Set Up Your Optional Account](../../getting-started/account-setup.md).
+DPUse keeps your data views in this browser, where anyone who uses the browser can see them. See [Data Privacy and Security](../../concepts/data-privacy-security.md).
 
 ## Related
 

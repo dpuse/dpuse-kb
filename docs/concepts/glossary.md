@@ -145,3 +145,6 @@ A plugin that does a specialist job for the rest of DPUse, such as reading a CSV
 
 **Workbench**
 The DPUse app you open in your browser. It gives you two ways to work with your data: the Studio, with its screens and menus, and the Assistant, where you chat with an AI. The **Library** opens beside them, so you can search or browse this help while you work. See [Find Your Way Around](../getting-started/find-your-way-around.md).
+
+**Workspace**
+Everything of yours in the Workbench: your account, your data, your activity and your plugins. The Workbench is the app, and your workspace is what you keep and use in it. To manage your workspace, select the settings button in the bottom-left corner, and then select an option under **Workspace** in the menu. See [Find Your Way Around](../getting-started/find-your-way-around.md).
