@@ -4,7 +4,7 @@ import type { DefaultTheme } from 'vitepress';
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 // The guide follows the app: the studio's options in the order a user works through them, then the assistant and the
-// settings menu, which also opens the plugins. Groups with no pages yet are kept so the outline stays visible. The
+// Workspace menu, which also opens the plugins. Groups with no pages yet are kept so the outline stays visible. The
 // list has its own file because the ingest script builds the contents of the app's library from it, so the site and
 // the app list the guide's pages in one order.
 export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [

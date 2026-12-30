@@ -9,7 +9,7 @@ Use **Manage your plugins** to see the plugins that the Studio's options rely on
 
 ## Open Manage your plugins
 
-To open **Manage your plugins**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your plugins** under **Workspace** in the menu.
+To open **Manage your plugins**, select the Workspace button in the bottom-left corner of the Workbench, and then select **Manage your plugins** in the Workspace menu.
 
 **Manage your plugins** opens over the Workbench, with a list on the left and the details of what you select beside it. The list starts with **Overview**, which shows every kind of plugin, and then names each kind.
 
@@ -35,7 +35,7 @@ Today, you can see the plugins available to you, but you can't add or hide them.
 
 The row under the header shows where you are in **Manage your plugins**, such as **Contexts**, then the context and the model you've opened. To go back to a level, select its name in the row.
 
-On a narrow screen, such as a phone, the list appears first, and what you select replaces it. To return to the list, select the Workspace icon at the start of the row.
+On a narrow screen, such as a phone, the list appears first, and what you select replaces it. To return to the list, select the home icon at the start of the row.
 
 ## Related
 

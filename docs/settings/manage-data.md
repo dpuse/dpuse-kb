@@ -9,9 +9,9 @@ Use **Manage your data** to see your data wherever it's kept: in your browser, i
 
 ## Open Manage your data
 
-To open **Manage your data**, select the settings button in the bottom-left corner of the Workbench, and then select **Manage your data** under **Workspace** in the menu.
+To open **Manage your data**, select the Workspace button in the bottom-left corner of the Workbench, and then select **Manage your data** in the Workspace menu.
 
-**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the Workspace icon at the start of the row under the header.
+**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the home icon at the start of the row under the header.
 
 The list starts with **Overview**, and then has four groups:
 
@@ -66,7 +66,7 @@ To see an item's details, select it in the list.
 Three of the items need a little more explanation:
 
 - **Cookies** shows only the cookies the app can read. Others, such as some sign-in cookies, are hidden from it.
-- **Local storage** holds settings such as the appearance and the sizes of the panes. It also holds a random ID for this browser, which lets DPUse show you the activity recorded here.
+- **Local storage** holds settings such as the appearance, the language, the region and the sizes of the panes. It also holds a random ID for this browser, which lets DPUse show you the activity recorded here.
 - **Session storage** belongs to the current tab only, and the browser clears it when you close the tab.
 
 ## Review your connections
