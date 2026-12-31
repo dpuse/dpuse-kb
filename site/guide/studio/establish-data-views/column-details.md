@@ -81,7 +81,7 @@ The **Formats** tab shows the different ways the column's values are written, wi
 
 - dates with the day first in some and the month first in others
 - numbers with a decimal comma in some and a decimal point in others
-- a date order or decimal separator that no value confirms, so DPUse uses your browser's setting
+- a date order or decimal separator that no value confirms, so DPUse uses your **Region** setting
 - yes and no written in more than one way, such as `true` and `no`
 - amounts in more than one currency
 - percentages mixed with plain numbers

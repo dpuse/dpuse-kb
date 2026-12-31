@@ -11,9 +11,9 @@ Use **About DPUse** to check which versions of DPUse you're running, such as whe
 
 ## Open About DPUse
 
-To open **About DPUse**, select the settings button in the bottom-left corner of the Workbench, and then select **About DPUse** under **Workspace** in the menu.
+To open **About DPUse**, select the Workspace button in the bottom-left corner of the Workbench, and then select **About DPUse** in the Workspace menu.
 
-**About DPUse** opens over the Workbench, with **Versions** in the list on the left and the versions beside it. On a narrow screen, such as a phone, the list appears first, so select **Versions** to see them. To return to the list, select the Workspace icon at the start of the row under the header.
+**About DPUse** opens over the Workbench, with **Versions** in the list on the left and the versions beside it. On a narrow screen, such as a phone, the list appears first, so select **Versions** to see them. To return to the list, select the home icon at the start of the row under the header.
 
 ## Check the versions
 

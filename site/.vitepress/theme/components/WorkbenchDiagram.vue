@@ -37,7 +37,7 @@ const SCENE_CONFIGS: Record<Scene, SceneConfig> = {
     'session-button': { frame: 'bottomLeft', height: 190, highlights: ['sessionButton'] }
 };
 
-// The option bar's icons, as 'useStudioOptions' and 'StudioHomeIcon' in the app draw them, from the home screen down.
+// The option bar's icons, as 'useStudioOptions' and 'OptionPanel' in the app draw them, from the home screen down.
 const OPTION_ICONS = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.62 2.09 20.76 19.54" fill="none" stroke="#71717a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.37 1.38 20.25 21.26" fill="none" stroke="#5686d6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 15 21.84"/><path d="M21 5V8"/><path d="M21 12L18 17H22L19 22"/><path d="M3 12A9 3 0 0 0 14.59 14.87"/></svg>',

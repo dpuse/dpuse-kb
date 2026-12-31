@@ -13,7 +13,7 @@ The DPUse **Workbench** opens in your browser and gives you two ways to work wit
 - ![Assistant button](./images/assistant-button.svg) [Use the Assistant](#use-the-assistant) to work with your data by chatting with an AI.
 - ![Library button](./images/library-button.svg) [Use the Library](#use-the-library) to search and browse this help.
 - ![Switch icon](./images/switch-sections.svg) [Switch between the Studio, the Assistant and the Library](#switch-between-the-studio-the-assistant-and-the-library), or show them side by side.
-- ![Settings button](./images/session-button.svg) [Manage your account and settings](#manage-your-account-and-settings) to sign in, change the appearance or language, and manage your data and plugins.
+- ![Workspace button](./images/session-button.svg) [Manage your account and settings](#manage-your-account-and-settings) to sign in, change the appearance, language or region, and manage your data and plugins.
 
 ## ![Studio button](./images/studio-button.svg) Use the Studio
 
@@ -89,21 +89,21 @@ On a narrow screen, such as a phone, you see the Studio, the Assistant or the Li
 
     <WorkbenchDiagram scene="library-narrow" description="The Studio on a phone, with the Library button outlined in the top-right corner" />
 
-## ![Settings button](./images/session-button.svg) Manage your account and settings
+## ![Workspace button](./images/session-button.svg) Manage your account and settings
 
-To open the settings menu, select the settings button in the bottom-left corner. The button shows a grey outline of a person until you sign in, and the menu's heading shows your email address once you have.
+To open the Workspace menu, select the Workspace button in the bottom-left corner. The button shows a grey outline of a person until you sign in.
 
-<WorkbenchDiagram scene="session-button" description="The settings button, outlined, in the bottom-left corner of the Workbench" />
+<WorkbenchDiagram scene="session-button" description="The Workspace button, outlined, in the bottom-left corner of the Workbench" />
 
-From the settings menu, you can:
+From the Workspace menu, you can:
 
-- change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language**
+- change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language** and **Region**
 - **Sign in / Register** to use connections that need an account, and **Sign out**. See [Set Up Your Optional Account](./account-setup.md).
 - **Manage your account**, once you've signed in. See [Manage Your Account](../settings/manage-account.md).
 - **Manage your data**, wherever DPUse or another service keeps it. See [Manage Your Data](../settings/manage-data.md).
 - **Manage your plugins**, which the Studio's options rely on. See [Manage Your Plugins](../settings/manage-plugins.md).
 - read **About DPUse**, which shows the versions you're running. See [About DPUse](../settings/about-dpuse.md).
 
-The last four options appear under **Workspace**. The Workbench is the app, and your workspace is everything of yours in it: your account, your data, your activity and your plugins.
+The Workbench is the app, and your workspace is everything of yours in it: your account, your data, your activity and your plugins.
 
 You don't need to sign in to get started.

@@ -20,6 +20,6 @@ Saving data views to your account on DPUse's servers is planned. Until then, the
 
 ## Remove your data from a shared computer
 
-When you've finished on a shared computer, remove your data views as well as signing out, because signing out leaves them in the browser. Open **Manage your data** from the settings menu, and then select **Clear browser data**. This removes everything DPUse keeps in the browser, and you can't undo it.
+When you've finished on a shared computer, remove your data views as well as signing out, because signing out leaves them in the browser. Open **Manage your data** from the Workspace menu, and then select **Clear browser data**. This removes everything DPUse keeps in the browser, and you can't undo it.
 
 For the steps, and to remove one item at a time, see [Manage Your Data](../settings/manage-data.md).

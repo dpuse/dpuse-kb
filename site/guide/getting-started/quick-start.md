@@ -57,8 +57,8 @@ Your data view now appears in the list in **Establish Data Views**. DPUse keeps 
 
 Sign in to use connections that need your own sign-in, such as Dropbox or Google Drive.
 
-1. Select the round settings button in the bottom-left corner of the Workbench.
-2. In the settings menu, select **Sign in / Register**.
+1. Select the round Workspace button in the bottom-left corner of the Workbench.
+2. In the Workspace menu, select **Sign in / Register**.
 3. Sign in with the email address and password for your DPUse account.
 
 For more about accounts, see [Set Up Your Optional Account](./account-setup.md).
