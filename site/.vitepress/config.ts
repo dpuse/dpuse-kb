@@ -160,10 +160,14 @@ export default defineConfig({
     themeConfig: {
         externalLinkIcon: true, // Adds an arrow icon next to external links automatically.
         footer: {
-            // VitePress renders the message as HTML, so it can start with the link to the status page. 'custom.css' gives
-            // the link a line of its own and its icon.
+            // VitePress renders the message as HTML, so it can start with the status page's badge. The badge's text
+            // colour is fixed by its 'theme', so there is one for each appearance and 'custom.css' shows the one in use.
             message:
-                '<a class="status-link" href="https://dpuse.cronitorstatus.com" target="_blank" rel="noopener">Status</a>' + 'Open source projects released under the MIT License.',
+                '<span class="status-badge">' +
+                '<iframe class="light-only" src="https://status.dpuse.app/badge?theme=light" title="DPUse status" width="250" height="30" frameborder="0" scrolling="no" loading="lazy" style="color-scheme: normal"></iframe>' +
+                '<iframe class="dark-only" src="https://status.dpuse.app/badge?theme=dark" title="DPUse status" width="250" height="30" frameborder="0" scrolling="no" loading="lazy" style="color-scheme: normal"></iframe>' +
+                '</span>' +
+                'Open source projects released under the MIT License.',
             copyright: 'Copyright © 2026-present Jonathan Terrell'
         },
         logo: '/images/favicon.svg',
