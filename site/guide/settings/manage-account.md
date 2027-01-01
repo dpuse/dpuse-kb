@@ -13,7 +13,7 @@ Use **Manage your account** to see your personal details, the ways you can sign 
 
 To open **Manage your account**, select the Workspace button in the bottom-left corner of the Workbench, and then select **Manage your account** in the Workspace menu. **Manage your account** is dimmed until you sign in. To sign in, see [Set Up Your Optional Account](../getting-started/account-setup.md).
 
-**Manage your account** opens over the Workbench, with a list of options on the left and the option you select beside it. On a narrow screen, such as a phone, the list appears first, and the option you select replaces it. To return to the list, select the home icon at the start of the row under the header.
+**Manage your account** opens over the Workbench, with a list of options on the left and the option you select beside it. On a narrow screen, such as a phone, the list appears first, and the option you select replaces it. To return to the list, select the Workspace icon at the start of the row under the header.
 
 ## Find an account option
 

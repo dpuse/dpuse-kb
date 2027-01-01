@@ -37,7 +37,7 @@ Today, you can see the plugins available to you, but you can't add or hide them.
 
 The row under the header shows where you are in **Manage your plugins**, such as **Contexts**, then the context and the model you've opened. To go back to a level, select its name in the row.
 
-On a narrow screen, such as a phone, the list appears first, and what you select replaces it. To return to the list, select the home icon at the start of the row.
+On a narrow screen, such as a phone, the list appears first, and what you select replaces it. To return to the list, select the Workspace icon at the start of the row.
 
 ## Related
 
