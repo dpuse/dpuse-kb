@@ -168,7 +168,7 @@ export default defineConfig({
                 '<iframe class="dark-only" src="https://status.dpuse.app/badge?theme=dark" title="DPUse status" width="250" height="30" frameborder="0" scrolling="no" loading="lazy" style="color-scheme: normal"></iframe>' +
                 '</span>' +
                 'The API and Engine projects are private, all other projects are open source and released under the MIT License.',
-            copyright: 'Copyright © 2026-present Jonathan Terrell'
+            copyright: 'Copyright © 2027-present Jonathan Terrell'
         },
         logo: '/images/favicon.svg',
         // siteTitle: 'DPUse',
