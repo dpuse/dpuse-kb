@@ -118,6 +118,6 @@ For security vulnerabilities, see [Reporting Vulnerabilities](#reporting-vulnera
 
 This project is licensed under the MIT License, permitting free use, modification, and distribution.
 
-[MIT](./LICENSE) © 2026 Jonathan Terrell
+[MIT](./LICENSE) © 2027 Jonathan Terrell
 
 <!-- CONTRIBUTING_LICENSE_END -->
