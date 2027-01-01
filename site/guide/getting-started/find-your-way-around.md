@@ -97,7 +97,7 @@ To open the Workspace menu, select the Workspace button in the bottom-left corne
 
 From the Workspace menu, you can:
 
-- change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language** and **Region**
+- change the **Appearance** to **System**, **Light** or **Dark**, and change the **Language** and **Region**. See [General Settings](../settings/general-settings.md).
 - **Sign in / Register** to use connections that need an account, and **Sign out**. See [Set Up Your Optional Account](./account-setup.md).
 - **Manage your account**, once you've signed in. See [Manage Your Account](../settings/manage-account.md).
 - **Manage your data**, wherever DPUse or another service keeps it. See [Manage Your Data](../settings/manage-data.md).

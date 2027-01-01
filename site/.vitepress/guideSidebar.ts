@@ -70,6 +70,7 @@ export const GUIDE_SIDEBAR: DefaultTheme.SidebarItem[] = [
     {
         text: 'Manage Your Account and Settings',
         items: [
+            { text: 'General Settings', link: '/guide/settings/general-settings' },
             { text: 'Manage Your Account', link: '/guide/settings/manage-account' },
             { text: 'Manage Your Data', link: '/guide/settings/manage-data' },
             { text: 'Data Privacy and Security', link: '/guide/concepts/data-privacy-security' },

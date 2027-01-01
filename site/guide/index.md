@@ -26,6 +26,7 @@
 
 ## Manage Your Account and Settings
 
+- [General Settings](settings/general-settings)
 - [Manage Your Account](settings/manage-account)
 - [Manage Your Data](settings/manage-data)
 - [Data Privacy and Security](concepts/data-privacy-security)

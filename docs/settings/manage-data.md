@@ -135,7 +135,7 @@ Under the tiles, each metric has a chart with the detail behind its rating:
 
 ## Review your usage history
 
-To see every event DPUse has recorded about your use of the app, select **Usage history** under **Your activity**. Axiom is the service that stores these events, and it keeps them for 30 days.
+To see every event DPUse has recorded about your use of the app, select **Usage history** under **Your activity**. Axiom is the service that stores these events, and it keeps them for 30 days. DPUse also keeps a copy with Cloudflare for 90 days. Today, you can see only the last 30 days.
 
 Each event has one of four types, and each type has its own colour:
 
@@ -178,12 +178,12 @@ Each event belongs to one of four groups, and each group has its own colour:
 
 DPUse uses third-party services to run the app and keep your data. To see what each one is used for and what it receives, select **Overview** and go to **Services DPUse uses**.
 
-| Service          | Used for                                |
-| ---------------- | --------------------------------------- |
-| **Axiom**        | Recording your activity for 30 days     |
-| **Better Stack** | Grouping errors so they can be fixed    |
-| **Cloudflare**   | Hosting DPUse, and storing your account |
-| **Hanko**        | Signing you in                          |
+| Service          | Used for                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Axiom**        | Recording your activity for 30 days                                                 |
+| **Better Stack** | Grouping errors so they can be fixed                                                |
+| **Cloudflare**   | Hosting DPUse, storing your account and keeping a copy of your activity for 90 days |
+| **Hanko**        | Signing you in                                                                      |
 
 ## Remove one item from your browser
 

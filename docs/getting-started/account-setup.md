@@ -25,12 +25,10 @@ Your session lasts for a set time. When it ends, DPUse signs you out without a n
 
 ## Choose how DPUse looks
 
-Use the Workspace menu to set the look, language and region of the app. DPUse remembers your choices in this browser:
+Use the Workspace menu to set the look, language and region of the app:
 
-- **Appearance**: Choose **System** to follow your device, or **Light** or **Dark**.
+- **Appearance**, **Language** and **Region** set how DPUse looks, which language it uses and how it writes dates and numbers. DPUse remembers your choices in this browser. See [General Settings](../settings/general-settings.md) for what each option does.
 - **Screen**: Select **Expand** to fill the whole screen, and **Collapse** to return. This option appears only when your browser supports it.
-- **Language**: Choose **Automatic** to follow your browser, or choose **Español (España)** or one of the English versions, such as **English (Canada)** or **English (UK)**. Each version uses the spelling of its country.
-- **Region**: Choose how dates, times and numbers are written, such as 31/12/2026 or 12/31/2026. It also decides how DPUse reads dates and numbers in your data that could mean two things, such as 03/04/2026. **Automatic** follows the language you choose, or your browser if **Language** is also set to **Automatic**. You can combine any region with any language.
 
 ## Sign out
 
@@ -45,6 +43,7 @@ To see your details and preferences, select **Manage your account** in the Works
 ## Related
 
 - [Quick Start Tutorial](./quick-start.md)
+- [General Settings](../settings/general-settings.md)
 - [Manage Your Account](../settings/manage-account.md)
 - [Manage Your Data](../settings/manage-data.md)
 - [Data Privacy and Security](../concepts/data-privacy-security.md)
