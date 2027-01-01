@@ -17,7 +17,7 @@ const LIBRARY_DIRECTORY = path.join(import.meta.dirname, '..', 'site', '.vitepre
 
 const documents = await readLibraryDocuments();
 
-await writeLibraryFile('config.json', await readFile(CONFIG_PATH, 'utf8'));
+await writeLibraryFile('config.json', await readFile(CONFIG_PATH, 'utf-8'));
 await writeLibraryFile('nav.json', JSON.stringify(buildLibraryContents(documents)));
 await writeLibraryFile('search-index.json', await readSiteSearchIndex());
 for (const { slug, content } of documents) await writeLibraryFile(`doc/${slug}.md`, content);
