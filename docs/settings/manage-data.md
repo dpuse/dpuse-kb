@@ -1,26 +1,26 @@
 ---
 title: Manage Your Data
 section: Manage Your Account and Settings
-tags: [manage data, browser storage, activity, privacy, connections, cookies, local storage, clear data, delete]
+tags: [manage data, browser storage, activity, app health, issues, errors, privacy, connections, cookies, local storage, clear data, delete]
 audience: user
 ---
 
-Use **Manage your data** to see your data wherever it's kept: in your browser, in the services you've connected and in the record of your activity. You can also check how much space DPUse uses in your browser and remove what you no longer want. You don't need to sign in to use it.
+Use **Manage your data** to see your data wherever it's kept: in your browser, in the services you've connected and in the record of your activity. You can also follow the issues you've had, check how much space DPUse uses in your browser and remove what you no longer want. You don't need to sign in to use it.
 
 ## Open Manage your data
 
 To open **Manage your data**, select the Workspace button in the bottom-left corner of the Workbench, and then select **Manage your data** in the Workspace menu.
 
-**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the home icon at the start of the row under the header.
+**Manage your data** opens over the Workbench, with a list on the left and the details of what you select beside it. On a narrow screen, such as a phone, the list appears first, and the details replace it when you select something. To return to the list, select the Workspace icon at the start of the row under the header.
 
 The list starts with **Overview**, and then has four groups:
 
-| Group                 | What it lists                                                          |
-| --------------------- | ---------------------------------------------------------------------- |
-| **This browser**      | Each kind of browser storage, with its size                            |
-| **Your connections**  | **Connections**, the services you've connected                         |
-| **Your activity**     | **Session history** and **Usage history**                              |
-| **Activity analysis** | **Interface performance**, which is worked out from your usage history |
+| Group                | What it lists                                  |
+| -------------------- | ---------------------------------------------- |
+| **This browser**     | Each kind of browser storage, with its size    |
+| **Your connections** | **Connections**, the services you've connected |
+| **Your activity**    | **Session history** and **Usage history**      |
+| **App health**       | **Issues** and **Interface performance**       |
 
 Your personal details and the ways you sign in are in [Manage Your Account](./manage-account.md).
 
@@ -29,7 +29,7 @@ Your personal details and the ways you sign in are in [Manage Your Account](./ma
 To see everything in one place, select **Overview** at the top of the list. It has the same four groups as the list, followed by the services DPUse uses:
 
 - **This browser** shows how much space DPUse uses in your browser and what uses it.
-- **Your connections**, **Your activity** and **Activity analysis** name each part of your data and the service that keeps it, such as **Kept by Cloudflare**. To see a part's details, select its name.
+- **Your connections**, **Your activity** and **App health** name each part of your data and the service that keeps it, such as **Kept by Cloudflare**. To see a part's details, select its name.
 - **Services DPUse uses** says what each service is used for and what it receives.
 
 A part you can't open is dimmed.
@@ -77,9 +77,32 @@ For each connection, you see its ID and your account ID at that service. DPUse a
 
 Today, you can't remove a connection here.
 
+## Check the status of an issue
+
+To find out whether a problem you've had is fixed, select **Issues** under **App health**. It lists the issues you've had in the last 30 days, with the most recent first. You don't need to report them, because DPUse records them for you.
+
+An issue that happens several times is listed once. Under its name, you see how many times it happened to you and when it last happened. Beside its name is its status:
+
+| Status                | What it means                        |
+| --------------------- | ------------------------------------ |
+| **Open**              | Reported to DPUse, but not fixed yet |
+| **Fixed**             | Fixed in the latest version          |
+| **Happened again**    | Fixed before, but it has come back   |
+| **No action planned** | Reviewed, with no change planned     |
+| **Unknown**           | The status isn't available           |
+
+If you still see an issue that's **Fixed**, reload the app to get the latest version.
+
+To see an issue's details, select it. They show when it first and last happened, and **What went wrong** lists the error you met. Where other errors led to it, they're listed too, with the cause last.
+
+What you see depends on whether you've signed in:
+
+- **Signed in**, you see your account's issues from every browser. You also see those that happened in this browser while no one was signed in.
+- **Not signed in**, you see only the issues that happened in this browser while no one was signed in.
+
 ## Analyse your activity
 
-To review how DPUse has performed for you, select **Interface performance** under **Activity analysis**. It's worked out from the events in your **Usage history**.
+To review how DPUse has performed for you, select **Interface performance** under **App health**. It's worked out from the events in your **Usage history**.
 
 **Interface performance** shows your Web Vitals, which are Google's metrics for measuring how a web app performs for real users. They're widely adopted across the industry.
 
@@ -153,11 +176,12 @@ Each event belongs to one of four groups, and each group has its own colour:
 
 DPUse uses third-party services to run the app and keep your data. To see what each one is used for and what it receives, select **Overview** and go to **Services DPUse uses**.
 
-| Service        | Used for                                |
-| -------------- | --------------------------------------- |
-| **Axiom**      | Recording your activity for 30 days     |
-| **Cloudflare** | Hosting DPUse, and storing your account |
-| **Hanko**      | Signing you in                          |
+| Service          | Used for                                |
+| ---------------- | --------------------------------------- |
+| **Axiom**        | Recording your activity for 30 days     |
+| **Better Stack** | Grouping errors so they can be fixed    |
+| **Cloudflare**   | Hosting DPUse, and storing your account |
+| **Hanko**        | Signing you in                          |
 
 ## Remove one item from your browser
 
@@ -166,7 +190,7 @@ To remove a database or a file, select **IndexedDB** or **File system (OPFS)** i
 To empty **Cookies**, **Local storage** or **Session storage**, select it in the list, and then select **Clear cookies**, **Clear local storage** or **Clear session storage**. Confirm with **Clear**.
 
 - Clearing cookies may sign you out.
-- Clearing local storage returns your settings to their defaults the next time DPUse loads. Records you loaded to investigate a data view need loading again. This browser also gets a new ID, so your activity no longer shows what was recorded here before while you weren't signed in.
+- Clearing local storage returns your settings to their defaults the next time DPUse loads. Records you loaded to investigate a data view need loading again. This browser also gets a new ID, so your activity and issues no longer show what was recorded here before while you weren't signed in.
 
 ## Remove everything from your browser
 
