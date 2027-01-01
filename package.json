@@ -1,6 +1,6 @@
 {
     "name": "dpuse-kb",
-    "version": "1.0.211",
+    "version": "1.0.212",
     "private": false,
     "description": "The DPUse knowledge base — documentation source and ingestion scripts.",
     "license": "MIT",

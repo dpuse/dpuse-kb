@@ -162,6 +162,8 @@ What you see depends on whether you've signed in:
 
 To see the kind of session history Hanko keeps, select **Session history** under **Your activity**. Hanko is the service that signs you in. Today, the page shows example events, not your own, because DPUse can't read your events from Hanko yet.
 
+**Session history** is available once you've signed in. Until then it's dimmed.
+
 Each event belongs to one of four groups, and each group has its own colour:
 
 | Group              | What it records                                    |
